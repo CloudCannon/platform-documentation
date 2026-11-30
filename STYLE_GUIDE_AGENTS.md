@@ -7,8 +7,8 @@ Machine-readable style rules for AI agents and automated linters. These rules ar
 **For agents making updates to this file:** Also update the corresponding section in `STYLE_GUIDE.mdx` with the prose explanation and examples. Update the revision history in both files: `last_updated` and `style_guide_version` in the YAML block below, and the `Last Updated` and `Version` fields and the revision history table (Section 4) in `STYLE_GUIDE.mdx`.
 
 ```yaml
-style_guide_version: "2.105"
-last_updated: "2026-11-26"
+style_guide_version: "2.106"
+last_updated: "2026-12-01"
 
 documentation_architecture:
   single_source_of_truth:
@@ -43,6 +43,11 @@ terminology:
         - "…resolved by CloudCannon in the *Data Editor* following your update."
       incorrect:
         - "Editor Links let you link to other sections of the interface."
+        - "A visual representation of a file in CloudCannon's interface."
+      exception: "'Interface' is acceptable as the noun in a definition of a named surface, because the name being defined is the surface and the rest of the phrase says what it is for. Glossary entries for a Browser open with \"CloudCannon's interface for…\"; inputs and editors are defined as \"an editing interface for…\"."
+      exception_correct:
+        - "*Sites Browser*: CloudCannon's interface for managing and organizing all the *Sites* within an *Organization*."
+        - "A Text input is an editing interface for plain text content."
     switcher:
       rule: "Do not use 'switcher' as the name of a CloudCannon UI element that already has one. The control that moves between Organizations or clients is the *Context Menu*, headed *Switch Organization* or, inside a Partner Organization, *Switch Client*. Mirrors STYLE_GUIDE.mdx §1.3.3."
       not_a_blanket_ban: "'Locale switcher' is the name of the floating control the Rosey CloudCannon Connector adds to the Visual Editor; it has no other name and stays. docshot_key values are filenames, not prose, and are unaffected."
