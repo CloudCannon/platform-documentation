@@ -10,7 +10,7 @@ The `app` repo is the **primary** source of changelog-worthy changes, but a rele
 
 This skill assumes the repos are open in the workspace. Paths vary by machine — this workspace uses `~/Work/cloudcannon/<repo>`; older setups use `~/Documents/GitHub/<repo>`. The examples below use `app` / `platform-documentation` as shorthand — substitute the actual paths.
 
-Read `platform-documentation/STYLE_GUIDE.mdx` (sections 1.1.4 and 2.1) before drafting prose if you have not this session.
+Read `platform-documentation/STYLE_GUIDE.mdx` (sections 2.3 and 7.6) before drafting prose if you have not this session.
 
 ---
 
@@ -150,7 +150,7 @@ date: <YYYY-MM-DD>T<HH:MM:SS>+12:00
 
 Use the current local time for the `date` field. Timezone is always `+12:00` (NZ).
 
-**Body structure** (follow [STYLE_GUIDE.mdx §2.1](../../STYLE_GUIDE.mdx)):
+**Body structure** (follow [STYLE_GUIDE.mdx §7.6](../../STYLE_GUIDE.mdx)):
 
 1. **Intro paragraph** (1–2 sentences) — summarise the headline features.
 2. *Optional* second intro paragraph — list the main fix areas, e.g. *"It also addressed several issues, including those affecting X, Y, and Z."*
@@ -167,7 +167,7 @@ Omit a section entirely if it has no entries. Skip the second intro paragraph if
 
 ## Step 4b: Write the API changelog entry
 
-Changes to the public CloudCannon API (`/api/v0/...`) don't go in the main changelog. Follow `STYLE_GUIDE.mdx` §2.1.5: write an entry at `platform-documentation/developer/reference/api/changelog/<YYYY>/<MM-DD>_<kebab-title>.mdx` with the same `date`, using the *Added*, *Changed*, *Deprecated*, *Removed*, and *Fixes* sections, and end the main entry's **Features & Improvements** with this sentence, word for word:
+Changes to the public CloudCannon API (`/api/v0/...`) don't go in the main changelog. Follow `STYLE_GUIDE.mdx` §7.7: write an entry at `platform-documentation/developer/reference/api/changelog/<YYYY>/<MM-DD>_<kebab-title>.mdx` with the same `date`, using the *Added*, *Changed*, *Deprecated*, *Removed*, and *Fixes* sections, and end the main entry's **Features & Improvements** with this sentence, word for word:
 
 `* Updated the CloudCannon API, which is in Public Beta. For more information, please read our [API changelog](/documentation/developer-reference/api/changelog/).`
 
@@ -224,5 +224,5 @@ Per the docs repo `AGENTS.md` stop condition:
 | File path | `platform-documentation/changelogs/<YYYY>/<MM-DD>_<kebab-title>.mdx` |
 | Branch | `changelog/<YYYY-MM-DD>` (today, NZ-local) |
 | Doc search scope | all of `developer/` and `user/` (articles, guides, reference, glossary), plus `beta/` if relevant |
-| Style rules | `STYLE_GUIDE.mdx` §1.1.4 (past tense), §2.1 (changelog format) |
+| Style rules | `STYLE_GUIDE.mdx` §2.3 (tense), §7.6 (changelog format), §7.7 (API changelog) |
 | Repo rules | `platform-documentation/AGENTS.md` (scope, stop condition, ask-first list) |

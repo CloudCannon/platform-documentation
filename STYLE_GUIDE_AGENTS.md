@@ -1,1210 +1,452 @@
 # CloudCannon Style Guide — Agent Reference
 
-Machine-readable style rules for AI agents and automated linters. These rules are a companion to the human-readable guide at `STYLE_GUIDE.mdx`, which contains the full prose explanations, examples, and rationale behind every rule. When rules conflict or a case is ambiguous, `STYLE_GUIDE.mdx` is authoritative.
+Machine-readable rules for AI agents and linters. Every rule has a `section` pointing to its full text and examples in `STYLE_GUIDE.mdx`, which is authoritative. When a case is ambiguous, read that section.
 
-**Before writing or editing any documentation, read `STYLE_GUIDE.mdx` in full.**
+**Before writing or editing documentation, read `STYLE_GUIDE.mdx` in full.**
 
-**For agents making updates to this file:** Also update the corresponding section in `STYLE_GUIDE.mdx` with the prose explanation and examples. Update the revision history in both files: `last_updated` and `style_guide_version` in the YAML block below, and the `Last Updated` and `Version` fields and the revision history table (Section 4) in `STYLE_GUIDE.mdx`.
+**When you change a rule here,** change the matching section of `STYLE_GUIDE.mdx` in the same change, and update `style_guide_version` and `last_updated` below and the `Version` and `Last Updated` fields in `STYLE_GUIDE.mdx`.
 
 ```yaml
-style_guide_version: "2.83"
-last_updated: "2026-11-05"
+style_guide_version: "3.0"
+last_updated: "2026-11-06"
 
-documentation_architecture:
+principles:
   single_source_of_truth:
-    prefer: "Specific, single-purpose pages. Split by discrete topic or distinct reading context (e.g. opt-in/configurable behavior vs default behavior). Splitting for specificity is good."
-    one_home: "Each behavior, feature, or screen has one home page. A general page may summarize a topic in a short paragraph and link to the specific page that covers it thoroughly — intended pattern, not duplication."
-    similarity_ok: "Similar content across pages covering DIFFERENT topics is accurate, not duplication (e.g. Snippets pages, where each snippet type behaves similarly but has its own home)."
-    avoid: "The SAME behavior or appearance documented in full on two pages, even when both are accurate — dilutes search and will drift. Consolidate to one authoritative page; others defer with a short summary and a link."
-    scope: "This rule governs ARTICLES, which compete with one another in search. It does NOT govern guide pages — see guides_exception and documentation_types.guide.self_contained_context."
-    guides_exception: "A guide page carries a reader through a task, so it MAY fully restate a concept an article already owns rather than linking out for the definition. Deliberate duplication, conditional on glossary terms on first mention and assumptions stated in the guide's index.mdx. Mirrors STYLE_GUIDE.mdx §2.4.6a."
-    always_cross_link: true
-    tie_breaker: "When pages disagree, accuracy wins, not recency. App behavior and STYLE_GUIDE.mdx are the ultimate tie-breakers; fix toward them."
+    section: "1.2"
+    rule: "Each behavior, feature, or screen has one home page. Don't document the same behavior in full on two articles; the other defers with a short summary and a link. Always cross-link related pages."
+    applies_to: "articles only; guide pages may restate concepts (7.4.5)"
+  tie_breaker:
+    section: "0"
+    rule: "App behavior wins over this guide and over any page. Between pages, accuracy wins, not recency."
   assumed_app_state:
-    unified_configuration: "The documentation assumes every Organization uses unified configuration. Describe the app with unified configuration on; do not mention the *Use Unified Configuration* checkbox or UI that appears only without it. Docs-wide, so do not restate it in a guide's index.mdx prerequisites or an article's 'Before we begin' sentence, and do not report its absence as a review finding. Mirrors STYLE_GUIDE.mdx §1.7.2."
+    section: "1.3"
+    rule: "Describe the app with unified configuration on. Never mention the *Use Unified Configuration* checkbox, never restate the assumption in prerequisites, and never report its absence as a finding."
+  describe_dont_sell:
+    section: "1.4"
+    rule: "Describe what a feature does. Never characterize it, and never claim a capability the implementation lacks. Overstatement is a factual error."
+  experiential_description:
+    section: "1.5"
+    applies_to: "details.category: Explanation, and what-is-*.mdx guide pages"
+    rule: "Describe what the reader sees and can do, not internal mechanics. Mechanics belong in 'How it works' sections and reference pages."
+  write_for_quoting:
+    section: "1.6"
+    rules:
+      - "Each section stands alone: no 'this', 'it', 'as described above', or 'the previous step' pointing into another section"
+      - "Prerequisites, plan or permission limits, and irreversibility at the top of the section"
+      - "UI text quoted exactly, never paraphrased"
+      - "State what the page covers, and what it doesn't where a reader could assume otherwise"
+      - "No 'typically' or 'in most cases' on a claim that always holds; otherwise say exactly when it applies"
+  section_placement:
+    section: "1.7"
+    user: "Tasks done in the CloudCannon app"
+    developer: "Tasks done in configuration files or a local development environment"
+    partner: "Tasks only a Partner Program member can do; link to user/developer articles for ordinary Organization behavior"
+    no_shared_titles: "A user/ and a developer/ article never share the same or nearly the same title."
+  support_escalation:
+    section: "1.8"
+    rule: "Send readers to support only where the docs can't solve the problem. Say why support is needed and what to have ready. Never 'contact support' as a general fallback."
+  scope:
+    section: "0"
+    covers: "Articles, guides, glossary, and changelogs in platform-documentation"
+    excludes: ["generated configuration reference (configuration-types/STYLE_GUIDE.md)", "CloudCannon app UI text"]
+
+prohibited_words:
+  section: "1.4, 5.5"
+  words: ["powerful", "seamless", "seamlessly", "effortless", "robust", "intuitive", "blazing-fast", "smart", "simply", "just", "easy", "easily", "obviously", "clearly", "useful", "click here", "read more"]
+
+voice_and_mechanics:
+  baseline:
+    section: "2.1"
+    rules:
+      - "Active voice"
+      - "Second person ('you')"
+      - "Positive instructions, except in warnings"
+      - "Plain language, no idioms; dates as YYYY-MM-DD or spelled out"
+      - "Gender-neutral language; singular 'they'"
+      - "Alt text on every image; never rely on color or position alone"
+  we:
+    section: "2.2"
+    rule: "Use 'you' for the reader's actions. 'We' only in: guides (what the guide covers), introduction-to-*.mdx scaffolding (one or two sentences), a sentence recording a CloudCannon company action, and prescribed phrases ('Before we begin, this article assumes…', 'our support team', 'our [Plan]')."
+  tense:
+    section: "2.3"
+    behavior: "simple present ('Collections appear'), never future"
+    step_outcomes: "future ('CloudCannon will open…')"
+    steps: "imperative"
+    changelogs: "past"
+  simple_present_reader_actions:
+    section: "2.3"
+    rule: "Never describe the reader's actions in simple present in a main clause ('you add', 'you select'). Use can (possible), need to / must (required), present perfect (done), or the imperative (a step)."
+    exempt: "Conditional or time clauses where the reader's action triggers what CloudCannon does: 'When you select a file, CloudCannon…', 'If you click the *Save* button…'"
+    purpose_clauses: "Rewrite with the infinitive: 'to coordinate updates', not 'while you coordinate updates'."
+    also: "Don't chain short simple-present sentences into a sequence; join them, or use a numbered list if the reader does the steps."
+    includes: "Relative clauses ('…, which you choose on the *Details* page')."
+    incorrect: ["Once it does, you add the *Site* to a *Site Subdomain*.", "You choose the *Site Building Mode* on the *Details* page under *Site Settings*."]
+    correct: ["Once it does, you can add the *Site* to a *Site Subdomain*.", "You can change the *Site Building Mode* on the *Details* page under *Site Settings*."]
+  referents:
+    section: "2.4"
+    rule: "Frame solutions as reader actions ('You can fix this by…'), not 'X fixes this'. Never leave 'both', 'this', or 'these' without a clear referent."
+  punctuation:
+    section: "2.5"
+    oxford_comma: true
+    list_periods: "complete sentences only"
+    em_dash: "sparingly, no spaces"
+    double_hyphen_in_prose: false
+    contractions: "allowed, except in important notices and other warnings"
+    stranded_prepositions: "allowed; rewrite shorter where possible; 'to which' not required"
+    em_dash_limit: "At most one per paragraph; prefer a comma, colon, parentheses, or new sentence. Definition lists exempt."
+  headings:
+    section: "2.6"
+    rule: "Sentence case, CloudCannon terms capitalized, no italics, no GlossaryTerm, no skipped levels."
+  abbreviations:
+    section: "2.7"
+    rule: "Spell out on first use with the abbreviation in parentheses. Exempt: API, URL, HTML, CSS. Never 'GIT'."
+  numbers:
+    section: "2.8"
+    rule: "Spell out one to nine; numerals for 10+, measurements, percentages, versions. Never start a sentence with a numeral."
+  spelling:
+    section: "2.9"
+    rule: "US English everywhere except code, keys, paths, quoted external content, and proper nouns."
 
 terminology:
-  disambiguation:
-    editor:
-      rule: "Use 'editor' only for an editing interface, and only when immediately preceded by the name of that interface. Never use 'editor' to mean a person."
-      for_interfaces:
-        - "Visual Editor, Content Editor, Data Editor, Source Editor (UI names per italics rules)"
-        - "code editor, IDE, or named product (e.g. VS Code) for where developers write code"
-        - "rich text editor, WYSIWYG editor, or name the host UI"
-      for_people: "Use a specific role term: Organization Member, translator, content author. Never 'editor' or 'editors'."
-      compounds_allowed_when_context_clear:
-        - "Visual Editor API"
-        - "inEditorMode"
-        - "editor-only (preview vs live Site when sentence names the environment)"
-    interface:
-      rule: "Never use 'the interface' as a stand-in for a part of CloudCannon. Name the surface — the Visual Editor, the Data Editor, the App Sidebar, a page — or rephrase to 'in CloudCannon'. A reader cannot act on 'the interface', and the phrase carries no extractable fact when a passage is quoted out of context. Same family as the editor rule above. Mirrors STYLE_GUIDE.mdx §1.3.3."
-      correct:
-        - "Editor Links let you link to other pages in CloudCannon."
-        - "…resolved by CloudCannon in the *Data Editor* following your update."
-      incorrect:
-        - "Editor Links let you link to other sections of the interface."
-    switcher:
-      rule: "Do not use 'switcher' as the name of a CloudCannon UI element that already has one. The control that moves between Organizations or clients is the *Context Menu*, headed *Switch Organization* or, inside a Partner Organization, *Switch Client*. Mirrors STYLE_GUIDE.mdx §1.3.3."
-      not_a_blanket_ban: "'Locale switcher' is the name of the floating control the Rosey CloudCannon Connector adds to the Visual Editor; it has no other name and stays. docshot_key values are filenames, not prose, and are unaffected."
-      correct:
-        - "Open the *Context Menu* on the *Organization* *Card*."
-        - "a floating locale switcher appears in the corner of the preview"
-      incorrect:
-        - "Open the Organization switcher."
-  settings_navigation_hierarchy:
-    rule: "Name a settings destination by its location, not its label — the same label can be a page in one area and a section in another. Verify location before choosing the noun."
-    org_settings: "Org Settings contains PAGES (Details, Branding, People, Subscription, etc.). Refer to each as a 'page': 'the Details page under Org Settings'. Never call an Org Settings destination a 'section'."
-    people_page: "The People page (a page under Org Settings, formerly the Team page) contains TABS: Members, Groups, and Guests. The Guests tab appears only with the org:settings:details:read permission. Refer to these as 'tabs': 'the Members tab'. Members, Groups, and Guests are not pages."
-    project_settings: "The Project Settings tab (in the Project view) contains SECTIONS (Details, Repository, Branch Defaults, Deploy Previews, etc.). Refer to each as a 'section': 'the Repository section'."
-    collision_note: "Details exists in both Org Settings (a page) and Project Settings (a section) — the correct noun depends on which area the doc is describing."
-    correct:
-      - "Navigate to the *Details* page under *Org Settings*."
-      - "Open the *Members* tab on the *People* page."
-      - "In the *Project Settings* tab, open the *Repository* section."
-    incorrect:
-      - "Navigate to the *Details* section in *Org Settings*."  # it is a page, not a section
-      - "Open the *Members* page."  # Members is a tab on the People page
-
-  plan_capitalization:
-    rule: "Plan names are capitalized AND italicized. The product noun 'Plan' must never appear bare — a tier name or the word 'Subscription' must immediately precede it every time. Write '*[Tier] Plan*' (*Standard Plan*, *Team Plan*, *Enterprise Plan*, *Lite Plan*) or '*Subscription Plan*' (plural *Subscription Plans*). Rephrase every former head-noun, state-descriptor, and attributive use to carry 'Subscription'."
-    italicize_and_capitalize:
-      - "Named tiers: *Standard Plan*, *Team Plan*, *Enterprise Plan*, *Lite Plan*"
-      - "Generic product noun: *Subscription Plan*, *Subscription Plans*"
-    never_bare_plan:
-      rule: "'Plan' as the product noun never stands with only an article, possessive, or adjective in front of it, and never modifies another noun on its own. Rephrase so a tier name or 'Subscription' immediately precedes 'Plan'."
-      rewrites:
-        - "your plan / the plan / each plan -> *your Subscription Plan* / *the Subscription Plan* / *each Subscription Plan*"
-        - "change plans / a range of plans -> *change Subscription Plans* / *a range of Subscription Plans*"
-        - "current plan / paid plan / new plan / legacy plan -> *current Subscription Plan* / *paid Subscription Plan* / *new Subscription Plan* / *legacy Subscription Plan*"
-        - "plan pricing / plan limits / plan changes / plan details -> *Subscription Plan* pricing / *Subscription Plan* limits / *Subscription Plan* changes / *Subscription Plan* details"
-    glossary_link:
-      rule: "*Subscription Plan* takes a glossary link on first mention (comp.GlossaryTerm, term /user/glossary/s/subscription-plan.yml, glossary_term_name 'Subscription Plan'); subsequent mentions are italicized with no link. Each named tier also takes a glossary link on its first mention, using its own entry (l/lite-plan.yml, s/standard-plan.yml, t/team-plan.yml, e/enterprise-plan.yml); link each tier separately."
-    documentable_plans:
-      rule: "Only four plans may be named in documentation: Standard, Team, Enterprise, Lite. Never name Pro, Business, Developer, Agency, Free, or Personal — not in article bodies, plan-tier notices, glossary descriptions, or plan-comparison statements — even when a feature flag in `app` enumerates them."
-      allowed: ["Standard", "Team", "Enterprise", "Lite"]
-      never: ["Pro", "Business", "Developer", "Agency", "Free", "Personal"]
-      scope: "This rule governs PLAN NAMES only. It does not touch other terms that happen to contain these words — *Free Trial* is a separate CloudCannon feature and stays; so does the *Developers* Permission Group, which is unrelated to the deprecated Developer plan. Only suppress the word when it names a Subscription Plan tier."
-      why:
-        - "Pro, Business, Developer and Agency are deprecated and no longer offered."
-        - "Personal is the database default every Organization starts on (`organisations.plan` defaults to `cc_personal`), so it is a starting state rather than a tier anyone selects."
-        - "There is no `free` plan entry in the app at all."
-      verifying_gating:
-        rule: "Gating is expressed as feature flags rather than plan names (`has_feature?('custom-permissions')`, not a check for 'Team'). Confirm the flag first, then work out which plans carry it. Do not derive the allowed list from `plan_details.yml` flags — Lite is marked `visible: false` alongside Personal, so neither `visible: true` nor `legacy: false` selects the right set."
-        lives_in: ["config/user_config/plan_details.yml", "config/user_config/feature_categories.yml", "app/models/concerns/organisation_extensions/billing.rb"]
-      no_gate_to_document:
-        rule: "When a feature is available on every documentable plan, there is no tier gate — do not invent one, and leave generic 'change to a Subscription Plan that includes X' wording alone."
-    ui_labels_exempt:
-      rule: "UI labels match the app verbatim, regardless of this rule (reproduce exact casing)."
-      capitalized_in_app: ["Review your Subscription Plan (button)", "Update your Subscription Plan (page)", "Your Subscription Plan (page)", "Plan resources (label)"]
-    correct:
-      - "Your trial starts on the *Standard Plan*."
-      - "You can upgrade your *Subscription Plan* at any time."
-      - "If your usage is above your new *Subscription Plan's* limits, resolve the flagged resources."
-    incorrect:
-      - "Your trial starts on the Standard plan."              # tier name not capitalized or italicized
-      - "You can upgrade your Plan at any time."               # bare product noun; write *Subscription Plan*
-      - "You can upgrade your subscription plan at any time."  # lowercase and not italicized
-      - "Compare plan pricing."                                # attributive bare 'plan'; write *Subscription Plan* pricing
-
-  required_terms:
-    product_name: "CloudCannon"
-    git_providers:
-      - "GitHub"
-      - "GitLab"
-      - "Bitbucket"
-    static_site_generators:
-      - "Jekyll"
-      - "Hugo"
-      - "Eleventy"
-      - "Astro"
-      - "Next.js"
-      - "Gatsby"
-      - "SvelteKit"
-      - "Nuxt"
-  
-  capitalized_concepts:
-    - "Site"
-    - "Organization"
-    - "Collection"
-    - "Organization Member"
-    - "Permission Group"
-    - "Permission"
-    - "Scope"
-    - "Exception"
-    - "Resource"
-    - "Base Domain"
-    - "Subdomain"  # the CloudCannon object on a Custom Domain; generic DNS sense stays lowercase (see subdomain_vs_dns_subdomain)
-    - "Redirect Subdomain"
-    - "Site Subdomain"
-    - "Fallback Redirect"
-    - "SSL Certificate"  # also *Custom SSL Certificate*; modifiers stay lowercase (a wildcard *SSL Certificate*)
-    - "DNS Provider"
-    - "Schema"
-    - "Structure"
-    - "Configuration File"
-    - "Dataset"
-    - "Visual Editor"
-    - "Content Editor"
-    - "Data Editor"
-    - "Source Editor"
-    - "Data Panel"
-    - "API Object"  # the Visual Editor API object from useVersion(); generic plural "API objects" stays lowercase
-    - "Collection Browser"
-    - "File Browser"
-    - "Sites Browser"
-    - "Organizations Browser"
-    - "Filter Bar"
-    - "Card"
-    - "Error Card"
-    - "Context Menu"
-    - "Site Navigation"
-    - "Section Navigation"
-    - "Site Header"
-    - "App Sidebar"
-    - "Trial Countdown"
-    - "Git Provider"
-    - "Git Repository"
-    - "Access Review"
-    - "Seat"
-    - "Health Check"
-    - "Visual Data Previews"  # deprecated v0 Visual Editor API feature; still a CloudCannon concept, so capitalized and italicized
-    - "Visual Data Bindings"  # deprecated data-cms-bind feature; capitalized and italicized as above
-  
+  product_names:
+    section: "3.1"
+    correct: ["CloudCannon", "GitHub", "GitLab", "Bitbucket", "Eleventy", "Next.js", "SvelteKit", "VS Code"]
+    incorrect: ["Cloud Cannon", "cloudcannon", "Github", "Gitlab", "11ty (in prose)"]
+  cloudcannon_terms:
+    section: "3.2"
+    source: "user/glossary/*/*.yml entries with cloudcannon_term: true. List them with: grep -l 'cloudcannon_term: true' user/glossary/*/*.yml"
+    form: "As the entry's glossary_term_name spells it, adjusted only for plurals and possessives."
+    rule: "Capitalize and italicize in body text, as one span. Keep capitals but drop italics in headings, link text, and alt or other plain-text attributes."
+    new_terms: "Create a glossary entry with cloudcannon_term: true. Never add terms to the style guide."
+    general_entries: "cloudcannon_term: false entries take a GlossaryTerm on first mention and stay plain after."
+    ui_elements: "Italicized under ui_italics whether or not they have an entry (Section Navigation, Trial Countdown, Error Card have none)."
+    exception: "Write *Exception*; its entry is named Permission Exceptions."
+  never_italicize:
+    section: "3.2"
+    generic: ["account", "user", "file", "assets", "uploads", "layout", "routing", "markup", "link", "browser", "domain", "email", "URL"]
+    acronyms: ["DAM", "SSG", "API", "CDN", "DNS", "HTTP", "CORS", "XSS", "SSO", "SAML"]
+    external_services: ["Git", "GitHub", "GitLab", "Bitbucket", "AWS", "Azure", "Make", "Zapier", "Okta"]
+    file_formats: ["HTML", "CSS", "JavaScript", "YAML", "JSON", "Markdown", "MDX"]
   preferred_terms:
-    "Git Repository": ["repo", "git repo", "Git repository"]
-    "Git Provider": ["source provider", "git host", "Git provider"]
-    "Site files": ["source files"]
-    "Configuration File": ["config file"]
-    "front matter": ["frontmatter", "Front Matter"]
-    "webpage": ["web page"]
-    "website": ["web site"]
-    "email": ["e-mail"]
-    "sign in": ["login (as verb)"]
-    "log in": ["login (as verb)"]
-    "dropdown": ["drop-down", "drop down"]
-    "checkbox": ["check box"]
-    "modal": ["dialog", "popup", "popover"]
-    "filename": ["file name"]
-    "insecure": ["unsecure"]
-    "Organization Member": ["Team Member", "team member"]  # the app renamed the term
-    "Guest Access": ["Client Sharing"]  # the app renamed the feature
-    "People page": ["Team page"]  # the Org Settings page the app renamed
-
+    section: "3.2"
+    replace:
+      "repo / git repo / Git repository": "*Git Repository*"
+      "source provider / git host / Git provider": "*Git Provider*"
+      "config file": "*Configuration File*"
+      "kebab menu / three-dot menu / overflow menu": "*Context Menu*"
+      "Team Member / team member": "*Organization Member*"
+      "Client Sharing": "*Guest Access*"
+      "Team page (Org Settings)": "*People* page"
+      "Team and Enterprise plans": "*Team or Enterprise Plan*"
+      "frontmatter / Front Matter": "front matter"
+      "web page / web site": "webpage / website ('static site' and 'static site generator' are fine)"
+      "e-mail": "email"
+      "login (verb)": "log in / sign in"
+      "drop-down / check box / dialog / popup / popover": "dropdown / checkbox / modal"
+      "file name": "filename"
+      "unsecure": "insecure"
+  term_vs_ordinary_word:
+    section: "3.3"
+    rule: "Italicize when the word names the CloudCannon thing; plain when it carries its ordinary meaning."
+    plain_examples:
+      Permission: "you have permission to publish"
+      Scope: "out of scope"
+      Exception: "with the exception of"
+      Subdomain: "subdomains you haven't configured (DNS sense)"
+      Access Review: "run an access review each quarter (the activity)"
+      Free Trial: "how long the trial lasts (a period)"
+      Health Check: "your client health (a condition)"
+      Members: "add members to a *Permission Group* (relational); test: does 'Organization Members' fit?"
+      Hosting Bandwidth / Build Time: "purchase additional bandwidth (a quantity)"
+    scope_values: "*Project*, *Site*, *Group*, *Base Domain* italic; Global plain. A value and *Scope* are two spans: a *Site* *Scope*. Italicize *Permission* only where it names an object in the app."
+    always_italic_no_plain_form: ["Seat", "Add-On", "Overage"]
+    seat: "Names capacity, never a person. 'Inviting an *Organization Member* uses a *Seat*'; never 'invite a *Seat*', never capacity as a member count."
+    ui_labels_verbatim: ["Add subdomain", "Bandwidth", "Health", "Danger", "Warning", "Informational", "Passed"]
+  unlabeled_containers:
+    section: "3.4"
+    rule: "Containers such as *Filter Bar*, *Card*, and *App Sidebar* are terms though the app shows no label. Don't call a term invented because it isn't in app source; verify against existing docs."
+  plans:
+    section: "3.5"
+    documentable: ["Standard", "Team", "Enterprise", "Lite"]
+    never_name: ["Pro", "Business", "Developer", "Agency", "Free", "Personal"]
+    scope: "Plan names only. *Free Trial* and the *Developers* group are unaffected. Don't derive the set from plan_details.yml flags."
+    form: "*Standard Plan*, *Team Plan*, *Enterprise Plan*, *Lite Plan*, *Subscription Plan*. Never bare 'plan' or 'Plan': a tier name or 'Subscription' must precede it."
+    glossary_link: "First mention of *Subscription Plan* and of each tier links its glossary entry (s/subscription-plan.yml, l/lite-plan.yml, s/standard-plan.yml, t/team-plan.yml, e/enterprise-plan.yml)."
+    ui_labels_verbatim: true
   release_stages:
-    rule: "Name release stages with both words capitalized and no italics. Never 'Open Beta', 'closed beta', or 'beta' on its own for a stage. Mirrors STYLE_GUIDE.mdx §1.3.5."
-    internal_beta: "Internal Beta: CloudCannon staff only. Never documented, announced in a changelog, or named where readers can see it. No glossary entry."
-    private_beta: "Private Beta: customers on request. Documented in the beta/ section with the Private Beta pricing notice. Not announced in the main changelog."
-    public_beta: "Public Beta: everyone, but still in development, so CloudCannon may change it. Documented in the main docs with the Public Beta important notice, and announced in the changelog, saying it is in Public Beta."
-    glossary: "Private Beta and Public Beta have glossary entries linking to /documentation/beta/."
+    section: "3.6"
+    names: ["Internal Beta", "Private Beta", "Public Beta"]
+    form: "Both words capitalized, no italics. Never 'Open Beta', 'closed beta', or bare 'beta'."
+    internal_beta: "Never documented, announced, or named."
+    private_beta: "Documented in beta/ with the Private Beta notice; not in the changelog."
+    public_beta: "Documented with the Public Beta notice; announced in the changelog as Public Beta."
+  vague_stand_ins:
+    section: "3.7"
+    editor: "Only directly after an interface name (*Visual Editor*, code editor, rich text editor). Never a person. Allowed compounds: Visual Editor API, inEditorMode, editor-only."
+    the_interface: "Never. Name the surface or write 'in CloudCannon'."
+    switcher: "Never for a named element (the Organization or client control is the *Context Menu*). 'Locale switcher' is correct."
+  who_can_do_something:
+    section: "3.9"
+    rule: "In body prose, describe capability by permission, not role: 'If your *Permission Group* has the `X` permission, you can…'. Where a control needs a permission, say what to do when it's missing. Name a plan only after confirming the feature flag."
+  permission_group_names_in_prose:
+    section: "3.8"
+    rule: "One italic span with the app's group name: *Owners Permission Group*, *Partner Permission Group*. Never *Owner Permission Group* or *Owners* *Permission Group*. Add 'Default' only when contrasting with custom groups."
 
-prohibited_phrases:
-  - "click here"
-  - "read more"
-  - "simply"
-  - "just"
-  - "easy"
-  - "obviously"
-  - "clearly"
-  - "powerful"
-  - "seamless"
-  - "seamlessly"
-  - "effortless"
-  - "robust"
-  - "intuitive"
+describing_the_ui:
+  navigation_nouns:
+    section: "4.1"
+    pages: "App Sidebar destinations, Site Navigation destinations, and Org Settings destinations (Details, Branding, People, Subscription)"
+    tabs: "People page: Members, Groups, Guests (Guests needs org:settings:details:read). Project page: Publishing, Project Settings"
+    sections: "Project Settings destinations: Details, Repository, Branch Defaults, Deploy Previews"
+    rule: "Choose the noun by location, not label. Capitalize the name, lowercase the level."
+  ui_italics:
+    section: "4.2"
+    rule: "Italicize every UI element name in body text, matching the app's label. Italicize the name, not a following descriptor ('the *Project* page'). Possessive inside italics (*Site's*). Italicize external service field names (*AllowedOrigins*)."
+    no_italics_in: ["headings", "link text", "alt and other plain-text attributes"]
+    ordinary_word_labels: "A label that is also an ordinary word (Save, Publish, Delete) is italic only when it names the control: 'Click the *Save* button', but 'save your changes'."
+    never_italics_for: ["emphasis", "code", "file names", "paths"]
+  control_type:
+    section: "4.3"
+    rule: "Name the control type after the label (button, link, icon, tab, dropdown, option, menu item, field, checkbox, toggle): 'Click the *Apply Coupon* button'. Never bare 'Click *X*'."
+    variable_labels: "Bracket the variable inside the italics: *Delete [Project Name]*, *Select [Plan Name]*. Never quote only the fixed part, or one variant."
+  navigation_flow:
+    section: "4.4"
+    order: ["App Sidebar", "item in the browser", "sub-item", "modal or section"]
+  arrows:
+    section: "4.5"
+    rule: "No arrow characters in prose."
 
-voice_and_tense:
-  voice: "active"
-  person: "second"
-  tense:
-    articles: "present"
-    instruction_steps: "imperative"
-    instruction_outcomes: "future"
-    changelogs: "past"
-  contractions: "allowed"
-  user_focused_language:
-    rule: "Frame actions and solutions from the user's perspective, not the system's"
-    correct:
-      - "You can fix this by updating your Collection URLs."
-      - "You can address this by configuring the postbuild script."
-    incorrect:
-      - "Updating your Collection URLs fixes this."
-      - "This step covers both."
-    also_avoid: "Vague shorthand references like 'both', 'this', or 'these' without spelling out what they refer to. Always write out the full referent."
-  experiential_feature_description:
-    scope: "Explanation articles and 'What is...' pages within guides only"
-    rule: "Describe features from the user's perspective — what they see and can do — rather than the system's internal mechanics"
-    correct:
-      - "Elements whose source text has changed are highlighted with amber borders."
-      - "A floating locale-switching tool appears in the bottom right of the *Visual Editor*."
-      - "You can change which version of a page you are seeing."
-    incorrect:
-      - "The Connector detects all data-rosey-tagged elements and injects the locale switcher interface."
-      - "It then connects each tagged element to its corresponding entry in the locale JSON."
-    note: "Reserve internal process descriptions ('the system detects… injects… connects…') for 'How it works' subsections or reference documentation."
-  describe_dont_sell:
-    rule: "Describe what a feature or API does, plainly and accurately. Do not use marketing or value-laden language, and never claim a capability the product does not have."
-    reference: "STYLE_GUIDE.mdx §1.1.9"
-    avoid_marketing_words:
-      - "powerful"
-      - "seamless"
-      - "effortless"
-      - "robust"
-      - "intuitive"
-      - "blazing-fast"
-      - "smart"
-      - "useful"
-    correct:
-      - "Pass an Input configuration to control where the file is uploaded and which asset sources are offered."
-      - "Resolves to undefined if the file does not exist."
-    incorrect:
-      - "Pass an Input configuration to control the upload destination, filename, and allowed types."
-      - "Gracefully handles any missing file."
-    overstatement_is_a_factual_error: "Most damaging in reference and developer documentation, where readers act on the exact claim. Document only what the implementation does; trace each claim to code, configuration, or observed UI behavior before writing it."
-  first_person_plural_we_exceptions:
-    articles:
-      - article_path: "/documentation/developer-articles/what-is-the-visual-editor-api/"
-        note: "Company dogfoods public Visual Editor API (see prose §2.2.5 Exception 1)"
-      - filename_pattern: "introduction-to-*.mdx"
-        note: "Section-introduction articles may use editorial scaffolding such as 'we cover:' or 'Let's briefly introduce these topics.' Keep to one or two sentences per intro; body must still use 'you' for reader actions (see prose §2.2.5 Exception 2)"
-    guide_transition_sentences: "'we'll' is permitted in the closing transition sentence of guide pages (e.g. 'In the next step of this guide, we'll...')"
-
-formatting_rules:
-  oxford_comma: true
-  sentence_case_headings: true
-  ui_elements_italicized: true   # body text only; see headings_no_italics
-  code_inline_backticks: true
-
-  headings_no_italics:
-    rule: "Do not italicize CloudCannon terms or UI elements in headings. Headings stay in plain text (sentence case) even where the same term is italicized in body text. Capitalize CloudCannon terms as usual; only the italics are dropped. Also never use comp.GlossaryTerm in a heading. Mirrors STYLE_GUIDE.mdx §1.2 Headings."
-    correct:
-      - "Branching from the Main Branch"
-      - "What Subscription Plan does my Organization use?"
-    incorrect:
-      - "Branching from the *Main Branch*"
-      - "What *Subscription Plan* does my *Organization* use?"
-
-  bold_usage:
-    rule: "Use bold only for headings/labels inside Notice components and for term names in bulleted definition lists (**Term** — definition). Never use bold for emphasis, UI elements, button or menu names, or inline term definitions. Use italics for UI elements and terms, and Notice components for emphasis. Mirrors STYLE_GUIDE.mdx §1.4.2."
-    use_for:
-      - "Headings, labels, or callouts inside Notice components"
-      - "Term names in bulleted definition lists, followed by an em dash and the definition (e.g. * **User** — The Organization Member who wants to access CloudCannon.)"
-    do_not_use_for:
-      - "Emphasis (use a Notice component instead)"
-      - "UI elements, button names, or menu options (use *italics*)"
-      - "Inline term definitions within sentences or paragraphs"
-
-  emoji_policy:
-    general: "Do not use emojis in documentation"
-    exceptions:
-      - "Guide introduction pages (index.mdx): minimal emoji permitted in the welcome opening"
-      - "Guide more-resources pages (more-resources.mdx): minimal emoji permitted in the congratulatory opening sentence"
-    limits: "Maximum one emoji per page, only in the permitted locations above"
-    never_in: ["body content", "instruction steps", "reference material", "changelogs", "glossary entries", "explanation articles"]
-
-  ui_element_formatting:
-    pattern: "*[Element Name]*"
-    examples:
-      - "*Save* button"
-      - "*Site Navigation*"
-      - "*+ Add* dropdown"
-    name_control_type:
-      rule: "When instructing the reader to interact with a control, name its type after the italicized label (button, link, icon, tab, dropdown, field, checkbox, toggle). Never a bare 'Click *X*'. The label is italicized; the type descriptor stays plain (see compound_nouns_with_concepts). Applies most in instruction steps but holds anywhere an interaction is directed. Mirrors STYLE_GUIDE.mdx §1.4.1 (Name the Control Type)."
-      correct:
-        - "Click the *Apply Coupon* button."
-        - "Enter your code in the *Coupon Code* field."
-      incorrect:
-        - "Click *Apply Coupon*."
-      exception: "When the descriptor is part of the literal label (e.g. the *Project Settings* tab), the whole name is the label; do not add a second descriptor."
-    interpolated_labels:
-      rule: "When a control builds its label from a value (the plan, Project, or Organization Member it acts on), put the variable part in square brackets inside the italics: *Delete [Project Name]*, *View as [Organization Member Name]*, *Select [Plan Name]*. The control-type descriptor stays plain and outside the italics. Never quote only the fixed part of the label, never hardcode one variant, and do not talk around it with a generic phrase — the bracketed placeholder carries the label shape the reader matches against the screen. Mirrors STYLE_GUIDE.mdx §1.4.1 (Labels That Include a Variable)."
-      correct:
-        - "Click the *Delete [Project Name]* button."
-        - "Select the *View as [Organization Member Name]* option."
-        - "Click the *Select [Plan Name]* button under the *Subscription Plan* you want."
-      incorrect:
-        - "Click the *Select* button."            # partial quote; the button reads "Select Standard"
-        - "Click the *Select Standard* button."   # hardcodes one variant
-        - "Click the button for the plan you want."  # talks around the label
-  
-  concept_capitalization:
-    rule: "Capitalize when referring to CloudCannon-specific concept"
-    examples:
-      correct:
-        - "A Collection is a group of files."
-        - "Each collection in your Site..."
-      incorrect:
-        - "A collection is a group of files."
-        - "Each Collection in your Site..."
-
-documentation_types:
-  # CloudCannon uses a modified Diátaxis framework with the following types:
-  # - Explanation (understanding-oriented)
-  # - Instructions (task-oriented, like "how-to guides")
-  # - Guides (learning-oriented, like "tutorials")
-  # - Glossary (reference)
-  # - Changelogs (informational, not part of traditional Diátaxis)
-
-  filename_matches_title:
-    rule: "An article's filename (which sets its URL slug) must be the slugified version of its details.title: lowercase, hyphens for spaces, no special characters. Title and slug must always stay in sync."
-    on_rename: "If you change a title, rename the file to match in the same change, update every link and related_articles entry pointing to it, and add a redirect in .cloudcannon/routing.json if the old URL has shipped to main."
-    exception: "Changelogs use a date-prefixed descriptive slug (MM-DD_descriptive-title.mdx), not the title."
-
-  changelog:
-    diataxis_category: "informational"
-    purpose: "Document product changes and updates over time"
-    filename_pattern: "MM-DD_descriptive-title.mdx within changelogs/YYYY/"
-    required_front_matter:
-      - "_schema"
-      - "title"
-      - "date (ISO 8601 in New Zealand time: +13:00 during NZ Daylight Time, late September to early April, +12:00 otherwise; publish time; drives ordering)"
-    title_fallback: "general-fixes (when a release has no notable features)"
-    scope: "Document only features shipped to all users. Exclude Internal Beta, Private Beta, and otherwise unreleased features (terminology.release_stages) and their supporting plumbing; announce Public Beta features as Public Beta (error handling, migrations, API wiring), even if merged during the period covered."
-    required_sections:
-      - "Features & Improvements"
-      - "Fixes"
-    dependency_rollup: "Roll up Dependabot/npm_and_yarn/bundler/patch-only bumps into a single closing Fixes line: 'Updated dependencies to patch security vulnerabilities.'"
-    tense: "past"
-    entry_shape: "Lead with a past-tense verb, then an 'allowing you to…' capability clause, then locate the controls descriptively. Convey what the reader can now do via 'allowing you to…', never 'You can now…'. Pattern: Added *[Name]*, allowing you to *[capability]*. [Where the controls live, stated descriptively.]"
-    entry_reason: "Every entry gives the reader a reason. The 'allowing you to…' clause states what the reader gains, never a restatement of the feature's name. Renames, moves, and changed defaults also state why (why the name changed, what the new location or default changes for the reader). When a new option sits alongside an existing one that still works, say what the new option does that the existing one could not, and that the existing one is unchanged, so readers don't assume they must migrate."
-    api_changes: "List API changes in the API changelog (documentation_types.api_changelog), not the main changelog. End Features & Improvements with this sentence, word for word: 'Updated the CloudCannon API, which is in Public Beta. For more information, please read our [API changelog](/documentation/developer-reference/api/changelog/).' An update that changes only the API can have the standard sentence as its only entry."
-    nested_detail: "Sub-bullets explaining how a feature works keep a past-tense lead and describe behaviour in the descriptive present; never instructional ('You can now…', 'Click Save')."
-    grouping: "When a release changes several areas of CloudCannon, group Features & Improvements under ### headings, one per theme. Order groups by what readers meet first: the UI they open, then setup and configuration, then administration (emails, billing). End with an 'Other improvements' group; the api_changes sentence stays its last entry. Sentence case, plain text headings. Fixes is not grouped. Mirrors STYLE_GUIDE.mdx §2.1.3 (Grouping a Large Release)."
-    headline_and_detail: "Each top-level bullet is a headline: past-tense verb, 'allowing you to…' clause, documentation link. Mechanics (controls added, timings, edge cases) go in sub-bullets. Mirrors STYLE_GUIDE.mdx §2.1.4 (Headline and Detail)."
-    permissions: "Name a permission only when it gates a whole page or area. Leave it out of entries about a single button or control; the linked article carries it. Mirrors STYLE_GUIDE.mdx §2.1.4 (Permissions in Changelog Entries)."
-    avoid:
-      - "You can now… (present-tense instruction)"
-      - "Go to X to… (instructional rather than descriptive)"
-    preferred_verbs:
-      - "Added"
-      - "Changed"
-      - "Improved"
-      - "Removed"
-      - "Fixed"
-  
-  api_changelog:
-    purpose: "Record every change to the CloudCannon API, its endpoints, and its fields"
-    location: "developer/reference/api/changelog/YYYY/MM-DD_descriptive-title.mdx"
-    url: "/documentation/developer-reference/api/changelog/ (list), with an RSS feed at /documentation/developer-reference/api/changelog/feed.xml"
-    required_front_matter:
-      - "_schema"
-      - "title (names the change to the API, sentence case)"
-      - "date (same rules as changelog; matches the main changelog entry for the same update)"
-    introduction: "One or two sentences starting 'This update…' that say what changed and call out anything that breaks existing code"
-    sections_in_order:
-      - "Added: new endpoints, fields, parameters, and filters"
-      - "Changed: changed behavior, responses, status codes, permissions, and limits"
-      - "Deprecated: still works but has a replacement; name the replacement in the same bullet"
-      - "Removed: endpoints, fields, values, filters, and sorts that no longer work"
-      - "Fixes: bugs in the API, starting 'Fixed an issue where…'"
-    omit_empty_sections: true
-    style: "Same as changelog: past tense, leading verb, 'allowing you to…', entry_reason"
-    endpoints: "In code with method and full path (GET /api/v0/...). Later endpoints in the same bullet may shorten the shared path with '…'"
-    breaking_changes: "Describe in terms of what existing code sees (a moved field, a changed response shape)"
-
-  explanation:
-    diataxis_category: "understanding-oriented"
-    purpose: "Help users understand concepts, features, context, and best practices"
-    filename_patterns:
-      concept_definition: "what-is-*.mdx"
-      mechanism_question: "how-do-*.mdx | how-does-*.mdx"
-      context_benefits: "why-*.mdx"
-      best_practices: "best-practice-*.mdx | best-practices-*.mdx"
-      section_introduction: "introduction-to-*.mdx"
-    title_patterns:
-      concept_definition: "What is|What are"
-      mechanism_question: "How do|How does"
-      context_benefits: "Why [action/feature]"
-      best_practices: "Best practice for|Best practices for"
-      section_introduction: "Introduction to"
-    mechanism_question_vs_instructions:
-      rule: "An interrogative title starting 'How do' or 'How does' and ending in a question mark is an Explanation article — it asks how something works. The Instructions pattern 'How to [action]' is task-oriented and takes no question mark. Mirrors STYLE_GUIDE.mdx §2.2.3 and §2.3.3."
-      explanation: ["How do Partners access their Client Organizations?", "How does billing work in the Partner Program?"]
-      instructions: ["How to publish a Site"]
-    required_front_matter:
-      - "_schema: default"
-      - "_uuid: [auto-generated UUID]"
-      - "_created_at: [auto-generated timestamp]"
-      - "details.title"
-      - "details.description"
-      - "details.image"
-      - "details.category: [Explanation]"
-      - "details.related_articles: [optional array, max 3 items]"
-      - "author_notes.docshots"
-    docshots_values:
-      "Added!": "Every CloudCannon app screenshot the article needs is present as a DocShot."
-      "Needs docshots": "The article needs one or more CloudCannon app screenshots that do not exist yet."
-      "Not applicable": "The article does not need any CloudCannon app screenshots (e.g. it only has diagrams, code examples, or no images). Do not use this when a screenshot is warranted but missing — that is 'Needs docshots'."
-      warranted_test: "Whether a screenshot is needed is defined by docshot.warranted. These three values are unanswerable without it."
-    related_articles_structure:
-      max_items: 3
-      _type: ["developer_articles", "user_articles", "developer_guides", "user_guides"]
-      item: "[UUID of related article]"
-      guide_link_rule: "When linking to a guide, include only one page from that guide (normally the index). Do not list multiple pages from the same guide as separate items."
-    structure_varies_by_type:
-      concept_definition:
-        - "Opening definition"
-        - "Context and purpose"
-        - "Features and functionality"
-        - "Related information"
-      mechanism_question:
-        - "Opening answer to the title question"
-        - "How it works"
-        - "Variations and limits (optional)"
-        - "Related information"
-      context_benefits:
-        - "Introduction"
-        - "Benefits and use cases"
-        - "How it works (optional)"
-        - "Limitations (optional)"
-        - "Related information"
-      best_practices:
-        - "Introduction"
-        - "Best practices (multiple sections)"
-        - "Related information"
-      section_introduction:
-        - "Opening paragraph (who the articles are for, why it matters)"
-        - "Topic summary (bullet list; order must match navigation order)"
-        - "Topic sections (## heading per group; link order must match navigation order; do not cross-reference articles from other sections)"
-  
-  guide:
-    diataxis_category: "learning-oriented"
-    purpose: "Provide hands-on learning experiences through complete workflows"
-    filename_pattern: "[descriptive-name].mdx"
-    required_files:
-      - "index.mdx"
-      - "_data.yml"
-    required_front_matter:
-      - "_schema: default"
-      - "_uuid: [auto-generated UUID]"
-      - "_created_at: [auto-generated timestamp]"
-      - "details.title"
-      - "details.order"
-      - "details.image"
-      - "details.description"
-      - "details.start_nav_group: [null or section name string to group pages]"
-      - "details.related_articles: [typically null]"
-      - "author_notes.docshots: [Added! | Needs docshots | Not applicable]"
-    index_title: "Introduction"
-    note: "Guides use nested 'details' structure like articles"
-    description_length:
-      target_characters: 125
-      note: "Aim for ~125 characters; fits on a single line in guide listing cards without truncation"
-      no_colons: "Do not use colons (:) in description field values — they cause the Lume build to fail."
-    related_articles: "Always null; guide pages are linked via the guide's own navigation, not the related articles widget"
-    self_contained_context:
-      rule: "A reader should never have to leave a guide page to understand it. Where a guide depends on a concept an article already documents, RESTATE that concept in the guide rather than linking out for the definition. This is deliberate duplication and is the exception to documentation_architecture.single_source_of_truth, which governs articles competing in search. Mirrors STYLE_GUIDE.mdx §2.4.6a."
-      established_examples:
-        - "developer/guides/getting-started-with-cloudcannon/your-organization-on-cloudcannon.mdx — 'What is an Organization?'"
-        - "user/guides/subscribe-to-cloudcannon/choose-your-subscription-plan.mdx — 'Compare Subscription Plans'"
-        - "user/guides/editing-in-cloudcannon/publishing-your-changes.mdx — 'What is a Publishing workflow?'"
-        - "developer/guides/bookshop-astro-guide/using-structures.mdx — 'What are Structures?'"
-      extent: "Restate as much as the reader needs to follow the page, and no more. A guide page is not a second home for the concept; it carries the part the task depends on, in the guide's own framing."
-      conditions:
-        glossary_terms: "Every CloudCannon concept a guide restates takes a comp.GlossaryTerm on its FIRST mention on that page. This is what keeps restatement safe — the glossary entry stays the single source, the guide supplies the framing."
-        assumptions_in_index: "Assumptions about the reader's state (what they have set up, their Subscription Plan, their access) or prior knowledge go in the guide's index.mdx prerequisites, using the 'Before we begin, this guide assumes…' pattern. A guide that restates concepts but hides its assumptions has moved the problem, not solved it."
-        link_for_depth_not_definition: "Keep the cross-link to the article, but it must offer MORE than the guide covers ('For everything an Organization contains, please read our documentation on…'), never supply something the reader needed in order to continue."
-    prose_over_numbered_steps:
-      rule: "Guide pages use prose paragraphs for sequential content, not numbered lists"
-      rationale: "Guides are learning-oriented; prose feels collaborative and readable. Numbered steps belong in instruction articles only."
-      code_blocks: "Place code blocks between prose paragraphs at natural break points, not nested inside list items"
-      correct: "Navigate to the relevant *Collection* and enable *Configuration Mode*... Click *Edit Advanced*... enter your template string..."
-      incorrect: "1. Navigate to the *Collection*. 2. Enable *Configuration Mode*. 3. Click *Edit Advanced*."
-    intra_guide_navigation:
-      closing_cta_rule: "Do not end guide pages with standalone closing-CTA paragraphs (e.g. 'For more information, please read...') that link to another page in the same guide"
-      preferred_pattern: "Inline forward references only: embed the link naturally in surrounding prose (e.g. 'We'll discuss this further [later in this guide](/documentation/...)')"
-      also_avoid: "Standalone 'For more information, see...' sentences at the end of a page when the target is within the same guide"
-      transition_sentence:
-        rule: "End every guide page (except the index and more-resources pages) with a brief unlinked transition sentence previewing the next step"
-        pattern: "In the next step of this guide, we'll [describe what the next page covers]."
-        note: "This is distinct from a closing CTA — it does not link to the next page, it simply signals what's coming. 'we'll' is permitted in this sentence as part of the collaborative guide voice."
-        examples:
-          - "In the next step of this guide, we'll install Rosey and set it up on your Site from scratch."
-          - "In the next step of this guide, we'll configure your Collection URLs so the Visual Editor can find your pages."
-    more_resources_page:
-      purpose: "Closing page of every guide; congratulates the reader and points to next steps"
-      emoji: "A single emoji is permitted in the congratulatory opening sentence (e.g. 🎉)"
-      required_elements:
-        - "Congratulatory opening sentence acknowledging guide completion"
-        - "Support callout linking to https://cloudcannon.com/support/ (HTML anchor) and CloudCannon Community (external link with target=_blank rel=noopener)"
-        - "Contextual section headings (## level) that describe what the reader can do next, not bare topic labels"
-        - "One-sentence prose intro before each bullet list explaining why these resources are useful"
-        - "Bullet list entries formatted as: [Link text](/path/) — One sentence description"
-      heading_examples:
-        correct: ["Go further with Rosey", "CloudCannon configuration"]
-        incorrect: ["Rosey", "CloudCannon"]
-  
-  instructions:
-    diataxis_category: "task-oriented"
-    purpose: "Provide step-by-step guidance for specific tasks"
-    filename_pattern: "[action-verb]-*.mdx"
-    title_patterns:
-      - "Add a [thing]"
-      - "Configure [feature]"
-      - "Create a [thing]"
-      - "How to [action]"
-    required_front_matter:
-      - "_schema: default"
-      - "_uuid: [auto-generated UUID]"
-      - "_created_at: [auto-generated timestamp]"
-      - "details.title"
-      - "details.description"
-      - "details.image"
-      - "details.category: [Instructions]"
-      - "details.related_articles: [optional array, max 3 items]"
-      - "author_notes.docshots: [Added! | Needs docshots | Not applicable]"
-    related_articles_structure:
-      max_items: 3
-      _type: ["developer_articles", "user_articles", "developer_guides", "user_guides"]
-      item: "[UUID of related article]"
-      guide_link_rule: "When linking to a guide, include only one page from that guide (normally the index). Do not list multiple pages from the same guide as separate items."
-    step_format: "numbered_list"
-    lead_in_sentence:
-      rule: "Introduce every numbered list with a stem sentence naming the task and ending in a colon (e.g. 'To switch Organizations:'). Never jump from a heading straight into step 1."
-      rationale: "The reader must know what the steps accomplish before following them."
-    prerequisites:
-      rule: "When a task depends on prior setup or a separate action, state it as a prerequisite BEFORE the ordered list — in the intro prose, a 'Before you...' section, or the pattern 'Before we begin, this article assumes...'. Never encode a prerequisite as a numbered step; steps are actions within THIS task. Link to the prerequisite instructions."
-      example: "Before we begin, this article assumes you have already configured your Collections."
-      mirrors: "STYLE_GUIDE.mdx §2.3.4 item 2 (Prerequisites)"
-    numbered_steps:
-      content: "imperative_actions_only"
-      explanations: "prose_before_list | prose_after_list | prose_between_two_complete_lists"
-      assume_preceding_steps_complete: "Assume the reader has completed every earlier step. A step can rely on the state earlier steps leave behind, including the result of an earlier optional step. Do not add caveats to a step about what an earlier step makes available (e.g. 'This field is available once you select a *Site*'), and do not flag such dependencies in review. Prerequisites from outside the procedure still belong before the list (see prerequisites). Mirrors STYLE_GUIDE.mdx §2.3.5 (Numbered Lists for Steps)."
-      outcome_then_media: "The final outcome sentence ('CloudCannon will...') goes immediately after the numbered list. Any comp.DocShot or screenshot belongs AFTER the outcome sentence, not between the last step and the outcome. Order: steps -> outcome sentence -> DocShot. Mirrors STYLE_GUIDE.mdx §2.3.4 (Describe Outcomes)."
-      avoid_in_step_text:
-        - "Conceptual or background explanation that does not advance the task"
-        - "Definitions, rationale, or API behavior unless phrased as the next action"
-      code_blocks_after_list:
-        note: "After the final n. step with no n+1 following the block counts as after_last_step, not code_blocks_interrupting_ordered_lists"
-  
-  glossary:
-    diataxis_category: "reference"
-    purpose: "Provide quick lookup of terminology and definitions"
-    when_to_create:
-      rule: "Create a glossary entry for terms readers need to understand CloudCannon. Not limited to CloudCannon-coined terms — also create one for an important general/industry concept when CloudCannon's use of it is more specific than, or slightly different from, the general meaning."
-      qualifies_when_any:
-        - "CloudCannon-specific concept, feature, or UI element (Collection, Visual Editor, Publishing Workflow)"
-        - "General/industry term the reader needs to use CloudCannon, where CloudCannon's use is specific or slightly different (e.g. hosting bandwidth, build time, add-on, overage — CloudCannon defines what counts, how it's measured, and what happens at a limit)"
-        - "Term readers repeatedly encounter in the app or docs and benefit from an inline first-mention definition"
-      does_not_imply_italics: "A glossary entry alone does NOT make a term an italicised CloudCannon term. Italicisation on subsequent mentions is governed by the italicization_rules list; generic concepts with a glossary entry stay plain text after first mention."
-    filename_pattern: "[first-letter]/[term-name].yml"
-    location: "user/glossary/"
-    required_fields:
-      - "_schema: default"
-      - "glossary_term_name"
-      - "term_description"
-      - "documentation_link"
-    description_length:
-      target_sentences: "2-3"
-      target_percentage: "80%"
-      acceptable_short: "1 sentence for patterns (inputs, SSGs, file formats)"
-      acceptable_long: "4+ sentences for complex features"
-      max_words: 100
-    
-    sentence_structure:
-      sentence_1: "Core definition - What is it?"
-      sentence_2: "Context and purpose - How is it used?"
-      sentence_3_optional: "Additional context, cross-references, usage notes"
-    
-    italicization_rules:
-      use_asterisks_for:
-        ui_components:
-          - "Visual Editor"
-          - "Content Editor"
-          - "Data Editor"
-          - "Source Editor"
-          - "Data Panel"
-          - "App Sidebar"
-          - "Site Header"
-          - "Site Navigation"
-          - "Section Navigation"
-          - "Trial Countdown"   # the days-remaining trial indicator in the App Sidebar
-          - "Collection Browser"
-          - "File Browser"
-          - "Sites Browser"
-          - "Organizations Browser"
-          - "Filter Bar"   # the filter element above a list; the button inside it is Add Filter
-          - "Card"         # the repeated item block used throughout the app: browsers, lists, and inside inputs
-          - "Error Card"   # the red card the Visual Editor renders in place of an Editable Region it cannot render; capitalized but NOT asterisked inside DocShot alt text, which is plain text
-          - "Context Menu" # the menu a control opens in place; written as "the *Context Menu*", never prefixed with its heading
-        core_concepts:
-          - "Site"
-          - "Organization"
-          - "Project"
-          - "Collection"
-          - "Dataset"
-          - "Organization Member"
-          - "Permission Group"
-          - "Permission"
-          - "Scope"
-          - "Exception"
-          - "Resource"
-          - "Base Domain"
-          - "Subdomain"
-          - "Redirect Subdomain"
-          - "Site Subdomain"
-          - "Schema"
-          - "Structure"
-          - "Configuration File"
-          - "API Object"
-          - "Pull Request"
-          - "Git Provider"
-        features:
-          - "Build"
-          - "Git Repository"
-          - "Publish Branch"
-          - "Custom Domain"
-          - "Testing Domain"
-          - "Guest Access"
-          - "Site Sharing"
-          - "Publishing Method"
-          - "Publishing Workflow"
-          - "Hosting Bandwidth"
-          - "Build Time"
-          - "Add-On"
-          - "Overage"
-          - "Billing Period"
-          - "Free Trial"
-          - "Access Review"
-          - "Seat"
-          - "Health Check"
-          - "Fallback Redirect"
-          - "SSL Certificate"
-          - "Custom SSL Certificate"
-          - "DNS Provider"
-        all_input_types: true
-      
-      do_not_italicize:
-        - "account, user"
-        - "file, files, assets, uploads"
-        - "permission, scope, exception — ONLY in the generic English or verb/action sense; the CloudCannon concepts *Permission*, *Scope*, *Exception* are italicised (see concept_vs_action)"
-        - "layout, routing, markup, link"
-        - "building, editing, syncing (verbs)"
-        - "DAM, SSG, API, CDN, DNS, HTTP, CORS, XSS, SSO, SAML"
-        - "Git, GitHub, GitLab, Bitbucket"
-        - "HTML, CSS, JavaScript, YAML, JSON"
-        - "AWS, Azure, Make, Zapier, Okta"
-      
-      possessive_forms: "Include apostrophe-s inside italics (*Site's*)"
-
-      concept_vs_action:
-        rule: "Permission, Scope, and Exception are CloudCannon concepts that share a word with ordinary English. Italicise the NOUN (the object/field/value you configure, or the set someone holds); keep plain only the being-allowed or generic sense. Mirrors STYLE_GUIDE.mdx §1.4.1 Concept vs. Action."
-        italic_when_concept:
-          - "*Permission* — the noun: a configured object, or the set someone holds (add a *Permission*; the *Permission* `site:file:write`; *Permissions* control what actions you can perform; a *Group's* *Permissions*)"
-          - "*Scope* — the field on a permission (labeled *Scope* in the *Add Permission* modal); italicise it whenever it names the field, including in '[value] scope' phrases (a Global *Scope*; a *Site* *Scope*; each permission has a *Scope*; change the *Scope* to *Site*). Its concept values *Project*, *Site*, *Group*, *Base Domain* are italicised; Global stays plain — it is a value, not a separate concept"
-          - "*Exception* — a subtractive rule in a *Custom Permission Group* (add an *Exception*; *Exceptions* let you exclude files)"
-        plain_when_generic:
-          - "permission — ONLY the being-allowed sense, 'permission to [do something]' (you have permission to publish; give someone permission to edit)"
-          - "scope — generic sense only (out of scope; the scope of the project)"
-          - "exception — generic sense only (the exception is `site-branch`; with the exception of)"
-
-      subdomain_vs_dns_subdomain:
-        rule: "Italicize *Subdomain* (and the compounds *Redirect Subdomain* and *Site Subdomain*, one italic span each) when it names the CloudCannon object you add to a Custom Domain: it serves Sites or redirects, has its own page, hosting, HTTPS, and DNS settings, and is listed on the Subdomains tab. Keep 'subdomain' plain in the generic DNS sense, for an address that is not a CloudCannon object. Headings and link text capitalize without italics. App UI labels (*Add subdomain* button, *Delete subdomain* button) and quoted app messages stay verbatim. Mirrors STYLE_GUIDE.mdx §1.4.1 (Subdomain vs. subdomain)."
-        italic_when_concept:
-          - "add a *Subdomain* to your *Custom Domain*"
-          - "the *Subdomain* page"
-          - "a *Site Subdomain* with no *Site* yet"
-          - "delete a *Redirect Subdomain*"
-        plain_when_generic:
-          - "subdomains you haven't set up"
-          - "an unconfigured subdomain such as typo.example.com"
-          - "the wildcard certificate covers one level of subdomain"
-
-      unlabelled_containers_are_still_terms:
-        rule: "A UI element does not need a visible label in the app to be a CloudCannon term. Containers such as the Filter Bar, a Card, or the App Sidebar are named by the documentation even though the app renders no such string — the app labels the controls INSIDE them (Add Filter, Save). Never conclude a term is invented because it cannot be found in app source, and never rename a container to match a button it contains. Verify a container's name against existing documentation usage, not a source search. Mirrors STYLE_GUIDE.mdx §1.4.1."
-        examples:
-          - "*Filter Bar* is the element; *Add Filter* is the button inside it"
-          - "*Card* is the element; the app labels no string 'Card' in a list view"
-
-      compound_nouns_with_concepts:
-        rule: "When a CloudCannon concept is followed by a generic descriptor (page, tab, section, view, link, button), italicise only the concept, not the descriptor"
-        examples:
-          correct:
-            - "at the top of your *Project* page"
-            - "click the *Publishing* link in the *Site Navigation*"
-            - "the *Pull Requests* tab groups *Pull Requests*"
-          incorrect:
-            - "at the top of your *Project page*"
-            - "click the *Publishing link* in the *Site Navigation*"
-        exception: "Italicise the whole literal UI element name when the descriptor is part of the label (e.g. *Project Settings* is the actual tab label)"
-
-      seat_names_the_resource:
-        rule: "*Seat* is the unit of paid capacity a Subscription Plan includes; an Organization Member is a person who occupies one. Seats are COUNTED, not measured, so unlike Hosting Bandwidth and Build Time there is no lowercase quantity form — always capitalised and italicised, like Custom Domain. Mirrors STYLE_GUIDE.mdx §1.4.1."
-        correct:
-          - "your *Subscription Plan* includes three *Seats*"
-          - "inviting an *Organization Member* uses a *Seat*"
-          - "each *Site* with *Guest Access* turned on uses a *Seat*"
-        incorrect:
-          - "*Seats* can publish"          # Seats are capacity, not people
-          - "invite a *Seat*"              # you invite an Organization Member into a Seat
-          - "you have used three seats"    # no lowercase quantity form
-        prefer_over_member_count: "Where a sentence is about capacity being consumed, including by things that are not people, use Seat. 'Each Site with Guest Access turned on counts as one Organization Member' reads as a category error — the Site is not a member of anything. Write 'uses one Seat'."
-
-      health_check_names_the_check:
-        rule: "Health Check is one of CloudCannon's automated checks on an Organization — a failed build or sync, a Custom Domain that is not resolving, an expiring SSL certificate, a Free Trial ending, a Subscription needing attention, an inactive client. Italicise the named check whether singular or plural; leave 'health' plain where it describes a condition rather than the feature. Mirrors the artifact/practice split for Access Review. Mirrors STYLE_GUIDE.mdx §1.4.1."
-        correct:
-          - "a *Health Check* failed on one of your *Sites*"
-          - "your *Health Checks* are grouped by severity"
-          - "a summary of your client health"      # condition, not the feature
-          - "CloudCannon groups your *Health Checks* under *Danger*, *Warning*, *Informational*, and *Passed*"
-        incorrect:
-          - "a health check failed"                 # names the feature, so capitalise and italicise
-          - "a summary of your client *Health*"    # condition, not the feature
-        severity_groups_are_ui_labels: "The groupings a check is listed under (Danger, Warning, Informational, Passed) are UI labels — italicise them as UI elements, not as features."
-        three_forms:
-          rule: "The same word carries three forms, distinguished by what it names. Pick by referent, not by position."
-          feature: "*Health Check* — one automated check ('a *Health Check* failed on one of your *Sites*')"
-          tab_label: "*Health* — the UI label of the tab listing the checks on the Organization Home page ('open the *Health* tab')"
-          condition: "health — a condition rather than the feature, stays plain lowercase ('a summary of your client health')"
-
-      bare_members_capitalization:
-        rule: "Bare 'Members' is capitalized when it names the UI or stands in for the full member term. The Members tab under Org Settings and the controls beside it take the app's capital (Add Members), matching Groups / Add new Group. In prose, capitalize Members as shorthand only where the full member term is already established in the same passage. Leave 'members' lowercase where it names membership of a Permission Group, a Group, or a Site rather than of the Organization — that sense describes a relationship, not the term. Test by substitution: if the full member term fits, capitalize. Mirrors STYLE_GUIDE.mdx §1.4.1."
-        correct:
-          - "Open the *Members* tab."
-          - "Click the *Add Members* button."
-          - "Manage your *Organization Members* and *Permission Groups*. Add or remove *Members* from your *Organization*."
-          - "Permissions define what the members of this Group can do."
-        incorrect:
-          - "Open the *members* tab."           # UI label takes the app's capital
-          - "Click the *Add members* button."   # matches Add new Group
-          - "add Members to a *Permission Group*"  # Group membership is relational, stays lowercase
-
-      named_resource_vs_quantity:
-        rule: "Applies to the MEASURED resources (Hosting Bandwidth, Build Time): CloudCannon terms when you name the resource, but ordinary nouns when you state an amount. Italicise the named resource/feature/graph; leave the measured quantity in plain lowercase. A resource's billable-concept name and its UI-element label can differ (billed as 'Extra hosting bandwidth' -> term *Hosting Bandwidth*; the graph/tab that displays it -> label *Bandwidth*); italicise each as it appears and match the app for UI labels."
-        measured_resources: ["Hosting Bandwidth", "Build Time"]
-        examples:
-          correct:
-            - "your plan includes 100 GB of *Hosting Bandwidth*"  # named resource
-            - "a set amount of bandwidth / purchase additional bandwidth"  # quantity
-            - "the *Build Time* graph on the *Usage* tab"  # named graph
-            - "you have used three hours of build time"  # quantity
-          incorrect:
-            - "a set amount of *Hosting Bandwidth*"  # quantity, not the named resource
-        add_on_and_overage_always_capitalised: "Add-On and Overage are named mechanisms, not measured quantities — always capitalised + italicised (*Add-Ons*, *Overages*, *Add-On* charges, an *Add-On*'s cost). No lowercase quantity form. Note the capital O in Add-On."
-
-      group_names_in_permissions_notices:
-        rule: "Inside permissions notices, italicise individual Permission Group names (Owners, Developers, Editors, Technical Editors, Billing) as well as the broader *Default Permission Groups* / *Custom Permission Groups* link text"
-        examples:
-          correct:
-            - "Members of the *Owners* and *Developers* [Default Permission Groups]"
-            - "Members of the *Editors* and *Technical Editors* [Default Permission Groups]"
-          incorrect:
-            - "Members of the Owners and Developers [Default Permission Groups]"
-        note: "Applies inside permissions notices. Body prose discussing groups as a category can stay plain."
-
-      specific_group_names_in_body_prose:
-        rule: "When body prose names a specific Permission Group, put the group name and 'Permission Group' in ONE italic span: *Owners Permission Group*, *Billing Permission Group*, *Partner Permission Group*. Use the plural where the app's group name is plural (Owners, Editors, Technical Editors). Never split into two spans, and never singularise a plural group name."
-        add_default_when: "Insert 'Default' only when the default-vs-custom distinction is doing work in the sentence, normally a comparison with *Custom Permission Groups*: *Owners Default Permission Group*."
-        shorthand: "'*Owners* group' is acceptable in running prose after the full name has been used."
-        scope_note: "Does not change group_names_in_permissions_notices, which governs the notice pattern *Owners* [Default Permission Groups](...)."
-        partner_group_in_permissions_notices:
-          rule: "An action gated on Organisation#user_owner? is available to the *Owners* group AND the *Partner* group, because the policy matches creation_type ['owner', 'partner']. Name both in one clause using the multi-group notice pattern. The notice is that clause plus, where it applies, the Custom Permission Group sentence — nothing else."
-          form: "Members of the *Owners* and *Partner* [Default Permission Groups](/documentation/user-articles/what-are-default-permission-groups/) can [action]. [Custom Permission Groups](/documentation/developer-articles/what-are-custom-permission-groups/) cannot be granted this permission."
-          partner_is_a_default_group: "Include 'Default' in the link text. *Partner* is a Default Permission Group — auto-created rather than custom — even though it is not one of the five every Organization has."
-          custom_group_clause: "The second sentence is conditional: include it only when no permission string exists for the action, so the gate cannot be granted à la carte. Verify against the permission registry before claiming it. Write it exactly as in the form — plural 'Custom Permission Groups', the whole phrase as the link text, 'cannot be granted this permission'."
-          client_organization_scope: "The *Partner Permission Group* exists only in a Client Organization. Do not state that inside the notice; the notice names who can act, not where the group comes from. Where a reader needs the qualifier, put it in body prose."
-          never: "Do not omit *Partner* from an owner-gated action on the assumption that Owners covers it. Do not singularise 'Custom Permission Groups', and do not write the clause as 'no Custom Permission Group can be granted this action'."
-        examples:
-          correct:
-            - "Members of the *Owners Permission Group* in your *Partner Organization* see every client."
-            - "Only members of the *Owners Default Permission Group* can view, create, and delete *API Keys*. You can grant each of these actions to a *Custom Permission Group*."  # comparison, so Default earns its place
-          incorrect:
-            - "Members of the *Owners* *Permission Group*…"        # two spans
-            - "Members of the *Owner Permission Group*…"           # singular; the group is named Owners
-            - "CloudCannon adds you to the *Owners Default Permission Group*."  # nothing contrasted; drop Default
-
-    cross_reference_rules:
-      italicize_cloudcannon_terms: true
-      includes: "UI elements, core concepts, and features"
-      do_not_italicize: "generic terms, external services, file formats"
-      examples:
-        correct:
-          - "Once you group your files into *Collections*, they appear in the *Site Navigation* for easy access."
-          - "*Organization Members* are invited to your *Organization* to collaborate on *Sites*."
-          - "Each *Organization Member* has permissions assigned through *Permission Groups*."
-        incorrect:
-          - "Collections appear in the Site Navigation."  # Should italicize CloudCannon terms
-          - "Each Organization Member belongs to at least one Permission Group."  # Should italicize *Organization Member* and *Permission Group*
-    
-    link_format:
-      pattern: "/documentation/[user|developer]-articles/[slug]/"
-      include_documentation_prefix_for: "articles and guides only"
-      non_documentation_pages: "use a full absolute URL (e.g., https://cloudcannon.com/pricing/); never root-relative — basePath prepends /documentation/ and breaks it"
-      never_protocol_relative: "a leading // is read as a hostname; use a single leading / for documentation paths"
-      examples:
-        correct:
-          - "/documentation/user-articles/what-is-a-collection/"
-          - "/documentation/developer-articles/configure-collections/"
-          - "/documentation/developer-guides/okta-sso-saml/"
-          - "https://cloudcannon.com/pricing/"  # Non-documentation pages: absolute URL
-        incorrect:
-          - "/user-articles/what-is-a-collection/"  # Missing /documentation/
-          - "/user/articles/what-is-a-collection/"  # Wrong structure
-          - "/pricing/"  # Root-relative non-doc link — basePath breaks it to /documentation/pricing/
-          - "//documentation/developer-articles/..."  # Protocol-relative — resolves to https://documentation/...
-          - "/changelogs/..."  # Don't link to changelogs
-      
-      acceptable_empty_for:
-        - "File formats (HTML, CSS, JavaScript, YAML, JSON, TOML, CSV, etc.)"
-        - "External services (GitHub, GitLab, AWS, Azure)"
-        - "SSGs (Jekyll, Hugo, Eleventy, etc.)"
-        - "DAM providers"
-        - "Generic technical terms (API, HTTP, DNS, MIME, CORS, XSS)"
-        - "Subscription plans"
-        - "Self-explanatory UI elements"
-
-link_formats:
-  internal_articles:
-    pattern: "/documentation/[user|developer]-articles/[slug]/"
-    syntax: "[Link text](/documentation/...)"
-    examples:
-      - "/documentation/user-articles/what-is-a-collection/"
-      - "/documentation/developer-articles/configure-your-collections/"
-  
-  internal_guides:
-    user_pattern: "/documentation/user-guides/[guide-name]/[page-slug]/"
-    developer_pattern: "/documentation/developer-guides/[guide-name]/[page-slug]/"
-    syntax: "[Link text](/documentation/...)"
-    examples:
-      - "/documentation/user-guides/getting-started/create-a-site/"
-      - "/documentation/developer-guides/okta-sso-saml/"
-  
-  non_documentation_pages:
-    description: "Pages on cloudcannon.com outside /documentation/ (e.g. the marketing pricing page)"
-    syntax: '<a href="https://cloudcannon.com/[path]/">[Link text]</a>'
-    rule: "Use a full absolute URL in an HTML anchor; never a root-relative path. basePath prepends /documentation/ to any root-relative link, so /pricing/ breaks as /documentation/pricing/"
-    no_new_tab: "Same domain, so omit target=_blank — keep the reader in the same tab"
-    examples:
-      - '<a href="https://cloudcannon.com/pricing/">Team or Enterprise Plan</a>'
-
-  protocol_relative_links:
-    rule: "Never use a leading // — the browser reads the first segment as a hostname (//documentation/... resolves to https://documentation/...). Use a single leading / for documentation paths"
-
+formatting_and_links:
+  bold:
+    section: "5.1"
+    allowed: ["Notice headings", "the term in a list of definitions, followed by an em dash"]
+    never: ["UI elements", "inline definitions", "emphasis"]
+  emoji:
+    section: "5.2"
+    allowed: "One per page, only in the welcome on a guide's index.mdx or the congratulations on more-resources.mdx."
+  inline_code:
+    section: "5.3"
+    use_for: ["file names", "paths", "configuration keys", "values", "HTML elements", "CSS classes", "commands"]
+    method_references: "Body prose: `*.method()`; where methods on different objects sit side by side, name each object. Code blocks and their annotations: the code's own variable (`api.files()`, `file.claimLock()`)."
+  link_paths:
+    section: "5.4"
+    internal: "Markdown link with the full /documentation/ path (user-articles, developer-articles, partner-articles, user-guides, developer-guides, developer-reference, changelog)."
+    other_cloudcannon_pages: "HTML anchor with the full https://cloudcannon.com/ URL, same tab. Never root-relative (/pricing/ breaks)."
+    protocol_relative: "never"
+  link_text:
+    section: "5.5"
+    cross_link_frame: "please read our documentation on [link]"
+    rule: "In the frame, link text is a lowercase rephrase of the target title, never the title verbatim. Choose by grammatical shape, not category; term-named articles are still rephrased."
+    rephrase:
+      imperative_title: "gerund: Rename your Organization -> [renaming your Organization]"
+      what_title: "What are Branch Defaults? -> [what Branch Defaults are]"
+      how_title: "How does billing work in the Partner Program? -> [how billing works in the Partner Program]"
+      why_title: "Why update from a Publish Branch? -> [why to update from a Publish Branch]"
+      best_practice_title: "Best practices for Custom Permission Groups -> [best practices for Custom Permission Groups]"
+      noun_title: "a reference page or other noun title -> a descriptive noun phrase ([the permissions reference])"
+    inline_noun_link: "Where the link is the noun the sentence needs, link the term itself, capitalized."
+    action_link: "Where a sentence names the reader's action and another article has the steps, link the action as phrased, lowercase, long enough to say what is there."
+    no_related_articles_section: true
   external_links:
-    rule: "Always use HTML anchor tags for external links, never markdown syntax. Always target=_blank. The rel value depends on destination ownership."
-    rel_by_destination:
-      third_party: "rel='noopener noreferrer' — any destination NOT on a cloudcannon.com domain (github.com, gohugo.io, developer.mozilla.org, docs.imgix.com, forms.gle, etc.). noopener prevents tabnabbing; noreferrer stops the reader's doc URL leaking to the outside site."
-      cloudcannon_owned: "rel='noopener' — cloudcannon.com and its subdomains (e.g. community.cloudcannon.com). Keep the referrer so CloudCannon analytics attribute the traffic. NOTE: most cloudcannon.com links stay same-tab (see link_formats.non_documentation_pages); only add target=_blank + rel=noopener when a CloudCannon-owned link must open in a new tab."
-    syntax_third_party: '<a href="[url]" target="_blank" rel="noopener noreferrer">[Link text]</a>'
-    syntax_cloudcannon_owned: '<a href="https://community.cloudcannon.com/" target="_blank" rel="noopener">[Link text]</a>'
-    reason: "Opens in a new tab so users don't lose their place; noopener provides security benefits; noreferrer keeps the reader's doc URL from leaking to third parties"
-    correct: '<a href="https://gohugo.io/content-management/multilingual/" target="_blank" rel="noopener noreferrer">built-in multilingual support</a>'
-    incorrect:
-      - "[built-in multilingual support](https://gohugo.io/content-management/multilingual/)"  # markdown syntax for external link
-      - '<a href="https://gohugo.io/content-management/multilingual/" target="_blank" rel="noopener">built-in multilingual support</a>'  # third-party link missing noreferrer
-
-  ui_elements_in_links:
-    rule: "Drop italics when a UI element or Core Concept term (e.g. *Organization Member*, *Site*) is used as link text"
-    reason: "Link formatting (underline/color) already provides visual distinction; combining italics and links creates visual clutter"
-    correct: "[Data Editor](/documentation/articles/what-is-the-data-editor/)"
-    incorrect: "[*Data Editor*](/documentation/articles/what-is-the-data-editor/)"
-
-  cross_link_pointer:
-    rule: "When pointing readers to another article inline, use the sentence frame 'please read our documentation on [descriptive phrase]'. The link text is a lowercase descriptive rephrase of the target article's title — NEVER the verbatim title-cased article name, which duplicates the Pagefind result title."
-    rephrase_form_by_title_shape: "Choose the rephrase form from the title's grammatical shape, NOT its Diátaxis category. An action-verb (imperative) title takes the gerund rephrase even when the article is categorized Explanation."
-    rephrase_by_title_type:
-      action_verb_title: "Rephrase the action-verb (imperative) title as a lowercase gerund phrase, whether the article is categorized Instructions or Explanation. 'Rename your Organization' -> [renaming your Organization]; 'Review and merge a Pull Request' -> [reviewing and merging a Pull Request]; the Explanation article 'Share a Site with Site Sharing' -> [sharing a Site with Site Sharing]"
-      explanation_what_title: "'What is/are X?' -> [what X is] / [what X are] — lowercase 'what', verb moved to the end"
-      explanation_how_title: "'How do/does X <verb>?' -> [how X <verbs>] — lowercase 'how', drop the auxiliary do/does, conjugate the verb to agree with the subject ('How do Partners access their Client Organizations?' -> [how Partners access their Client Organizations]; 'How does billing work in the Partner Program?' -> [how billing works in the Partner Program])"
-      explanation_why_title: "'Why <verb> X?' -> [why to <verb> X]"
-    action_link_exception: "When a sentence names an action the reader takes and another article gives the instructions, the action itself may be the link instead of a separate 'please read our documentation on [X]' sentence (e.g. 'After you [connect a Custom Domain to your Organization](...), you can [add a subdomain to your Custom Domain](...)'). The link text is the action as the sentence phrases it, lowercase, and must say what the reader will find; a bare verb ('[connect]') is too short. Use the frame when the sentence doesn't name the action, and for closing 'For more information' pointers. Established usage (25 links across 24 articles). Mirrors STYLE_GUIDE.mdx §1.4.4 (Linking the Action in a Sentence)."
-    inline_noun_reference_exception: "When the link is a courtesy hover-to-learn-more on a noun already in the sentence (not a cross-link pointer), use that noun as the link text, capitalized per the CloudCannon term (e.g. [Testing Domain]), not a rephrased title."
-    position_decides_not_termhood: "Grammatical position, not whether the target is a CloudCannon term, decides bare-vs-rephrased. A term-named article is still rephrased when it sits in the cross-link frame ([what Custom Permission Groups are], [sharing a Site with Site Sharing] — NOT [Custom Permission Groups] or [Site Sharing]). Use the bare term only when it's the actual noun of the surrounding sentence (e.g. 'anyone in the [Default Permission Groups] can publish')."
-    examples:
-      correct:
-        - "To rename your *Organization*, please read our documentation on [renaming your Organization](/documentation/user-articles/rename-your-organization/)."
-        - "For more information, please read our documentation on [what Branch Defaults are](/documentation/developer-articles/what-are-branch-defaults/)."
-        - "For more information, please read our documentation on [what Custom Permission Groups are](/documentation/developer-articles/what-are-custom-permission-groups/)."  # CloudCannon term rephrased because it sits in the frame
-        - "For more information, read our documentation on [sharing a Site with Site Sharing](/documentation/user-articles/share-a-site-with-site-sharing/)."  # imperative-titled Explanation article -> gerund
-      incorrect:
-        - "To rename your *Organization*, see [Rename your Organization](/documentation/user-articles/rename-your-organization/)."  # verbatim title-cased name as link text
-        - "See [Customize your Organization branding](/documentation/user-articles/customize-your-organization-branding/)."  # verbatim title; also missing the 'please read our documentation on' frame
-        - "For more information, please read our documentation on [Custom Permission Groups](/documentation/developer-articles/what-are-custom-permission-groups/)."  # bare term in the frame; rephrase it
-
-renaming_and_removing_content:
-  section: "1.4.5"
-  rule: "When renaming, moving, or removing an article or guide that was live on `main`, add a 301 redirect in `.cloudcannon/routing.json`. Never leave a stub article behind; delete the old file and handle the redirect in routing.json."
-  redirect_required_when:
-    - "Renaming an article or guide (the URL slug changes with the filename)"
-    - "Moving an article between collections (e.g. developer-articles to user-articles)"
-    - "Removing an article entirely (redirect to the closest replacement or the parent section)"
-  exception_never_on_main:
-    rule: "If an article only ever existed on a branch and was never published to `main`, its URL was never live, so no redirect is needed. Repoint internal links to the new slug and delete the old file."
-  chain_existing_redirects: "If an older path already redirects to the old URL, update that entry to point to the new URL as well, so every path resolves in a single hop."
-  redirect_entry_shape: '{ "from": "/documentation/user-articles/old-slug/", "to": "/documentation/user-articles/new-slug/", "status": 301 }'
+    section: "5.6"
+    third_party: '<a href="…" target="_blank" rel="noopener noreferrer">'
+    cloudcannon_owned_new_tab: '<a href="…" target="_blank" rel="noopener">'
+    never: "Markdown syntax for external links"
+  renaming:
+    section: "5.7"
+    filename_matches_title: "Filename is the slugified details.title (changelogs excepted). Rename the file with the title and update links and related_articles."
+    redirect: "A page that was live on main needs a 301 in .cloudcannon/routing.json when renamed, moved, or removed. Chain older redirects so every path is one hop."
+    never_on_main: "No redirect needed; repoint links and delete the file."
+    no_stub_articles: true
 
 components:
   notice:
-    usage: "Tips, important information, permissions, pricing, and deprecation notices"
+    section: "6.1"
+    wording_carries_meaning: "info_type is absent from the Markdown export and search; the text alone must say what kind of notice it is."
     types:
-      - "info"
-      - "important"
-      - "permissions"
-      - "pricing"
-      - "deprecated"
-    notice_type_not_in_markdown_export: "Notice.toMarkdown discards info_type and emits a bare blockquote, so the notice type is absent from index.md, llms.txt, and llms-full.txt. The icon div is also data-pagefind-ignore=\"all\", so the type is invisible to search. The notice wording must carry its full meaning standalone — never rely on the type to signal severity, a gate, or deprecation. Mirrors STYLE_GUIDE.mdx §1.5.1."
-    syntax: "<comp.Notice info_type=\"[type]\">...</comp.Notice>"
-    placement:
-      info: "Inline, close to relevant content. Must not be the first element in an article."
-      important: "Can be first if the information affects the entire article; otherwise inline."
-      deprecated: "Must be first in article, before any other notice or content. Applies to the whole article; do not repeat per section. When an article documents a deprecated method alongside a current one, scope the notice to the method by naming it in the status sentence. Mirrors STYLE_GUIDE.mdx §1.5.1."
-      permissions: "Must be at the top of the article, immediately after front matter, before any body content. Always start with bold 'Permissions required' heading. When a pricing notice is also present, the pricing notice comes first and the permissions notice immediately follows it (see pricing_and_permissions_order)."
-      pricing: "Can be first if the entire feature is gated; otherwise inline. A Subscription Plan gate always starts with the bold 'Subscription Plan required' heading (see pricing_notice_content.plan_gate_heading). When both a pricing and a permissions notice are present, the pricing notice comes first (see pricing_and_permissions_order)."
-      pricing_and_permissions_order: "When an article genuinely needs both a pricing and a permissions notice (it gates on both plan and permission), place the pricing notice first, immediately followed by the permissions notice, before any other content. Pricing comes first because plan availability is the more fundamental gate — a reader on the wrong plan does not need the permission requirements. Mirrors STYLE_GUIDE.mdx §1.5.1."
-      notice_order_at_top: "When more than one top-of-article notice is present, the order is deprecated, then pricing, then permissions. Deprecation is the most fundamental gate: a reader who should not adopt a feature does not need its plan availability or permission requirements. Mirrors STYLE_GUIDE.mdx §1.5.1."
-      destructive_action_notice_stack: "For a destructive or irreversible action (e.g. deleting an Organization or Site), stack a permissions notice first (who can perform the action), immediately followed by an important notice stating the irreversibility and what is lost, before any other content. The irreversibility warning is a load-bearing caveat the reader must see before acting, so two notices at the top is expected here, not overuse. Mirrors STYLE_GUIDE.mdx §1.5.1."
-    permissions_notice_length:
-      rule: "Keep a permissions notice to one or two sentences. When the page's actions need several permissions, name them in one clause ('with the `X` and `Y` permissions'). A second sentence may add one short condition the reader needs before starting; never add a run of follow-on sentences saying which action needs which permission or where the rule applies. Put per-action detail at the top of the section for that action. If a permission applies only to some of the page's actions, leave it out of the notice and state it in those sections, so the notice doesn't overstate the gate. The Partner form keeps its Custom Permission Groups sentence (see partner_group_in_permissions_notices). Mirrors STYLE_GUIDE.mdx §1.5.1 (permissions, Length)."
-      correct:
-        - "Members of the *Owners*, *Developers*, and *Partner* [Default Permission Groups](…), or [Custom Permission Groups](…) with the `base-domain:settings:details:write` and `site:settings:hosting:write` permissions, can manage the *Sites* on a *Subdomain* and delete *Subdomains*."
-      incorrect:
-        - "…with the `base-domain:settings:details:write` permission, can manage the *Sites* on a *Subdomain*. Adding, swapping, or removing a *Site*… also requires the `site:settings:hosting:write` permission for that *Site*. This applies to the *Subdomain* page and the *Custom Domain* page alike."  # per-action conditions belong in the body
-    pricing_notice_content:
-      scope: "The pricing notice answers 'can I use this?', not only 'which plan is this on'. Use it for any access gate: a Subscription Plan tier, a Private Beta the reader must request access to, or a programme they must belong to. Reserve `important` for caveats about using a feature the reader already has. Mirrors STYLE_GUIDE.mdx §1.5.1."
-      non_plan_gate_form: "State the gate and how to get through it. Private Beta: '**This feature is available through a Private Beta.**' followed by what it covers and a support contact. If access is granted per account rather than per Organization, say so. Non-plan gates do not take the plan_gate_heading."
-      public_beta_form: "A Public Beta feature is not gated, so its notice is info_type important, not pricing: '**This feature is in Public Beta.**', a blank line, then '[Feature] is available to everyone, but is still in development, so CloudCannon may change it.' Mirrors STYLE_GUIDE.mdx §1.5.1."
-      plan_gate_heading:
-        rule: "A Subscription Plan pricing notice has two parts: the bold heading '**Subscription Plan required**', a blank line, then a plain (not bold) sentence stating the gate. Mirrors the 'Permissions required' heading on permissions notices. Only the heading is bold (bold_usage). The heading text is not italicized, matching headings_no_italics. Mirrors STYLE_GUIDE.mdx §1.5.1."
-        syntax: "<comp.Notice info_type=\"pricing\">\n  **Subscription Plan required**\n\n  This feature is available on our <a href=\"https://cloudcannon.com/pricing/\">Team or Enterprise Plan</a>.\n</comp.Notice>"
-      single_feature_form: 'This feature is available on our <a href="https://cloudcannon.com/pricing/">Team or Enterprise Plan</a>. OR *Feature Name* is available on our <a href="https://cloudcannon.com/pricing/">Team or Enterprise Plan</a>. (The sentence after the plan_gate_heading.)'
-      multiple_gates_form: "When different parts of a feature are gated on different plans, state each gate in its own sentence."
-      overview_article_form: "Name the gated sub-features the article actually discusses; do not list the full set of gated features under the parent"
-      examples:
-        correct:  # the sentence that follows the plan_gate_heading
-          - 'This feature is available on our <a href="https://cloudcannon.com/pricing/">Team or Enterprise Plan</a>.'
-          - '*Deploy Previews* are available on our <a href="https://cloudcannon.com/pricing/">Team or Enterprise Plan</a>.'
-          - 'Connecting a DAM is available on our <a href="https://cloudcannon.com/pricing/">Standard, Team, or Enterprise Plan</a>. Linking more than one DAM to a *Site* is available on our <a href="https://cloudcannon.com/pricing/">Enterprise Plan</a>.'
-          - '*Projects* are available on all *Subscription Plans*. *Site* branching and *Publishing Workflows* are available on our <a href="https://cloudcannon.com/pricing/">Team or Enterprise Plan</a>.'
-          - 'The *Pull Requests* tab and *Deploy Previews* settings are available on our <a href="https://cloudcannon.com/pricing/">Team or Enterprise Plan</a>. Other parts of the *Project Browser* are available on all *Subscription Plans*.'
-        incorrect:
-          - 'Some features are only available on our <a href="https://cloudcannon.com/pricing/">Team or Enterprise Plan</a>.'  # vague — doesn't say which features
-          - 'This feature is available on our [Team or Enterprise Plan](https://cloudcannon.com/pricing/).'  # non-doc links must be HTML anchors, not markdown
-          - '**This feature is available on our <a href="https://cloudcannon.com/pricing/">Team or Enterprise Plan</a>.**'  # earlier single-bold-sentence form with no heading; add the plan_gate_heading and unbold the sentence
-    deprecation_notice_content:
-      scope: "The deprecated notice answers 'is this still the right thing to use?'. Use it for any feature CloudCannon has stopped developing. Distinct from `important`, which carries a caveat about a feature that is current, and from `pricing`, which answers whether the reader can access the feature at all. Mirrors STYLE_GUIDE.mdx §1.5.1."
-      cloudcannon_position: "Deprecation means the same thing across every feature and is not a per-feature judgement: the feature is maintained, critical bugs are fixed, no new features or further development are planned, and existing Sites relying on the configuration will keep working. State this position; do not hedge about support. The continuity sentence names the Sites, not the configuration: 'Existing *Sites* relying on this configuration will keep working.', never 'Existing configurations keep working.' — what the reader is asking about is whether their Site breaks."
-      form: "Three sentences, one job each. (1) Status, in bold: name the feature and state that it is deprecated. (2) What deprecation means: the maintenance position above, plus the deprecation date where known. (3) What to use instead: name the replacement and link to it, or state that there is no replacement."
-      standalone_sentences: "Each sentence must stand alone. The bold status sentence is what an AI agent quoting the page out of context is most likely to carry, and the notice type does not survive the Markdown export (see notice_type_not_in_markdown_export)."
-      examples:
-        correct:
-          - '**Visual data bindings are deprecated.**'
-          - '**Legacy forms are deprecated.** CloudCannon continues to maintain legacy forms and fix critical bugs, but they receive no new features or further development.'
-        incorrect:
-          - "This feature has been deprecated. It is highly recommended you update."  # no maintenance position, no named replacement
-          - "Since October 2025, this method of visual editing has been deprecated."  # date without the position or the replacement
-    general_rules:
-      - "Prefer one notice at the start of an article (deprecated, permissions, pricing, or important — never info). Two exceptions where stacking at the top is expected: (1) an article gating on both plan and permission stacks pricing then permissions (see pricing_and_permissions_order); (2) a destructive/irreversible action stacks the permissions notice then an important irreversibility notice (see destructive_action_notice_stack). When a deprecated notice is present it precedes all others (see notice_order_at_top)."
-      - "Keep notice text concise"
-  
+      deprecated: "top of article"
+      pricing: "top of article"
+      permissions: "top of article"
+      important: "top if it applies to the whole article, otherwise beside its section"
+      info: "beside the content, never first"
+    order: ["deprecated", "pricing", "permissions", "important"]
+    destructive_actions: "Always an important notice at the top stating what is lost, after the permissions notice"
+    never_in_sections: ["pricing", "permissions"]
+    no_inherited_gates: "Don't repeat a parent feature's gate in a sub-feature article."
+    permissions:
+      section: "6.1.3"
+      heading: "**Permissions required**"
+      length: "One or two sentences. Name all permissions in one clause; per-action detail goes at the top of that action's section. Leave out permissions only some actions need."
+      group_names: "Italicized in the notice."
+      partner: "Name *Partner* alongside *Owners*; keep 'Default' in the link text. Don't explain Client Organizations in the notice."
+      no_permission_string: "Add '[Custom Permission Groups](…) cannot be granted this permission.' Verify against the registry first."
+      form: "Members of the *[Group]* [and *[Group]*] [Default Permission Groups](/documentation/user-articles/what-are-default-permission-groups/), or [Custom Permission Groups](/documentation/developer-articles/what-are-custom-permission-groups/) with the `[permission]` permission, can [action]."
+      owner_gated_form: "Members of the *Owners* and *Partner* [Default Permission Groups](/documentation/user-articles/what-are-default-permission-groups/) can [action]."
+    pricing:
+      section: "6.1.4"
+      heading: "**Subscription Plan required**"
+      sentence: "Plain, not bold: '[Feature] is available on our <a href=\"https://cloudcannon.com/pricing/\">[Plans]</a>.' Name the gated feature; one sentence per gate."
+      never: ["vague 'Some features…'", "a single bold sentence with no heading", "Markdown link to pricing"]
+    other_gates:
+      section: "6.1.5"
+      private_beta: "pricing type, heading '**This feature is available through a Private Beta.**', route to support"
+      public_beta: "important type, heading '**This feature is in Public Beta.**', 'available to everyone, but is still in development, so CloudCannon may change it'"
+    deprecated:
+      section: "6.1.6"
+      parts: ["bold status naming the feature", "maintained, critical bugs fixed, no further development; 'Existing *Sites* relying on this configuration will keep working'; date where known", "replacement with link, or say there is none"]
+      never: ["CloudCannon cannot guarantee support", "Existing configurations keep working"]
+  code_blocks:
+    section: "6.2"
+    no_plain_fences: true
+    multicodeblock:
+      use_for: "CloudCannon configuration (YAML/JSON toggle); markers ___N___"
+      required_attributes: ["language", "translate_into", "source"]
+    annotation:
+      rules: ["Number from 1, sequentially", "Each number matches a marker in the block it closes", "Placed after the closing fence, inside the component's closing tag", "One or two sentences, tied to the marked line; the explanation is also in prose before the block", "Surround annotation text with blank lines when it contains Markdown"]
+    codeblock:
+      use_for: "single-format file contents; markers are comments in the block's language: <!--N--> HTML, /*N*/ JS/TS/Astro/CSS, #N Shell/Python/Ruby; end of a complete line, never inside attributes"
+      required_attributes: ["language (never empty)", "source"]
+    prose_first: "Explain what the code does in prose before the block; annotations only tie a number to a line, in one or two sentences."
+    annotation_markdown: "Surround annotation text with blank lines when it contains Markdown."
   docshot:
-    usage: "UI screenshots and snippets"
-    required_attributes:
-      - "docshot_key"
-      - "alt"
-      - "title"
-      - "type"
-    types:
-      screenshot: "Full viewport screenshots showing the entire CloudCannon interface"
-      ui-snippet: "Cropped screenshots of specific UI elements like inputs, buttons, dropdowns, or modals"
-    naming: "Hyphenated names describing the page and state (e.g., Site-Settings-Syncing-Connected)"
-    warranted:
-      rule: "A DocShot earns its place where it shows what prose cannot. Required where the reader must locate something whose position is not obvious from its name (a tab inside a settings page, a control inside a modal, a conditionally visible panel), where the page walks through a screen or a multi-step flow, or where the text describes what something displays rather than only naming it."
-      not_warranted: "A single named control inside a numbered step ('Click the *Save changes* button'), a concept page with no UI, a configuration or code reference page."
-      placeholder: "Where a screenshot is warranted but not yet captured, place a [docshot] placeholder where it belongs and set author_notes.docshots to 'Needs docshots'. A placeholder marks work to do; its absence reads as a decision that no screenshot was needed."
-      pairs_with: "The inverse bound is avoid_near_duplicate_docshots — warranted governs too few, that rule governs too many."
-    avoid_near_duplicate_docshots:
-      rule: "Do not include a DocShot whose only difference from a sibling DocShot is a transient or removed indicator — a loading button label, a removed notification, a cleared warning, or a similar small visual change. Each DocShot must anchor a visually distinct state worth showing on its own."
-      avoid:
-        - "A 'before update' DocShot followed by an 'after update' DocShot whose only difference is the absence of the *Updates available* notification."
-        - "A 'before publish' DocShot followed by an 'after publish' DocShot where the only change is the *Publish* button now reading *Publishing…*."
-        - "A conflict-state DocShot followed by a success DocShot whose only difference is the cleared warning *Card*."
-      correct: "A 'before' and an 'after' DocShot that show meaningfully different UI — an empty form versus a form with results, or a list before versus after a structural change."
-      pairs_with: "The inverse bound is warranted — that rule governs too few screenshots, this one governs too many."
-      mirrors: "STYLE_GUIDE.mdx §1.5.2 (Avoid near-duplicate docshots)"
-
+    section: "6.3"
+    required_attributes: ["docshot_key", "alt", "title", "type"]
+    alt_form: "A screenshot of [page or element] shows [what it shows]."
+    type: ["screenshot", "ui-snippet"]
+    needed_when: ["locating something whose position isn't obvious", "walking through a screen or flow", "describing what something displays"]
+    not_needed: ["a single named control in a step", "concept pages without UI", "configuration and code reference"]
+    missing: "Place a [docshot] placeholder and set author_notes.docshots to Needs docshots."
+    no_near_duplicates: "Don't add a DocShot that differs from a sibling only by a transient indicator."
   docsimage:
-    usage: "Illustrations, diagrams, conceptual graphics, and external screenshots only. Never for CloudCannon app images — those use comp.DocShot."
-    required_attributes:
-      - "path"
-      - "alt"
-      - "title"
-      - "type"
-    use_for:
-      - "Illustrations and diagrams"
-      - "Screenshots that are not of the CloudCannon app — external services or live Site pages in a plain browser"
-      - "External screenshots (assets/external_screenshots/)"
-    never_use_for:
-      - "Screenshots of the CloudCannon app (use comp.DocShot instead)"
-      - "UI snippets showing CloudCannon interface elements (use comp.DocShot instead)"
-      - "Structural diagrams expressible in Mermaid syntax — flowcharts, sequence diagrams, decision trees (use comp.Mermaid instead)"
-
+    section: "6.4"
+    required_attributes: ["path", "alt", "title", "type"]
+    use_for: ["illustrations", "screenshots not of the CloudCannon app"]
   mermaid:
-    usage: "Structural diagrams whose source can be expressed in Mermaid syntax — flowcharts, sequence diagrams, decision trees, simple architecture sketches. Rendered in the reader's browser at page load via mermaid.js."
-    required_attributes:
-      - "chart (Mermaid source as a template literal)"
-      - "alt (full sentence describing the diagram for screen readers, no-JS readers, and Pagefind)"
-    optional_attributes:
-      - "caption (visible caption rendered below the diagram)"
-    syntax: "<comp.Mermaid alt=\"...\" chart={`graph LR\\n  A --> B\\n`} />"
-    use_for:
-      - "Flowcharts, branching diagrams, publish workflows"
-      - "Sequence diagrams (API calls, event flows)"
-      - "Small state machines, decision trees, or relationship graphs"
-    never_use_for:
-      - "Screenshots of the CloudCannon app (use comp.DocShot instead)"
-      - "Photographs, illustrations, or graphics that are not structural (use comp.DocsImage instead)"
-      - "Diagrams large enough that the source becomes harder to read than a hand-drawn image"
-    runtime:
-      render_location: "Client-side in the reader's browser."
-      script_loading: "An inline detector script in the base layout (_includes/layouts/base.tsx) lazy-imports mermaid.esm.min.mjs and svg-pan-zoom from pinned jsDelivr URLs only when document.querySelector('pre.mermaid') matches. Non-diagram pages do not fetch either library."
-      pan_zoom: "After mermaid.run() resolves, svg-pan-zoom attaches to each rendered SVG with controlIconsEnabled (visible +/- and reset buttons), drag-to-pan, fit/center on init, and mouseWheelZoomEnabled disabled (so page-scroll past a diagram doesn't trigger zoom). Re-attached after every theme-triggered re-render."
-      theme: "Theme follows document.documentElement.dataset.pfTheme; the script subscribes to MutationObserver on data-pf-theme and re-runs mermaid.initialize + mermaid.run when the reader toggles theme."
-      loader: "A spinner + 'Rendering diagram…' label is visible during render; CSS swaps to the rendered SVG once mermaid sets data-processed=true on the pre element."
-      noscript_fallback: "When JavaScript is disabled, the raw chart source and the loader are hidden via an inlined <style> in the <noscript> block, and the alt text is shown in italics."
-      pagefind: "The toMarkdown export emits '_[Diagram: {caption || alt}]_' so Pagefind indexes the alt/caption surface."
-
-  multicodeblock:
-    usage: "Configuration examples with YAML/JSON translation"
-    required_attributes:
-      - "language"
-      - "translate_into"
-      - "source"
-    annotation_marker: "___NUMBER___"
-    annotation_example: "_inputs___1___:"
-    use_cases:
-      - "CloudCannon configuration files"
-      - "Input configuration examples"
-      - "Any config users can write in YAML or JSON"
-  
-  codeblock:
-    usage: "File content examples in a single format"
-    required_attributes:
-      - "language"
-      - "source"
-    annotation_markers:
-      html: "<!--NUMBER-->"
-      javascript_typescript_astro_css: "/*NUMBER*/"
-      shell_python_ruby: "#NUMBER"
-    annotation_marker_rule: "Marker must match the language's comment syntax so Prism produces a .token.comment span, which the annotation processor converts to a colored square. Never place markers inside a tag's attribute list."
-    annotation_examples:
-      html: "<div class=\"hero\"> <!--1-->"
-      javascript: "import './styles.css'; /*1*/"
-      shell: "npm install rosey #1"
-    use_cases:
-      - "HTML files"
-      - "Markdown files"
-      - "JavaScript files"
-      - "Any single-format file content"
-  
-  annotation:
-    usage: "Numbered tie-ins from prose to specific lines in code examples"
-    placement: "Inside the </comp.CodeBlock> closing tag, after the closing code fence — not after the closing tag"
-    numbering: "Sequential starting from 1"
-    length: "1-2 sentences (concise); reference the marker, not the whole tutorial"
-    prose_before_code: "Body text before the block explains purpose, parameters, returns, and relationships; readers should not depend on annotations alone"
-    syntax: "<comp.Annotation number=\"N\">Explanation</comp.Annotation>"
-    inline_code: "Surround annotation text with blank lines so MDX processes it as markdown, enabling backtick inline code. Without blank lines, backticks appear as literal characters."
-    inline_code_example: "<comp.Annotation number=\"1\">\n\nTranslates the `alt` attribute using the key `hero.image-alt`.\n\n</comp.Annotation>"
-    note: "Used with both MultiCodeBlock and CodeBlock components"
-  
-  optionstable:
-    usage: "List hand-authored API options, method parameters, or configuration keys that are not sourced from the CloudCannon schema, with their types and descriptions. For schema-sourced keys, use referencedatatable instead."
-    required_attributes:
-      - "label (on each OptionsRow)"
-      - "type_markdown (on each OptionsRow)"
-    optional_attributes:
-      - "required (on each OptionsRow; boolean, renders a red Required pill next to the label)"
-    syntax: "<comp.OptionsTable>\n  <comp.OptionsRow label=\"option_name\" type_markdown=\"`string`\">\n    Description.\n  </comp.OptionsRow>\n</comp.OptionsTable>"
-    rules:
-      - "Use instead of markdown pipe tables for all reference content"
-      - "type_markdown accepts string, boolean, Object, Array, or other type names"
-      - "Inner content of each row supports markdown"
-      - "Do not use for CloudCannon configuration keys covered by the schema — use referencedatatable instead"
-    never_use_markdown_tables: true
-
-  referencedatatable:
-    usage: "Display a curated list of CloudCannon configuration keys pulled from the schema. Definitions, types, badges, and examples are sourced automatically — do not duplicate them in the article."
-    required_attributes:
-      - "section (on each ReferenceDataRow)"
-      - "ref_key (on each ReferenceDataRow)"
-    syntax: "<comp.ReferenceDataTable>\n  <comp.ReferenceDataRow section=\"type.Configuration\" ref_key=\"type._inputs.*.options.required\" />\n  <comp.ReferenceDataRow section=\"type.Configuration\" ref_key=\"type._inputs.*.options.values\" />\n</comp.ReferenceDataTable>"
-    valid_sections:
-      - "type.Configuration — CloudCannon Configuration File keys"
-      - "type.Routing — Routing keys"
-      - "type.InitialSiteSettings — Initial Site Settings keys"
-    ref_key_format: "type.{full_key} — e.g. type._inputs.*.options.required; variant suffixes use parentheses: type._inputs.*.options.empty_type(text)"
-    rules:
-      - "Order rows alphabetically by ref_key"
-      - "Article tables are intentionally curated — it is acceptable to omit keys; the reference section is the exhaustive source"
-      - "Do not include deprecated keys — they are documented in the reference section with the deprecation notice and recommended alternative"
-      - "When a parent key links to a reference page that fully documents its children, prefer listing only the parent"
-      - "Do not mix comp.OptionsTable and comp.ReferenceDataTable in the same table"
-
+    section: "6.5"
+    required_attributes: ["chart", "alt"]
+    optional_attributes: ["caption"]
+    use_for: ["flowcharts", "sequence diagrams", "state machines", "decision trees"]
   glossaryterm:
-    usage: "Inline glossary tooltip for terms with a glossary entry"
-    required_attributes:
-      - "term"
-    syntax: "<comp.GlossaryTerm term=\"/user/glossary/[letter]/[term].yml\">Display Text</comp.GlossaryTerm>"
-    rules:
-      - "Use on first mention of a term in an article's body prose only"
-      - "Term must have a corresponding YML file in user/glossary/"
-      - "Replaces markdown links on first use — do not combine with markdown links"
-      - "Subsequent mentions: use italics ONLY if the term is on the italicization_rules list (e.g. *Organization*, *Hosting Bandwidth*, *Overage*). A general concept that has a glossary entry but is NOT an italicised CloudCannon term stays in plain text after the first-mention comp.GlossaryTerm."
-      - "Display text can differ from glossary_term_name (plurals, derived forms)"
-      - "Never replace an existing markdown link with a glossary term — if text is already a link, leave it as a link"
+    section: "6.6"
+    required_attributes: ["term (path to the glossary .yml)"]
+    rule: "First mention in body prose of a term with a user/glossary/ entry. Never in headings, on linked text, or for terms without an entry."
+  optionstable:
+    section: "6.7"
+    use_for: "hand-written options not in the CloudCannon schema"
+    required_attributes: ["label (each OptionsRow)", "type_markdown (each OptionsRow)"]
+    optional_attributes: ["required (each OptionsRow)"]
+    no_markdown_tables: true
+  referencedatatable:
+    section: "6.8"
+    required_attributes: ["section (each ReferenceDataRow)", "ref_key (each ReferenceDataRow)"]
+    optional_attributes: ["display_label"]
+    sections: ["type.Configuration", "type.Routing", "type.InitialSiteSettings"]
+    rules: ["rows alphabetical by rendered label", "no deprecated keys", "list the parent where a page documents its children", "set display_label where the two-segment label loses context", "don't mix with OptionsRow"]
 
-validation_rules:
+page_types:
+  shared:
+    section: "7.1"
+    category: ["Explanation", "Instructions", "Reference"]
+    description: "One sentence, about 125 characters, never a colon."
+    related_articles: "optional, max 3; _type in user_articles, developer_articles, partner_articles, user_guides, developer_guides, partner_guides; one page per guide"
+    docshots_values:
+      "Added!": "every needed DocShot present"
+      "Needs docshots": "at least one needed DocShot missing"
+      "Not applicable": "no app screenshots needed; never when one is missing"
+    closing: "Inline links, never a '## Related articles' section."
+    prerequisites: "Before we begin, this article assumes…"
+  explanation:
+    section: "7.2"
+    required_front_matter: ["_schema: default", "_uuid", "_created_at", "details.title", "details.description", "details.image", "details.category: [Explanation]", "details.related_articles (optional, max 3)", "author_notes.docshots"]
+    titles: ["What is a/an X?", "What are X?", "How do/does X…? (with question mark)", "Why…?", "Best practice(s) for…", "Introduction to…"]
+    concept_opening: "A one- or two-sentence definition, never a lead-in."
+    mechanism_opening: "Answer the title question in the first one to three sentences."
+    section_introduction: "Topic and link order must match _data/navigation/*.yml; link only within the section."
+  instructions:
+    section: "7.3"
+    required_front_matter: ["_schema: default", "_uuid", "_created_at", "details.title", "details.description", "details.image", "details.category: [Instructions]", "details.related_articles (optional, max 3)", "author_notes.docshots"]
+    titles: "Imperative ('Add a file', 'How to [action]' without a question mark). Never gerunds."
+    steps:
+      - "Lead-in sentence ending in a colon before every list"
+      - "One action per step, imperative verb (Click, Select, Enter, Open, Navigate, Type, Upload, Choose); never 'Go to'; vary verbs across consecutive steps"
+      - "No explanations inside steps"
+      - "Assume earlier steps are complete; no caveats about what an earlier step enables"
+      - "Every step that opens or changes a screen states its result, in the future tense, in the same step"
+      - "Outcome sentence directly after the last step; DocShots after it"
+      - "No blocks between steps of one list; a block after the final step with no further steps is fine"
+  guide:
+    section: "7.4"
+    required_front_matter: ["_schema: default", "_uuid", "_created_at", "details.title", "details.order", "details.image", "details.description", "details.start_nav_group (null or group heading)", "details.related_articles: null", "author_notes.docshots"]
+    data_yml_required: ["_schema: guide_data", "guide_title", "guide_summary", "guide_icon", "guide_icon_invert_for_dark_mode", "initial_section_heading"]
+    data_yml_schema: "guide_data"
+    developer_guides_register_in: "developer/guides/index.mdx (combined_guides.yml is user guides only)"
+    front_matter: "order and start_nav_group required, no category, related_articles null, description ~125 characters with no colons"
+    index: "Title 'Introduction', order 1; welcome, overview, prerequisites ('Before we begin, this guide assumes…')"
+    pages: "Prose instructions, never numbered lists. 'Will' for the result of an action the page just described; present for general behavior. Forward references inline. End with an unlinked 'In the next step of this guide, we'll…' sentence (not on index or more-resources). No closing linked CTA."
+    self_contained: "May restate article concepts; GlossaryTerm on first mention per page; assumptions in index prerequisites; links offer depth, never something needed to continue."
+    more_resources: ["one-sentence congratulations", "support sentence with support team and CloudCannon Community links", "## headings named by next action", "intro sentence before each list", "'[Link] — one sentence' entries"]
+  glossary:
+    section: "7.5"
+    required_front_matter: ["_schema: default", "glossary_term_name", "term_description", "documentation_link (may be empty)", "cloudcannon_term"]
+    path: "user/glossary/[letter]/[term-name].yml"
+    fields: ["_schema: default", "glossary_term_name", "term_description", "documentation_link", "cloudcannon_term"]
+    cloudcannon_term: "true for a CloudCannon feature, concept, or UI element; false for a general concept, external product, or release stage."
+    opening: "A noun phrase that defines the term without repeating it ('A group of related files…'). Never 'X is…' or 'This is…'."
+    length: "Two or three sentences, under 100 words; one for simple terms, four or more for complex features."
+    abbreviation_opening: "An abbreviation of [Full Term]."
+    documentation_link: "Full /documentation/ path or full URL; prefer explanation articles; empty for generic terms; never a changelog."
+  changelog:
+    section: "7.6"
+    required_front_matter: ["_schema: default", "title", "date (ISO 8601, +13:00 in NZDT, +12:00 otherwise)"]
+    scope: "Shipped to all users. Exclude Internal Beta, Private Beta, and unreleased work."
+    filename: "changelogs/YYYY/MM-DD_slug.mdx; fixes-only releases use general-fixes"
+    front_matter: "_schema: default, title (sentence case), date (ISO 8601, +13:00 in NZDT, +12:00 otherwise)"
+    sections: ["Features & Improvements", "Fixes"]
+    grouping: "Large releases group Features & Improvements under ### themes ordered UI, setup, administration, ending '### Other improvements'. Never group Fixes."
+    verbs: ["Added", "Changed", "Improved", "Removed", "Fixed"]
+    entry: "Past-tense verb, 'allowing you to…' clause saying what the reader gains, documentation link. Mechanics in present-tense sub-bullets. Never instructions or 'You can now…'."
+    reasons: "Renames, moves, and changed defaults state why. A new option beside a working one says the existing one is unchanged."
+    permissions: "Only when the permission gates a whole page or area."
+    dependency_updates: "Updated dependencies to patch security vulnerabilities."
+  api_changelog:
+    section: "7.7"
+    required_front_matter: ["_schema: default", "title (names the change)", "date (same as the main changelog entry)"]
+    location: "developer/reference/api/changelog/YYYY/MM-DD_slug.mdx"
+    main_changelog_sentence: "Updated the CloudCannon API, which is in Public Beta. For more information, please read our [API changelog](/documentation/developer-reference/api/changelog/)."
+    sections: ["Added", "Changed", "Deprecated", "Removed", "Fixes"]
+    endpoints: "In code with method and full path."
+
+validation:
   check_for:
-    - "markdown_tables_used_instead_of_optionstable"
-    - "passive_voice"
-    - "missing_alt_text"
-    - "broken_internal_links"
-    - "markdown_syntax_used_for_external_links"
-    - "inconsistent_terminology"
-    - "missing_oxford_commas"
-    - "incorrect_capitalization"
-    - "non_italicized_ui_elements"
-    - "interaction_missing_control_type (a bare 'Click *X*' with no control-type descriptor like button/link/icon/tab/field)"
-    - "partial_ui_label_quote (an italicised label quoting only the fixed part of an interpolated control label, e.g. *Select* for a button that reads 'Select Standard'; use the bracketed placeholder form *Select [Plan Name]*)"
-    - "bold_used_for_emphasis (bold outside Notice headings and **Term** — definition lists; use *italics* for UI/terms, Notice components for emphasis)"
-    - "glossary_links_wrong_format"
-    - "changelog_fixes_present_tense"
-    - "instructions_without_numbered_steps"
-    - "instructions_missing_lead_in_sentence"
-    - "explanation_without_opening_definition"
-    - "plain_code_blocks_instead_of_components"
-    - "trailing_prepositions"
-    - "repeated_action_verbs_in_consecutive_steps"
-    - "instructions_missing_final_outcome_sentence"
-    - "docshot_missing_title_attribute"
-    - "images_interrupting_ordered_lists"
-    - "code_blocks_interrupting_ordered_lists"
-    - "docshot_before_outcome_sentence (a DocShot/screenshot placed between the last step and the outcome sentence; order must be steps -> outcome sentence -> DocShot)"
-    - "code_example_explanations_only_in_annotations"
-    - "explanatory_prose_inside_numbered_instruction_steps"
-    - "bare_editor_word_ambiguous_context"
-    - "vague_interface_reference (the phrase 'the interface' standing in for a named CloudCannon surface)"
-    - "switcher_naming_a_named_element (calling the Organization/client Context Menu a 'switcher'; 'locale switcher' is exempt)"
-    - "guide_page_closing_cta_to_sibling_page"
-    - "guide_page_related_articles_not_null"
-    - "ui_elements_in_links_no_italics"
-    - "related_articles_multiple_pages_from_same_guide"
-    - "impersonal_action_sentences (e.g. 'X fixes this' instead of 'You can fix this by X')"
-    - "system_focused_feature_description_in_explanation (in explanation articles and 'What is...' guide pages, prefer experiential language — what the user sees and can do — over internal mechanics descriptions)"
-    - "vague_shorthand_references (e.g. 'This step covers both' without spelling out the referents)"
-    - "settings_destination_wrong_noun (Org Settings destinations called 'sections' instead of 'pages'; Project Settings destinations called 'pages' instead of 'sections'; the People page's Members/Groups/Guests tabs mislabeled as pages or sections)"
-    - "permissions_notice_over_two_sentences (a run of follow-on sentences of per-action permission conditions; name all permissions in one clause and move per-action detail to the body)"
-    - "pricing_notice_missing_plan_heading (a Subscription Plan pricing notice without the bold 'Subscription Plan required' heading, or with the gate sentence still in bold)"
-  
+    - "markdown pipe tables in documentation pages"
+    - "markdown syntax for external or pricing links"
+    - "plain code fences"
+    - "prohibited words"
+    - "British spellings"
+    - "bare 'plan' / 'Plan' without a tier or 'Subscription'"
+    - "deprecated plan names"
+    - "non-italicized CloudCannon terms or UI elements in body text"
+    - "italics in headings, link text, or alt attributes"
+    - "bare 'Click *X*' without a control type"
+    - "partial quote of a variable control label"
+    - "bold outside notice headings and definition lists"
+    - "simple present for the reader's actions in a main clause"
+    - "'editor' as a person or without an interface name; 'the interface'; 'switcher' for a named element"
+    - "wrong navigation noun (page, tab, section)"
+    - "cross-link text quoting the target title verbatim"
+    - "'## Related articles' section"
+    - "backward references across sections ('as described above', 'the previous step')"
+    - "capability described by role instead of permission"
+    - "generic 'contact support' with no reason or details to have ready"
+    - "permissions notice over two sentences, or missing *Partner* on an owner-gated action"
+    - "pricing notice without the 'Subscription Plan required' heading"
+    - "instructions: missing lead-in, explanations in steps, repeated verbs, blocks between steps, missing outcome sentence, DocShot before the outcome sentence"
+    - "guide pages: numbered lists, closing linked CTA, related_articles not null"
+    - "changelogs: present tense, 'You can now…', missing reason"
   ignore:
-    - "Passive voice in: changelog features, technical descriptions"
-    - "Missing periods in: list fragments, single-word items"
-    - "code_blocks_interrupting_ordered_lists when the block follows the final step of a complete ordered list and no numbered item follows the block (after_last_step pattern; see §2.3.4)"
-
-accessibility_requirements:
-  alt_text: "required_for_all_images"
-  heading_hierarchy: "no_skipped_levels"
-  link_text: "descriptive_not_generic"
-  color_dependence: "never_sole_indicator"
-  language: "simple_and_clear"
-  date_format: "YYYY-MM-DD or spelled out"
+    - "Passive voice in technical descriptions"
+    - "Missing periods in list fragments"
+    - "A block after the final step of a complete list with no further steps"
+    - "'When you…' / 'If you…' clauses in simple present"
+    - "Sentences ending in a preposition"
 ```
