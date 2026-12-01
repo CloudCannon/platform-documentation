@@ -1,7 +1,7 @@
 # CloudCannon Documentation Style Guide
 
 **Last Updated:** December 1, 2026  
-**Version:** 2.106
+**Version:** 2.108
 
 This style guide establishes writing standards for all CloudCannon documentation. It combines patterns from our existing documentation with industry best practices from Microsoft Writing Style Guide, Google Developer Documentation Style Guide, and Write the Docs community standards.
 
@@ -153,6 +153,16 @@ Frame instructions positively. Tell readers what to do, not what to avoid (excep
 
 - ✅ **Good:** "Enter your Site name in the text field."
 - ❌ **Avoid:** "Don't leave the Site name field blank."
+
+**Only rule out what the reader expects.** A negative statement such as "you don't need…", "this doesn't…" or "X isn't required" earns its place only when the reader of that page has a reason to assume the opposite. A negative the reader isn't considering raises the doubt it then dismisses. If an AI agent or a support reply quotes the passage out of context, the doubt can travel without the reassurance.
+
+Before writing one, name the assumption it corrects and where the reader picks it up. If you can't, cut it. If the assumption comes from another page or feature, put the contrast on that page, where the reader is already thinking about it.
+
+- ✅ **Good:** "If HTTPS is already on, you don't need to do anything else." (on a page about turning on HTTPS, where the reader is asking exactly this)
+- ✅ **Good:** "If you only need images, documents, or other assets, your developer may have added folders of them under an *Assets* heading in your *Site Navigation*." (on the *File Browser* page, which some *Permission Groups* can't open, so the reader may assume assets are out of reach too)
+- ❌ **Avoid:** "You don't need access to the *Developer* section of the *Site Navigation* to use the *Asset Browser*." (on the *Asset Browser* page, where nothing has suggested the *Developer* section is involved)
+
+This rule doesn't remove warnings, irreversibility notices, or scope statements that stop a reader applying a page to the wrong thing, such as "This article covers *Sites*, not *Projects*." Those correct an assumption the reader, or an AI agent answering them, would otherwise act on.
 
 #### 1.1.6 Guide page transition sentences
 
@@ -1114,13 +1124,15 @@ Placement:
 ```
 
 Placement:
-- **Must be first in article** — always place immediately after the front matter, before any other content
+- **Place it where the gate applies.** When the permission is required for the whole concept or process the article covers, place the notice first in the article, immediately after the front matter, before any other content. When only one section's actions need it, place the notice at the top of that section, immediately after the section heading, and leave it out of the start of the article.
 - Required for any feature or action that needs specific permissions
 - Always start with "**Permissions required**" as the heading
 
+For example, *What is the Asset Browser?* has no notice at the top, because every *Organization Member* who can open a *Site* can browse an *Asset Browser*. Its *Add files and folders* and *Rename, move, and delete files* sections each open with a permissions notice for `site:file:write`, because only those actions need it.
+
 Length:
 - **Keep the notice to one or two sentences.** When the page's actions need more than one permission, name them all in a single clause: "…with the `base-domain:settings:details:write` and `site:settings:hosting:write` permissions, can manage the *Sites* on a *Subdomain*." A second sentence can add one short condition the reader needs before they start. Do not add a run of follow-on sentences about which action needs which permission, or where the rule applies.
-- **Put per-action detail in the body**, at the top of the section for that action, so it stays next to the action when the section is quoted on its own (for example, "Changing a *Redirect Subdomain* to serve a *Site* also requires the `site:settings:hosting:write` permission for that *Site*.").
+- **Put per-action detail at the top of the section for that action**, as a section-level permissions notice or a sentence, so it stays next to the action when the section is quoted on its own (for example, "Changing a *Redirect Subdomain* to serve a *Site* also requires the `site:settings:hosting:write` permission for that *Site*.").
 - **Don't overstate the gate.** If most of the page's actions need only one permission and a second applies only to some, name only the first in the notice, and state the second in the sections it applies to. A reader with only the first permission should not read the notice as locking them out of the whole page.
 - The *Partner* form (§1.4.1, Naming the *Partner* Group in Permissions Notices) keeps its second sentence about *Custom Permission Groups* where that applies.
 
@@ -1245,7 +1257,7 @@ Placement:
 - **When a `deprecated` notice is present, it comes first.** Deprecation is the most fundamental gate: a reader who should not adopt a feature does not need its plan availability or permission requirements. The full order at the top of an article is deprecated, then pricing, then permissions.
 - If both a pricing notice and a permissions notice are genuinely needed (e.g., for an Instructions article that gates on both plan and permission), place the **pricing notice first**, followed immediately by the permissions notice, before any other content. Pricing comes first because plan availability is the more fundamental gate — readers on the wrong plan don't need to read the permission requirements.
 - **A destructive or irreversible action may stack a `permissions` notice and an `important` notice at the top.** For actions like deleting an *Organization* or *Site*, place the permissions notice first (who can perform the action), immediately followed by an `important` notice stating the irreversibility and what is lost, before any other content. This is the one case where two notices at the start is expected rather than noise: the irreversibility warning is a load-bearing caveat the reader must see before acting, so it belongs at the top for the same reason access gates do.
-- **Always place `pricing` and `permissions` notices at the top of the article**, never in section-level positions. Readers expect to see access gates up front; section-level notices add noise and obscure the canonical statement of requirements. (The `important` notice type can appear inline next to the section it applies to — see its placement guidance above.)
+- **Place `pricing` notices at the top of the article**, never in section-level positions. Readers expect to see access gates up front. A `permissions` notice goes at the top of the article when the permission gates the whole concept or process, and at the top of a section when only that section's actions need it (see `permissions` above). (The `important` notice type can appear inline next to the section it applies to — see its placement guidance above.)
 - **Don't restate a parent feature's gates in a sub-feature article.** If *Projects* require Team/Enterprise Plans, articles about specific *Project* sub-features (e.g., *Branch Defaults*, optional tabs, *Deploy Previews*) shouldn't carry their own Team/Enterprise pricing notice covering the same gate — readers without the parent feature wouldn't be in the sub-feature article. The same applies to permissions inherited from a parent feature.
 
 #### 1.5.2 DocShot Component
@@ -2602,6 +2614,8 @@ When you update a rule here, update the corresponding rule in `STYLE_GUIDE_AGENT
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 2.108 | 2026-12-01 | Notices (§1.5.1 `permissions`): a permissions notice now goes where the gate applies. When the permission is required for the whole concept or process the article covers, the notice is first in the article. When only one section's actions need it, the notice opens that section, directly under its heading, and stays out of the start of the article. Per-action detail at the top of a section can be a section-level notice or a sentence. This matches established usage: section-level permissions notices were already in `what-is-a-subscription-plan`, `what-is-the-site-navigation` and three partner guide pages. `pricing` notices stay at the top. Updated `placement.permissions`, `permissions_notice_length` and `general_rules` in `STYLE_GUIDE_AGENTS.md` |
+| 2.107 | 2026-12-01 | Voice and tone (§1.1.5 Positive Language): added **Only rule out what the reader expects**. A negative statement earns its place only when the reader of that page has a reason to assume the opposite; otherwise it raises a doubt the page then has to dismiss. Before writing one, name the assumption it corrects and where the reader picks it up, and put a contrast with another feature on that feature's page. Warnings, irreversibility notices and scope statements are unaffected. Added `voice_and_tense.unprompted_negatives` and the `unprompted_negative` validation check to `STYLE_GUIDE_AGENTS.md` |
 | 2.106 | 2026-12-01 | Disambiguation (§1.3.3 "the interface"): allowed "interface" as the noun in a definition of a named surface, where the name being defined identifies the surface. Glossary entries for a *Browser* open with "CloudCannon's interface for…", and input and editor definitions use "an editing interface for…". "Interface" as a vague stand-in for a part of CloudCannon is still banned. Added `exception` and its examples to `terminology.disambiguation.interface` in `STYLE_GUIDE_AGENTS.md` |
 | 2.105 | 2026-11-26 | Capitalization (§1.2.2) and italics (§1.4.1): added *Asset Browser*, the page each link under the *Assets* heading in the *Site Navigation* opens, one per `assets_config` entry. Added to `capitalized_concepts` and `italicization_rules.use_asterisks_for.ui_components` in `STYLE_GUIDE_AGENTS.md` |
 | 2.104 | 2026-11-25 | Contractions (§1.2.1): contractions are tone, not for alarms. Use them in neutral explanations; never in a warning or an error, which covers an error message, a *Notice* that warns about something irreversible or a failure, and any sentence about a failure. Replaces "Avoid contractions in error messages or warnings" and adds examples. Replaced `contractions: "allowed"` in `STYLE_GUIDE_AGENTS.md` with the full rule |

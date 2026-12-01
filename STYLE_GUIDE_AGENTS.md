@@ -7,7 +7,7 @@ Machine-readable style rules for AI agents and automated linters. These rules ar
 **For agents making updates to this file:** Also update the corresponding section in `STYLE_GUIDE.mdx` with the prose explanation and examples. Update the revision history in both files: `last_updated` and `style_guide_version` in the YAML block below, and the `Last Updated` and `Version` fields and the revision history table (Section 4) in `STYLE_GUIDE.mdx`.
 
 ```yaml
-style_guide_version: "2.106"
+style_guide_version: "2.108"
 last_updated: "2026-12-01"
 
 documentation_architecture:
@@ -243,6 +243,17 @@ voice_and_tense:
       - "Deleting an *Organization* cannot be undone."
     incorrect:
       - "Deleting an *Organization* can't be undone."  # contraction in a warning
+  unprompted_negatives:
+    rule: "A negative statement ('you don't need…', 'this doesn't…', 'X isn't required') earns its place only when the reader of that page has a reason to assume the opposite. A negative the reader isn't considering raises the doubt it then dismisses, and a passage quoted out of context can carry the doubt without the reassurance. Mirrors STYLE_GUIDE.mdx §1.1.5 (Only rule out what the reader expects)."
+    test: "Name the assumption the negative corrects and where the reader of this page picks it up. If you cannot, cut it. If the assumption comes from another page or feature, put the contrast on that page."
+    still_allowed:
+      - "Warnings and irreversibility notices"
+      - "Scope statements that stop a reader or AI agent applying the page to the wrong thing ('This article covers Sites, not Projects.')"
+    correct:
+      - "If HTTPS is already on, you don't need to do anything else."  # the reader on an HTTPS page is asking this
+      - "If you only need images, documents, or other assets, your developer may have added folders of them under an *Assets* heading in your *Site Navigation*."  # on the File Browser page, where the assumption arises
+    incorrect:
+      - "You don't need access to the *Developer* section of the *Site Navigation* to use the *Asset Browser*."  # nothing on the Asset Browser page raises the Developer section
   user_focused_language:
     rule: "Frame actions and solutions from the user's perspective, not the system's"
     correct:
@@ -970,13 +981,13 @@ components:
       info: "Inline, close to relevant content. Must not be the first element in an article."
       important: "Can be first if the information affects the entire article; otherwise inline."
       deprecated: "Must be first in article, before any other notice or content. Applies to the whole article; do not repeat per section. When an article documents a deprecated method alongside a current one, scope the notice to the method by naming it in the status sentence. Mirrors STYLE_GUIDE.mdx §1.5.1."
-      permissions: "Must be at the top of the article, immediately after front matter, before any body content. Always start with bold 'Permissions required' heading. When a pricing notice is also present, the pricing notice comes first and the permissions notice immediately follows it (see pricing_and_permissions_order)."
+      permissions: "Place it where the gate applies. When the permission is required for the whole concept or process the article covers, put it at the top of the article, immediately after front matter, before any body content. When only one section's actions need it, put it at the top of that section, directly under the heading, and leave it out of the start of the article. Always start with bold 'Permissions required' heading. When a pricing notice is also present, the pricing notice comes first and the permissions notice immediately follows it (see pricing_and_permissions_order)."
       pricing: "Can be first if the entire feature is gated; otherwise inline. A Subscription Plan gate always starts with the bold 'Subscription Plan required' heading (see pricing_notice_content.plan_gate_heading). When both a pricing and a permissions notice are present, the pricing notice comes first (see pricing_and_permissions_order)."
       pricing_and_permissions_order: "When an article genuinely needs both a pricing and a permissions notice (it gates on both plan and permission), place the pricing notice first, immediately followed by the permissions notice, before any other content. Pricing comes first because plan availability is the more fundamental gate — a reader on the wrong plan does not need the permission requirements. Mirrors STYLE_GUIDE.mdx §1.5.1."
       notice_order_at_top: "When more than one top-of-article notice is present, the order is deprecated, then pricing, then permissions. Deprecation is the most fundamental gate: a reader who should not adopt a feature does not need its plan availability or permission requirements. Mirrors STYLE_GUIDE.mdx §1.5.1."
       destructive_action_notice_stack: "For a destructive or irreversible action (e.g. deleting an Organization or Site), stack a permissions notice first (who can perform the action), immediately followed by an important notice stating the irreversibility and what is lost, before any other content. The irreversibility warning is a load-bearing caveat the reader must see before acting, so two notices at the top is expected here, not overuse. Mirrors STYLE_GUIDE.mdx §1.5.1."
     permissions_notice_length:
-      rule: "Keep a permissions notice to one or two sentences. When the page's actions need several permissions, name them in one clause ('with the `X` and `Y` permissions'). A second sentence may add one short condition the reader needs before starting; never add a run of follow-on sentences saying which action needs which permission or where the rule applies. Put per-action detail at the top of the section for that action. If a permission applies only to some of the page's actions, leave it out of the notice and state it in those sections, so the notice doesn't overstate the gate. The Partner form keeps its Custom Permission Groups sentence (see partner_group_in_permissions_notices). Mirrors STYLE_GUIDE.mdx §1.5.1 (permissions, Length)."
+      rule: "Keep a permissions notice to one or two sentences. When the page's actions need several permissions, name them in one clause ('with the `X` and `Y` permissions'). A second sentence may add one short condition the reader needs before starting; never add a run of follow-on sentences saying which action needs which permission or where the rule applies. Put per-action detail at the top of the section for that action, as a section-level permissions notice or a sentence. If a permission applies only to some of the page's actions, leave it out of the top notice and state it in those sections, so the top notice doesn't overstate the gate. The Partner form keeps its Custom Permission Groups sentence (see partner_group_in_permissions_notices). Mirrors STYLE_GUIDE.mdx §1.5.1 (permissions, Length)."
       correct:
         - "Members of the *Owners*, *Developers*, and *Partner* [Default Permission Groups](…), or [Custom Permission Groups](…) with the `base-domain:settings:details:write` and `site:settings:hosting:write` permissions, can manage the *Sites* on a *Subdomain* and delete *Subdomains*."
       incorrect:
@@ -1015,6 +1026,7 @@ components:
           - "This feature has been deprecated. It is highly recommended you update."  # no maintenance position, no named replacement
           - "Since October 2025, this method of visual editing has been deprecated."  # date without the position or the replacement
     general_rules:
+      - "A permissions notice for a permission only one section's actions need opens that section instead (see placement.permissions); it does not count toward the one-notice-at-the-start guideline."
       - "Prefer one notice at the start of an article (deprecated, permissions, pricing, or important — never info). Two exceptions where stacking at the top is expected: (1) an article gating on both plan and permission stacks pricing then permissions (see pricing_and_permissions_order); (2) a destructive/irreversible action stacks the permissions notice then an important irreversibility notice (see destructive_action_notice_stack). When a deprecated notice is present it precedes all others (see notice_order_at_top)."
       - "Keep notice text concise"
   
@@ -1229,6 +1241,7 @@ validation_rules:
     - "settings_destination_wrong_noun (Org Settings destinations called 'sections' instead of 'pages'; Project Settings destinations called 'pages' instead of 'sections'; the People page's Members/Groups/Guests tabs mislabeled as pages or sections)"
     - "permissions_notice_over_two_sentences (a run of follow-on sentences of per-action permission conditions; name all permissions in one clause and move per-action detail to the body)"
     - "pricing_notice_missing_plan_heading (a Subscription Plan pricing notice without the bold 'Subscription Plan required' heading, or with the gate sentence still in bold)"
+    - "unprompted_negative (a 'you don't need…' or 'this doesn't…' statement that corrects no assumption the reader of that page has a reason to hold; see voice_and_tense.unprompted_negatives)"
   
   ignore:
     - "Passive voice in: changelog features, technical descriptions"
