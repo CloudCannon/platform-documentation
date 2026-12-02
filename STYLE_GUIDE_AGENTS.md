@@ -7,8 +7,8 @@ Machine-readable style rules for AI agents and automated linters. These rules ar
 **For agents making updates to this file:** Also update the corresponding section in `STYLE_GUIDE.mdx` with the prose explanation and examples. Update the revision history in both files: `last_updated` and `style_guide_version` in the YAML block below, and the `Last Updated` and `Version` fields and the revision history table (Section 4) in `STYLE_GUIDE.mdx`.
 
 ```yaml
-style_guide_version: "2.108"
-last_updated: "2026-12-01"
+style_guide_version: "2.110"
+last_updated: "2026-12-03"
 
 documentation_architecture:
   single_source_of_truth:
@@ -594,6 +594,17 @@ documentation_types:
     lead_in_sentence:
       rule: "Introduce every numbered list with a stem sentence naming the task and ending in a colon (e.g. 'To switch Organizations:'). Never jump from a heading straight into step 1."
       rationale: "The reader must know what the steps accomplish before following them."
+    alternative_methods:
+      rule: "When a task can be done more than one way, give each method its own section with a complete procedure: a lead-in sentence, numbered steps, and an outcome sentence. Use ## for each method, or ### when both methods sit under a topic ## heading. Mirrors STYLE_GUIDE.mdx §2.3.5 (Alternative Methods)."
+      configuration_mode_and_file:
+        order: "Configuration Mode section first, Configuration File section second, so the file method sits directly before any sections built around configuration examples."
+        headings: "[Task] with Configuration Mode / [Task] from your Configuration File"
+        no_save_step: "Configuration Mode changes take effect straight away but stay unsaved, so the procedure has no save step. The outcome sentence follows the last step and is followed by: \"Your [change] is an unsaved change to [the file]. To keep it, [save your changes](/documentation/user-articles/save-your-changes/).\" Name the change and the file it lands in, e.g. \"Your new entry is an unsaved change to your *CloudCannon Configuration File*.\""
+        configuration_mode_intro: "Open the Configuration Mode section with this paragraph, before the lead-in sentence, with comp.GlossaryTerm (/user/glossary/c/configuration-mode.yml) on Configuration Mode at its first mention: '*Configuration Mode* lets you update your *CloudCannon Configuration File* from the pages it configures in CloudCannon. For more information, please read our documentation on [what Configuration Mode is](/documentation/developer-articles/what-is-configuration-mode/).'"
+      correct:
+        - "## Add an Asset Browser with Configuration Mode, then ## Add an Asset Browser from your Configuration File"
+      incorrect:
+        - "## Add an Asset Browser, with Configuration Mode as a prose subsection after the file steps"
     prerequisites:
       rule: "When a task depends on prior setup or a separate action, state it as a prerequisite BEFORE the ordered list — in the intro prose, a 'Before you...' section, or the pattern 'Before we begin, this article assumes...'. Never encode a prerequisite as a numbered step; steps are actions within THIS task. Link to the prerequisite instructions."
       example: "Before we begin, this article assumes you have already configured your Collections."

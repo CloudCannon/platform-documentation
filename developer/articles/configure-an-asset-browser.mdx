@@ -6,7 +6,7 @@ details:
   title: Configure an Asset Browser
   description: >-
     Learn how to add an Asset Browser for a folder of Site files or DAM assets,
-    limit what Organization Members can do in it, and set its upload options.
+    and set its upload options.
   image: >-
     https://cc-dam.imgix.net/documentation/images/default-thumbnail/2023-Q4/CloudCannon-Documentation-Thumbnail.png
   category:
@@ -27,7 +27,7 @@ author_notes:
 
 The <comp.GlossaryTerm term="/user/glossary/a/asset-browser.yml">Asset Browser</comp.GlossaryTerm> is CloudCannon's interface for browsing one folder of images, documents, or other files from your <comp.GlossaryTerm term="/user/glossary/s/site.yml">Site's</comp.GlossaryTerm> source folder in your <comp.GlossaryTerm term="/user/glossary/g/git-repository.yml">Git Repository</comp.GlossaryTerm>, or from a <comp.GlossaryTerm term="/user/glossary/d/dam.yml">DAM</comp.GlossaryTerm> connected to your *Site*.
 
-You can configure multiple *Asset Browsers* per *Site* with entries under the `assets_config` key in your <comp.GlossaryTerm term="/user/glossary/c/configuration-files.yml">CloudCannon Configuration File</comp.GlossaryTerm>. Each entry adds a link to an *Asset Browser* under the *Assets* heading in your <comp.GlossaryTerm term="/user/glossary/s/site-navigation.yml">Site Navigation</comp.GlossaryTerm>. For what <comp.GlossaryTerm term="/user/glossary/o/organization-member.yml">Organization Members</comp.GlossaryTerm> see and do, please read our documentation on [what the Asset Browser is](/documentation/user-articles/what-is-the-asset-browser/). To have an input upload to and select from an *Asset Browser's* folder, please read our documentation on [linking an input to an Asset Browser](/documentation/developer-articles/link-an-input-to-an-asset-browser/).
+You can configure multiple *Asset Browsers* per *Site* with entries under the `assets_config` key in your <comp.GlossaryTerm term="/user/glossary/c/configuration-files.yml">CloudCannon Configuration File</comp.GlossaryTerm>. Each entry adds a link to an *Asset Browser* under the *Assets* heading in your <comp.GlossaryTerm term="/user/glossary/s/site-navigation.yml">Site Navigation</comp.GlossaryTerm>. For what <comp.GlossaryTerm term="/user/glossary/o/organization-member.yml">Organization Members</comp.GlossaryTerm> see and do, please read our documentation on [what the Asset Browser is](/documentation/user-articles/what-is-the-asset-browser/). To have inputs and *Editable Regions* upload to and select from an *Asset Browser's* folder, please read our documentation on [choosing the asset sources for inputs and Editable Regions](/documentation/developer-articles/choose-the-asset-sources-for-inputs-and-editable-regions/). To turn off uploading or file actions in an *Asset Browser*, please read our documentation on [limiting what Organization Members can do in an Asset Browser](/documentation/developer-articles/limit-what-organization-members-can-do-in-an-asset-browser/).
 
 <comp.DocShot docshot_key="CloudCannon-Documentation-Assets-Config-Site-Files" alt="A screenshot of a Site in CloudCannon shows the Assets heading in the Site Navigation with Product Images, Newsletter PDFs, and Brand Library links, and the Asset Browser for Product Images open, with three image files and the Add button." title="An Asset Browser and the Assets heading in the Site Navigation" type="screenshot"/>
 
@@ -35,7 +35,7 @@ You can configure multiple *Asset Browsers* per *Site* with entries under the `a
   Unlike the <em>File Browser</em>, <em>Asset Browsers</em> are visible to every <em>Organization Member</em> and <comp.GlossaryTerm term="/user/glossary/g/guest-access.yml">Guest</comp.GlossaryTerm> who can open your <em>Site</em>.
 </comp.Notice>
 
-If you want an *Asset Browser* to show files from a DAM, connect the DAM to your *Site* and set its *Reference Key* before you start. For more information, please read our documentation on [managing your connected DAMs](/documentation/developer-articles/managing-your-connected-dams/).
+If you want an *Asset Browser* to show files from a DAM, connect the DAM to your *Site* and set its *Reference Key* before you start. For more information, please read our documentation on [managing your connected DAMs](/documentation/developer-articles/managing-your-connected-dams/). For how an *Asset Browser* chooses a DAM folder, and how it works differently from one that shows *Site* files, please read our documentation on [how Asset Browsers show DAM files](/documentation/developer-articles/how-do-asset-browsers-show-dam-files/).
 
 ## Add an Asset Browser with Configuration Mode
 
@@ -128,117 +128,6 @@ These are the keys you can set on each entry. For the `documentation` key and th
   <comp.ReferenceDataRow section="type.Configuration" ref_key="assets_config.*.source" display_label="assets_config.*.source" />
 </comp.ReferenceDataTable>
 
-## Configuration and behavior specific to DAM Asset Browsers
-
-By default, when the `source` key under an `assets_config` entry is empty, an *Asset Browser* shows the files in your *Site's* source folder or the folder configured in `path`. To show files from a connected DAM instead, you must use the DAM's *Reference Key* as the value of `source`.
-
-<comp.MultiCodeBlock language="YAML" translate_into={["json"]} source="cloudcannon.config.yml">
-```
-assets_config:
-  press_kit:
-    name: Press kit
-    source___1___: brand-dam
-    path___2___: press
-```
-<comp.Annotation number="1">
-
-The *Press kit* *Asset Browser* will show files from the DAM with the *Reference Key* `brand-dam`. The value `site-files` is reserved for your *Site* files, so an entry with `source: site-files` behaves the same as an entry with no `source`.
-
-</comp.Annotation>
-<comp.Annotation number="2">
-
-The *Press kit* *Asset Browser* will show the `press` folder at the root of the DAM, or after its *Extra prefix* if it has one.
-
-</comp.Annotation>
-</comp.MultiCodeBlock>
-
-An *Asset Browser* that shows DAM files works differently from one that shows *Site* files:
-
-* Files uploaded in the *Asset Browser* go straight to the DAM. They are not unsaved changes to your *Site*.
-* *Organization Members* cannot rename, move, or delete files, regardless of the value of `disable_file_actions`.
-* Uploading is unavailable when the *Uploads Locked* checkbox is checked in the DAM's settings for your *Site*.
-* Uploading is always unavailable for [Tenovos DAMs](/documentation/developer-articles/creating-a-tenovos-dam/).
-
-### Cloudinary and Azure DAM requirements
-
-For most DAM providers, CloudCannon displays files using a similar interface to the *File Browser*. A Cloudinary DAM can use its own widget instead, which CloudCannon cannot limit to a folder. To show a Cloudinary DAM in an *Asset Browser*, select the *Use CloudCannon asset browser* radio button in the DAM's settings for your *Organization*. To show an Azure DAM, enter a container in the *Container name* field in its settings for your *Organization*.
-
-<comp.DocShot docshot_key="CloudCannon-Documentation-Org-Settings-Assets-Dam-Configuration-Tab" alt="A screenshot of the Configuration tab for an Azure DAM in Org Settings shows the Name, Base URL, Container name, and Storage account fields, with Container name empty." title="The Configuration tab for an Azure DAM" type="screenshot"/>
-
-### How an Extra prefix changes path
-
-When you connect a DAM to your *Site*, or later in the DAM's settings for your *Site*, you can set an *Extra prefix* to limit your *Site* to one folder of the DAM. CloudCannon adds the prefix to the start of every path when your *Site* browses or uploads files in that DAM. The *Extra prefix* field is available for Amazon S3, Google Cloud Storage, Cloudflare R2, and DigitalOcean Spaces DAMs. For more information, please read our documentation on connecting an [Amazon S3](/documentation/developer-articles/creating-an-s3-dam/#extra-options), [Google Cloud Storage](/documentation/developer-articles/creating-a-google-cloud-storage-dam/#extra-options), [Cloudflare R2](/documentation/developer-articles/creating-a-cloudflare-r2-dam/#extra-options), or [DigitalOcean Spaces](/documentation/developer-articles/creating-a-digitalocean-spaces-dam/#extra-options) DAM.
-
-In an *Asset Browser*, CloudCannon adds the entry's `path` after the *Extra prefix*. For example, if the *Extra prefix* is `brand` and the entry's `path` is `press`, the *Asset Browser* will show the `brand/press` folder of the DAM. If the *Extra prefix* already points to the folder you want, leave out `path`.
-
-### Troubleshoot DAM Asset Browsers
-
-If CloudCannon cannot browse the DAM, the *Asset Browser* will show one of these messages instead of any files:
-
-* **Source not connected** — No DAM connected to your *Site* has the *Reference Key* in `source`. Check the *Reference Key* in your *Site's* DAM settings.
-* **Container required** — The source is an Azure DAM with no container selected. Choose a container in the DAM's settings.
-* **CloudCannon asset browser required** — The source is a Cloudinary DAM that uses its own widget, which CloudCannon cannot limit to a folder. Select the *Use CloudCannon asset browser* radio button in the DAM's settings.
-
-If you list an entry with a missing DAM in an input's `allowed_sources`, the *Upload files* modal will list the entry by its key, marked *Unlinked source*, and *Organization Members* will not be able to choose it.
-
-## Limit what Organization Members can do in an Asset Browser
-
-What *Organization Members* and *Guests* can do inside an *Asset Browser* depends on three things:
-
-* The permissions each person has from their <comp.GlossaryTerm term="/user/glossary/p/permission-group.yml">Permission Groups</comp.GlossaryTerm>.
-* The `disable_upload_file` and `disable_file_actions` configuration keys under each `assets_config` entry.
-* The *Editing Locked* switch and the *Uploads Locked* and *Browsing Locked* checkboxes for your *Site*.
-
-### Permission Groups
-
-The `site:file:read` and `site:file:write` permissions control which files an *Organization Member* can see and change, including files in an *Asset Browser*. Every <comp.GlossaryTerm term="/user/glossary/d/default-permission-groups.yml">Default Permission Group</comp.GlossaryTerm> that grants these permissions grants them for every file on your *Site*, so its members can see and change everything in every *Asset Browser* that shows *Site* files.
-
-To limit someone to part of an *Asset Browser*, use a *Custom Permission Group* with file globs, available on the <comp.GlossaryTerm term="/user/glossary/t/team-plan.yml">Team Plan</comp.GlossaryTerm> and <comp.GlossaryTerm term="/user/glossary/e/enterprise-plan.yml">Enterprise Plan</comp.GlossaryTerm>. *Guests* get the permissions of the *Guest Permission Group* for your *Site*. For more information, please read our documentation on [what Custom Permission Groups are](/documentation/developer-articles/what-are-custom-permission-groups/) and [customizing the Guest Permission Group](/documentation/developer-articles/customize-the-guest-permission-group/).
-
-### Configuration keys
-
-The `disable_upload_file` and `disable_file_actions` keys under an `assets_config` entry turn off actions for everyone using its *Asset Browser*, whatever their *Permission Groups* allow. They only remove actions, and cannot give anyone access their *Permission Group* does not already have.
-
-* `disable_upload_file` — Hides the *Add* button in the *Asset Browser*, so *Organization Members* cannot upload files, upload a folder, or create a folder. Inputs linked to the entry also hide the *Add* button in their *Files* modal, and the *Upload files* modal lists the entry as *Uploads locked*.
-* `disable_file_actions` — Removes the file actions from the *Context Menu* of each file in the *Asset Browser*, including *Rename*, *Move to new folder*, *Duplicate*, *Download*, and *Delete*, and stops *Organization Members* dragging files to move them. Inputs linked to the entry also remove these actions in their *Files* modal.
-
-`disable_file_actions` only applies to *Asset Browsers* that show *Site* files, as *Organization Members* cannot rename, move, or delete files in a DAM *Asset Browser*.
-
-<comp.MultiCodeBlock language="YAML" translate_into={["json"]} source="cloudcannon.config.yml">
-```
-assets_config:
-  newsletter_pdfs:
-    name: Newsletter PDFs
-    icon: picture_as_pdf
-    path: static/newsletters
-    description: Past issues of the Jetstream newsletter.
-    disable_upload_file___1___: true
-    disable_file_actions___2___: true
-```
-<comp.Annotation number="1">
-
-*Organization Members* cannot add files or folders to the *Newsletter PDFs* *Asset Browser*.
-
-</comp.Annotation>
-<comp.Annotation number="2">
-
-*Organization Members* cannot rename, move, duplicate, download, or delete files in the *Newsletter PDFs* *Asset Browser*.
-
-</comp.Annotation>
-</comp.MultiCodeBlock>
-
-<comp.DocShot docshot_key="CloudCannon-Documentation-Assets-Config-Read-Only" alt="A screenshot of the Newsletter PDFs Asset Browser shows a documentation link, a description, a 2025 subfolder, and the 2026-10.pdf and 2026-11.pdf files, with no Add button because uploads are turned off." title="The Asset Browser with uploads and file actions turned off" type="screenshot"/>
-
-### Site Settings
-
-Three settings for your *Site* turn off actions for everyone, in every *Asset Browser* they apply to, whatever their *Permission Groups* allow:
-
-* *Editing Locked* switch — On the *Details* page under *Site Settings*. Turns off uploading and creating folders in every *Asset Browser*, including ones that show DAM files, and file actions in every *Asset Browser* that shows *Site* files.
-* *Uploads Locked* checkbox — On the *Site Files* <comp.GlossaryTerm term="/user/glossary/c/card.yml">Card</comp.GlossaryTerm> on the *Assets* page under *Site Settings*. Hides the *Add* button in every *Asset Browser* that shows *Site* files, and the *Upload files* modal lists those *Asset Browsers* as *Uploads locked*.
-* *Browsing Locked* checkbox — On the same *Site Files* *Card*. Every *Asset Browser* that shows *Site* files will show a *Site files are locked* message instead of your files. Checking *Browsing Locked* also checks *Uploads Locked*.
-
-For more information, please read our documentation on [locking uploads and browsing for Site files](/documentation/developer-articles/lock-uploads-and-browsing-for-site-files/). To lock uploads to a DAM *Asset Browser* without locking editing, check the *Uploads Locked* checkbox in that DAM's settings for your *Site*.
-
 ## Set upload options for an Asset Browser
 
 The `options` key under an `assets_config` entry sets the upload options for its *Asset Browser*. They apply to files uploaded in the *Asset Browser*, and to files uploaded through any input linked to it. The `options` key takes these upload options from a <comp.GlossaryTerm term="/user/glossary/f/file-input.yml">File Input</comp.GlossaryTerm>: `accepts_mime_types`, `expandable`, `height`, `max_file_size`, `max_file_size_message`, `mime_type`, `paths`, `resize_style`, and `width`.
@@ -279,4 +168,4 @@ CloudCannon will rename uploaded files with a `product-` prefix.
 
 For each option, please read our documentation on [configuring a File Input](/documentation/developer-articles/configure-a-file-input/). For the filename placeholders, please read our documentation on [adjusting the uploads path](/documentation/developer-articles/adjusting-the-uploads-path/).
 
-An input linked to an *Asset Browser* can override these options with its own `options`. For the order CloudCannon applies them in, please read our documentation on [linking an input to an Asset Browser](/documentation/developer-articles/link-an-input-to-an-asset-browser/).
+An input or *Editable Region* that lists an *Asset Browser* in `allowed_sources` can override these options with its own `options`. For the order CloudCannon applies them in, please read our documentation on [choosing the asset sources for inputs and Editable Regions](/documentation/developer-articles/choose-the-asset-sources-for-inputs-and-editable-regions/).
