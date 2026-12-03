@@ -1,0 +1,14 @@
+---
+_schema: default
+title: Organization billing fields and Site copy error fix
+date: 2026-12-03T13:29:51+13:00
+---
+This update changed `PUT /api/v0/orgs/{org_uuid}` to ignore billing fields, so that only `PUT /api/v0/orgs/{org_uuid}/billing` can change billing details. It also fixed `POST /api/v0/sites/{site_uuid}/copy` returning a `500` error when a *Git Provider* rejected CloudCannon's access.
+
+## Changed
+
+* Changed `PUT /api/v0/orgs/{org_uuid}` to ignore `billing_name`, `billing_email`, `billing_line1`, `billing_line2`, `billing_city`, `billing_state`, `billing_postal_code`, and `billing_country`, to stop anyone with the `org:settings:details:write` permission but not `org:billing:write` from changing billing details. A request with these fields still returns `200`, but the billing details stay the same. To update them, use `PUT /api/v0/orgs/{org_uuid}/billing`, which needs the `org:billing:write` permission.
+
+## Fixes
+
+* Fixed an issue where `POST /api/v0/sites/{site_uuid}/copy` returned a `500` error when the *Git Provider* rejected the stored refresh token. It now returns a `422` error asking you to reconnect your *Git Provider*.

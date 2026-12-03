@@ -168,4 +168,18 @@ CloudCannon will rename uploaded files with a `product-` prefix.
 
 For each option, please read our documentation on [configuring a File Input](/documentation/developer-articles/configure-a-file-input/). For the filename placeholders, please read our documentation on [adjusting the uploads path](/documentation/developer-articles/adjusting-the-uploads-path/).
 
-An input or *Editable Region* that lists an *Asset Browser* in `allowed_sources` can override these options with its own `options`. For the order CloudCannon applies them in, please read our documentation on [choosing the asset sources for inputs and Editable Regions](/documentation/developer-articles/choose-the-asset-sources-for-inputs-and-editable-regions/).
+### How input options combine with Asset Browser options
+
+When someone uploads or selects a file through an *Asset Browser* that an input, *Editable Region*, or the *Content Editor* lists in `allowed_sources`, CloudCannon applies the settings of that *Asset Browser* and of the input, *Editable Region*, or *Content Editor*, in this order:
+
+1. The entry's `disable_upload_file` and `disable_file_actions` keys, applied to the input's matching options.
+2. The entry's `options`.
+3. The options of the input, *Editable Region*, or *Content Editor*.
+
+A later setting overrides an earlier one, so an input or *Editable Region* can override any setting from the entry.
+
+The entry's `disable_upload_file` key sets both the input's `disable_upload_file` and `disable_upload_file_in_file_browser` options, and its `disable_file_actions` key sets the input's `disable_file_actions_in_file_browser` option. To turn an action back on for one input, set the matching option in that input's `options`. For example, an input with only `disable_upload_file: false` will allow *Upload a new file*, but its *Files* modal will still hide the *Add* button unless the input also sets `disable_upload_file_in_file_browser: false`.
+
+The entry's `path` sets the upload folder, and any `paths` in the entry's `options` or the input's `options` override it in the same order.
+
+For how to list an *Asset Browser* in `allowed_sources`, please read our documentation on [choosing the asset sources for inputs and Editable Regions](/documentation/developer-articles/choose-the-asset-sources-for-inputs-and-editable-regions/).
