@@ -1,0 +1,39 @@
+---
+_schema: default
+title: Asset Browsers in the Site Navigation
+date: 2026-12-03T13:29:51+13:00
+---
+This release added *Asset Browsers*, which give everyone who can open your *Site* a named folder of images, documents, or other files under a new *Assets* heading in the *Site Navigation*. It also allowed inputs and *Editable Regions* to upload to and select files from an *Asset Browser's* folder, and updated the CloudCannon API.
+
+It also addressed several issues, including those affecting saving and discarding changes, rich text editors, and builds.
+
+## Features & Improvements
+
+* Added *Asset Browsers*, allowing you to give *Organization Members* and *Guests* one folder of files to browse, upload to, and manage, from your *Site* files or a DAM connected to your *Site*, without access to the *File Browser*. For more information, please read our documentation on [configuring an Asset Browser](/documentation/developer-articles/configure-an-asset-browser/) and [what the Asset Browser is](/documentation/user-articles/what-is-the-asset-browser/).
+  * Each entry under the new `assets_config` key in your *CloudCannon Configuration File* adds a link under the *Assets* heading in the *Site Navigation*, with its own name, icon, description, and documentation link.
+  * The `source` and `path` keys set which folder an *Asset Browser* shows, from your *Site* files or from a DAM by its *Reference Key*.
+  * The `disable_upload_file` and `disable_file_actions` keys turn off uploading, or renaming, moving, and deleting, in an *Asset Browser*. The `options` key sets upload options, such as accepted file types, maximum file size, and image resizing.
+  * Every *Organization Member* who can open your *Site*, and every *Guest* using *Guest Access*, sees the *Assets* heading. Existing file permissions still apply inside each *Asset Browser*.
+  * In *Configuration Mode*, the *Edit Assets* button in the *Site Navigation* adds *Asset Browsers*, and buttons in each *Asset Browser* edit its configuration.
+* Added *Asset Browser* keys as values for `allowed_sources`, allowing File, URL, and Rich Text Inputs, the Content Editor, and image *Editable Regions* to upload to and select files from an *Asset Browser's* folder, using its upload options. Existing `allowed_sources` values are unchanged. For more information, please read our documentation on [choosing the asset sources for inputs and Editable Regions](/documentation/developer-articles/choose-the-asset-sources-for-inputs-and-editable-regions/).
+  * When an input has more than one place to upload to, the *Upload files* modal lists each *Asset Browser* by its name and icon.
+* Added the `disable_file_actions_in_file_browser` option to File and URL Inputs, allowing you to stop renaming, moving, and deleting files in the file browser an input opens to select an existing file.
+* Improved performance for the *Discard unsaved changes* modal and the commit message in the *Save changes* modal by converting these areas to Lit.
+* Updated the CloudCannon API, which is in Public Beta. For more information, please read our [API changelog](/documentation/developer-reference/api/changelog/).
+
+## Fixes
+
+* Fixed an issue where members of the *Developers Permission Group*, or of a *Custom Permission Group* with the `org:settings:details:write` permission but not `org:billing:write`, could change your *Organization's* billing details through the CloudCannon API.
+* Fixed an issue where the commit message in the *Save changes* modal did not update after you discarded a change.
+* Fixed an issue where the *Save changes* modal stayed open after you discarded every change it could save.
+* Fixed an issue where selecting one file in the *Save changes* modal and clicking *Discard selected* asked you to discard all unsaved changes, rather than naming the file you selected.
+* Fixed an issue where dragging from inside a modal or dropdown and releasing outside it, such as when selecting text, closed the modal or dropdown.
+* Fixed an issue where you could not edit a snippet with a tabbed *Object Input*, because it showed a configuration error instead of its inputs.
+* Fixed an issue where pasting HTML that contains code into a rich text editor with code blocks but no snippets caused an error.
+* Fixed an issue where changes in a rich text editor did not save when the content held a damaged placeholder for HTML the editor does not allow.
+* Fixed an issue where opening a TOML file with a syntax error showed *Failed to load* and the parser's raw output, rather than the reason and the line and column of the error.
+* Fixed an issue where a Jekyll build with the *Cache separate bundle install directory* option turned on could stop partway when its cached gems were damaged. The build now clears the cache and continues.
+* Fixed an issue where an invalid regular expression in `.cloudcannon/routing.json` could publish a *Site* that shows an error on every page. The build now fails, and the build log says which key is invalid and why.
+* Fixed an issue where copying a *Site* showed an error, instead of asking you to reconnect your *Git Provider*, when the *Git Provider* rejected CloudCannon's access.
+* Fixed an issue where signing up with a *Git Provider* did not ask you to log in when your email address matched an existing CloudCannon account with different capitalization.
+* Updated dependencies to patch security vulnerabilities.
