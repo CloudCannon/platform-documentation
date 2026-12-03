@@ -1,0 +1,182 @@
+---
+_schema: default
+_uuid: 25925014-f893-4fa2-90d8-c4fa1439d0ea
+_created_at: 2026-12-02T00:00:00Z
+details:
+  title: Configure asset sources
+  description: >-
+    Learn how to configure which asset sources Inputs, Editable Regions, and the
+    Content Editor upload to and select from, such as your Site files, a DAM,
+    or an Asset Browser.
+  image: >-
+    https://cc-dam.imgix.net/documentation/images/default-thumbnail/2023-Q4/CloudCannon-Documentation-Thumbnail.png
+  category:
+    - Instructions
+  related_articles:
+    - _type: developer_articles
+      item: 3aa6ba4e-8514-42a3-a8fd-86d3689108ca
+    - _type: developer_articles
+      item: f06e22c5-502a-4881-8819-8606e54b6119
+    - _type: user_articles
+      item: 0dcaff2e-6c61-4e66-887f-9c3b17dd9bfd
+author_notes:
+  docshots: Added!
+---
+<comp.Notice info_type="permissions">
+  <p><strong>Permissions required</strong></p><p>Members of the <em>Owners</em>, <em>Developers</em>, <em>Technical Editors</em>, and <em>Partner</em> <a href="/documentation/user-articles/what-are-default-permission-groups/">Default Permission Groups</a>, or <a href="/documentation/developer-articles/what-are-custom-permission-groups/">Custom Permission Groups</a> with the <code>site:source-editor:write</code> and <code>site:file:write</code> permissions, can edit your <em>CloudCannon Configuration File</em>.</p>
+</comp.Notice>
+
+An asset source is a place where <comp.GlossaryTerm term="/user/glossary/o/organization-member.yml">Organization Members</comp.GlossaryTerm> can upload or select files in CloudCannon: your <comp.GlossaryTerm term="/user/glossary/s/site.yml">Site</comp.GlossaryTerm> files, a <comp.GlossaryTerm term="/user/glossary/d/dam.yml">DAM</comp.GlossaryTerm> connected to your *Site*, or an <comp.GlossaryTerm term="/user/glossary/a/asset-browser.yml">Asset Browser</comp.GlossaryTerm>. You can configure the `allowed_sources` option in an <comp.GlossaryTerm term="/user/glossary/i/input.yml">Input</comp.GlossaryTerm>, <comp.GlossaryTerm term="/user/glossary/e/editable-region.yml">Editable Region</comp.GlossaryTerm>, or the <comp.GlossaryTerm term="/user/glossary/c/content-editor.yml">Content Editor</comp.GlossaryTerm> to choose which asset sources *Organization Members* can upload to and select from.
+
+The `allowed_sources` option is an array, and each value in it is one of three types: `site-files`, a DAM's *Reference Key*, or the key of an `assets_config` entry. If you don't configure `allowed_sources`, CloudCannon will allow *Organization Members* to upload to and select from your *Site* files and every DAM connected to your *Site*, but not *Asset Browsers*. When more than one asset source is available, CloudCannon lists them in the *Choose your file destination* dropdown in the *Upload files* modal and the *Select your source* dropdown in the *Files* modal.
+
+<comp.DocShot docshot_key="CloudCannon-Documentation-Assets-Config-Upload-Destination-Dropdown" alt="A screenshot of the Upload files modal shows the Choose your file destination dropdown open, listing the Product Images, Newsletter PDFs, and Brand Library Asset Browsers by name, with Product Images selected, and Site files and Newsletter PDFs (Uploads locked) disabled." title="Asset sources in the Upload files modal" type="screenshot"/>
+
+These instructions assume that any DAM or *Asset Browser* you want to list already exists, either by [integrating your DAM with CloudCannon](/documentation/developer-articles/integrating-your-dam-with-cloudcannon/) or [configuring an Asset Browser](/documentation/developer-articles/configure-an-asset-browser/). They also assume you know which level of the <comp.GlossaryTerm term="/user/glossary/c/configuration-cascade.yml">Configuration Cascade</comp.GlossaryTerm> you want to configure `allowed_sources` at. For more information, please read our documentation on [using the configuration cascade](/documentation/developer-articles/using-the-configuration-cascade/).
+
+For more information on what each `allowed_sources` value refers to, and what *Organization Members* see when an asset source is unavailable, please read our documentation on [what an asset source is](/documentation/developer-articles/what-is-an-asset-source/). When you list an *Asset Browser*, its upload settings apply first, and the options of the *Input*, *Editable Region*, or *Content Editor* override them. For more information, please read our documentation on [how Input options combine with Asset Browser options](/documentation/developer-articles/configure-an-asset-browser/#how-input-options-combine-with-asset-browser-options).
+
+## Configure asset sources for an Input
+
+You can configure the `allowed_sources` option for <comp.GlossaryTerm term="/user/glossary/f/file-input.yml">File Inputs</comp.GlossaryTerm>, <comp.GlossaryTerm term="/user/glossary/u/url-input.yml">URL Inputs</comp.GlossaryTerm>, and <comp.GlossaryTerm term="/user/glossary/r/rich-text-input.yml">Rich Text Inputs</comp.GlossaryTerm>. These instructions assume you have already configured the *Input's* type. For more information, please read our documentation on [configuring a File Input](/documentation/developer-articles/configure-a-file-input/), [configuring a URL Input](/documentation/developer-articles/configure-a-url-input/), or [configuring a Rich Text Input](/documentation/developer-articles/configure-a-rich-text-input/).
+
+### Configure asset sources for an Input with Configuration Mode
+
+<comp.GlossaryTerm term="/user/glossary/c/configuration-mode.yml">Configuration Mode</comp.GlossaryTerm> lets you update your <comp.GlossaryTerm term="/user/glossary/c/configuration-files.yml">CloudCannon Configuration File</comp.GlossaryTerm> from the pages it configures in CloudCannon. For more information, please read our documentation on [what Configuration Mode is](/documentation/developer-articles/what-is-configuration-mode/).
+
+To configure the asset sources for an *Input* using *Configuration Mode*:
+
+1. Open the file containing the *Input* you want to configure in the <comp.GlossaryTerm term="/user/glossary/d/data-editor.yml">Data Editor</comp.GlossaryTerm>, *Content Editor*, or <comp.GlossaryTerm term="/user/glossary/v/visual-editor.yml">Visual Editor</comp.GlossaryTerm>. CloudCannon will open the file in that *Editing Interface*.
+2. Click the *Configuration Mode* switch on the right of the *Editing Interface Header* to turn it on. Purple *Edit* buttons will appear above your *Inputs*.
+3. Click the *Edit* button above the *Input*. CloudCannon will open the *Edit Input* <comp.GlossaryTerm term="/user/glossary/d/data-panel.yml">Data Panel</comp.GlossaryTerm>, with a section for each level of the *Configuration Cascade*.
+4. Under the level you want to configure the *Input* at, click the <comp.GlossaryTerm term="/user/glossary/c/card.yml">Card</comp.GlossaryTerm> for an existing configuration that matches your *Input*, or click the *Add [Level] input configuration* button to add a new one. CloudCannon will open the *Input's* configuration.
+5. Click the *Card* for the *Input's* options, such as *File Options*, or click the *Add File Options* button if the *Input* has no options yet. CloudCannon will open the *Input's* options.
+6. Click the *Add Allowed Source* button. CloudCannon will add a text field to the *Allowed Sources* array.
+7. Enter `site-files`, a DAM's *Reference Key*, or an *Asset Browser's* key in the new field, such as `product_images`.
+8. (Optional.) Repeat steps 6 and 7 for each other source you want the *Input* to use.
+
+*Organization Members* will be able to upload to and select from those asset sources through the *Input*. Your new allowed source is an unsaved change to your *CloudCannon Configuration File*. To keep it, [save your changes](/documentation/user-articles/save-your-changes/).
+
+<comp.DocShot docshot_key="CloudCannon-Documentation-Assets-Config-Edit-Input-Allowed-Sources" alt="A screenshot of the Edit Input Data Panel for the hero_image Input at the Site level shows the File Options, with product_images, newsletter_pdfs, and brand_library under Allowed Sources and the Add Allowed Source button." title="The Allowed Sources Array Input in the Edit Input Data Panel" type="screenshot"/>
+
+### Configure asset sources for an Input from your Configuration File
+
+You can configure `allowed_sources` by editing your *CloudCannon Configuration File* directly, either in the <comp.GlossaryTerm term="/user/glossary/s/source-editor.yml">Source Editor</comp.GlossaryTerm> in CloudCannon or in your local development environment.
+
+To configure the asset sources for an *Input* from your *CloudCannon Configuration File*:
+
+1. Navigate to your <comp.GlossaryTerm term="/user/glossary/f/file-browser.yml">File Browser</comp.GlossaryTerm> and open your *CloudCannon Configuration File* in the *Source Editor*, or open it in your local development environment.
+2. Find your *Input's* configuration under the `_inputs` key at the level of the *Configuration Cascade* you want to change, such as the top-level `_inputs` key for the *Site* level.
+3. Add the `allowed_sources` key under the *Input's* `options`, if the *Input* doesn't already have one.
+4. Add each asset source you want the *Input* to use to `allowed_sources`, such as `product_images`.
+5. Save your *CloudCannon Configuration File*, or commit and push it if you edited it locally.
+
+*Organization Members* will be able to upload to and select from those asset sources through the *Input*.
+
+<comp.MultiCodeBlock language="YAML" translate_into={["json"]} source="cloudcannon.config.yml">
+```
+_inputs:
+  hero_image:
+    type: image
+    options:
+      allowed_sources___1___:
+        - product_images
+        - brand_library
+```
+<comp.Annotation number="1">
+
+The `hero_image` *Input* is configured with the *Asset Browsers* for the `product_images` and `brand_library` entries. *Site files* will appear in the *Upload files* modal, but *Organization Members* will not be able to select it.
+
+</comp.Annotation>
+</comp.MultiCodeBlock>
+
+## Configure asset sources for Image and Text Editable Regions
+
+An *Editable Region* uses the `allowed_sources` option of the *Input* for the key it edits, so you can configure it by following the steps for that *Input*:
+
+* **<comp.GlossaryTerm term="/user/glossary/i/image-editable-region.yml">Image Editable Regions</comp.GlossaryTerm>** — An *Image Editable Region* uses the `allowed_sources` option of the *Input* configured for the key in its `data-prop-src` attribute.
+* **<comp.GlossaryTerm term="/user/glossary/t/text-editable-region.yml">Text Editable Regions</comp.GlossaryTerm>** — A *Text Editable Region* with block formatting uses the `allowed_sources` option of the *Input* configured for the key in its `data-prop` attribute. A region has block formatting when it has `data-type="block"`, or when it has no `data-type` and edits an `html` or `markdown` *Input* on a sectioning element such as `<div>`.
+
+*Organization Members* can add images to a *Text Editable Region* with block formatting using the image tool in its <comp.GlossaryTerm term="/user/glossary/w/wysiwyg.yml">WYSIWYG</comp.GlossaryTerm> toolbar. CloudCannon uploads those images to, and lets them select them from, the region's asset sources. Regions with `data-type="text"` or `data-type="span"` cannot contain images. If you configure any toolbar tools in the *Input's* options, CloudCannon only shows the tools you list, so include `image: true` for *Organization Members* to use these asset sources.
+
+For more information, please read our documentation on [configuring Image Editable Regions](/documentation/developer-articles/configure-image-editable-regions/) and [configuring Text Editable Regions](/documentation/developer-articles/configure-text-editable-regions/).
+
+For example, this *Image Editable Region* edits the `hero_image` key, and this *Text Editable Region* edits the `description` key:
+
+<comp.CodeBlock language="HTML" source="index.html">
+```
+<img data-editable="image" data-prop-src="hero_image" src="/images/hero.jpg" alt="A plane above the clouds"> <!--1-->
+<div data-editable="text" data-type="block" data-prop="description"></div> <!--2-->
+```
+<comp.Annotation number="1">
+
+The `data-prop-src` attribute binds the image's `src` key to the `hero_image` key, so the region uses the `allowed_sources` option of the `hero_image` *Input*. If the region uses the `data-prop` attribute instead, it uses the *Input* configured for the `src` key nested under that key.
+
+</comp.Annotation>
+<comp.Annotation number="2">
+
+The `data-prop` attribute binds the *Text Editable Region* to the `description` key, so the region uses the `allowed_sources` option of the `description` *Input*. The `data-type="block"` attribute gives it multi-paragraph rich text formatting, including the image tool.
+
+</comp.Annotation>
+</comp.CodeBlock>
+
+To configure the asset sources for these *Editable Regions*, set `allowed_sources` on the `hero_image` and `description` *Inputs*:
+
+<comp.MultiCodeBlock language="YAML" translate_into={["json"]} source="cloudcannon.config.yml">
+```
+_inputs:
+  hero_image:
+    type: image
+    options:
+      allowed_sources___1___:
+        - site-files
+        - product_images
+  description:
+    type: html
+    options:
+      allowed_sources___2___:
+        - product_images
+```
+<comp.Annotation number="1">
+
+The *Image Editable Region* is configured with your *Site* files and the *Asset Browser* for the `product_images` entry.
+
+</comp.Annotation>
+<comp.Annotation number="2">
+
+The *Text Editable Region* is configured with the *Asset Browser* for the `product_images` entry.
+
+</comp.Annotation>
+</comp.MultiCodeBlock>
+
+## Configure asset sources for the Content Editor
+
+The *Content Editor*, and *Text Editable Regions* with `data-prop="@content"`, use the `allowed_sources` option under the `content` key in `_editables`. For more information, please read our documentation on [configuring your rich text editors](/documentation/developer-articles/configure-your-rich-text-editors/).
+
+*Organization Members* upload and select images with the image tool in the WYSIWYG toolbar. If you configure any toolbar tools under `_editables.content`, CloudCannon only shows the tools you list, so include `image: true` for *Organization Members* to use these asset sources.
+
+To configure the asset sources for the *Content Editor*:
+
+1. Navigate to your *File Browser* and open your *CloudCannon Configuration File* in the *Source Editor*, or open it in your local development environment.
+2. Find or add the `_editables` key at the level of the *Configuration Cascade* you want to change, such as the top-level `_editables` key for the *Site* level.
+3. Add the `content` key under `_editables`, if it doesn't already have one.
+4. Add the `allowed_sources` key under `content`.
+5. Add each asset source you want the *Content Editor* to use to `allowed_sources`, such as `product_images`.
+6. Save your *CloudCannon Configuration File*, or commit and push it if you edited it locally.
+
+*Organization Members* will be able to upload to and select from those asset sources in the *Content Editor*, or in a *Text Editable Region* with `data-prop="@content"`.
+
+<comp.MultiCodeBlock language="YAML" translate_into={["json"]} source="cloudcannon.config.yml">
+```
+_editables:
+  content:
+    allowed_sources___1___:
+      - site-files
+      - product_images
+```
+<comp.Annotation number="1">
+
+The *Content Editor* is configured with your *Site* files and the *Asset Browser* for the `product_images` entry.
+
+</comp.Annotation>
+</comp.MultiCodeBlock>
