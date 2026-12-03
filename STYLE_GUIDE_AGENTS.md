@@ -7,7 +7,7 @@ Machine-readable style rules for AI agents and automated linters. These rules ar
 **For agents making updates to this file:** Also update the corresponding section in `STYLE_GUIDE.mdx` with the prose explanation and examples. Update the revision history in both files: `last_updated` and `style_guide_version` in the YAML block below, and the `Last Updated` and `Version` fields and the revision history table (Section 4) in `STYLE_GUIDE.mdx`.
 
 ```yaml
-style_guide_version: "2.110"
+style_guide_version: "2.112"
 last_updated: "2026-12-03"
 
 documentation_architecture:
@@ -56,6 +56,12 @@ terminology:
         - "a floating locale switcher appears in the corner of the preview"
       incorrect:
         - "Open the Organization switcher."
+    offers:
+      rule: "When something is available because of configuration, say it is configured. Do not say an editor, input, or toolbar 'offers' it. 'Offers' reads as though CloudCannon decides what appears, and hides that a configuration key controls it. Keep 'offers' for options no configuration controls. Mirrors STYLE_GUIDE.mdx §1.3.6."
+      correct:
+        - "…pasting content into a rich text editor configured with code blocks but not snippets…"
+      incorrect:
+        - "…pasting content into a rich text editor that offers code blocks but not snippets…"
   settings_navigation_hierarchy:
     rule: "Name a settings destination by its location, not its label — the same label can be a page in one area and a section in another. Verify location before choosing the noun."
     org_settings: "Org Settings contains PAGES (Details, Branding, People, Subscription, etc.). Refer to each as a 'page': 'the Details page under Org Settings'. Never call an Org Settings destination a 'section'."
@@ -69,6 +75,15 @@ terminology:
     incorrect:
       - "Navigate to the *Details* section in *Org Settings*."  # it is a page, not a section
       - "Open the *Members* page."  # Members is a tab on the People page
+
+  navigation_hierarchy:
+    rule: "Outside the settings areas above, name each level of nesting by what it is. Page: a top-level destination (the Project page, the Site Dashboard, the Sites Browser). Tab: a sub-area of a page in horizontal navigation within it (the Publishing tab on the Project page). Section: a sub-area of a tab in side navigation within it (the Deploy Previews section of the Project Settings tab). Capitalize and italicize the label; keep the level noun lowercase. Mirrors STYLE_GUIDE.mdx §1.7.1."
+    navigation_surfaces: "The App Sidebar links to top-level pages (Home, Sites, Projects, Domains, Org Settings). The Site Navigation lists pages within a Site. The Section Navigation lists the sections of a tab."
+    correct:
+      - "From the *Project Settings* tab, select the *Deploy Previews* section."
+      - "Select *Deploy Previews* from the *Section Navigation*."
+    incorrect:
+      - "From the Project Settings page, select the Deploy Previews tab."  # Project Settings is a tab; Deploy Previews is a section
 
   plan_capitalization:
     rule: "Plan names are capitalized AND italicized. The product noun 'Plan' must never appear bare — a tier name or the word 'Subscription' must immediately precede it every time. Write '*[Tier] Plan*' (*Standard Plan*, *Team Plan*, *Enterprise Plan*, *Lite Plan*) or '*Subscription Plan*' (plural *Subscription Plans*). Rephrase every former head-noun, state-descriptor, and attributive use to carry 'Subscription'."
@@ -128,8 +143,10 @@ terminology:
       - "Nuxt"
   
   capitalized_concepts:
+    # Every term in italicization_rules.use_asterisks_for is also capitalized; this list mirrors STYLE_GUIDE.mdx §1.2.2.
     - "Site"
     - "Organization"
+    - "Project"
     - "Collection"
     - "Organization Member"
     - "Permission Group"
@@ -170,6 +187,7 @@ terminology:
     - "Trial Countdown"
     - "Git Provider"
     - "Git Repository"
+    - "Pull Request"
     - "Access Review"
     - "Seat"
     - "Health Check"
@@ -177,13 +195,13 @@ terminology:
     - "Visual Data Bindings"  # deprecated data-cms-bind feature; capitalized and italicized as above
   
   preferred_terms:
-    "Git Repository": ["repo", "git repo", "Git repository"]
+    "Git Repository": ["repo", "git repo", "Git repository", "repository (when Git context is clear)"]
     "Git Provider": ["source provider", "git host", "Git provider"]
-    "Site files": ["source files"]
-    "Configuration File": ["config file"]
+    "Site files": ["source files (unless specifically referring to source code)"]
+    "Configuration File": ["config file", "configuration (meaning the file)"]
     "front matter": ["frontmatter", "Front Matter"]
     "webpage": ["web page"]
-    "website": ["web site"]
+    "website": ["web site", "site (when ambiguous with CloudCannon Site)"]
     "email": ["e-mail"]
     "sign in": ["login (as verb)"]
     "log in": ["login (as verb)"]
@@ -192,6 +210,8 @@ terminology:
     "modal": ["dialog", "popup", "popover"]
     "filename": ["file name"]
     "insecure": ["unsecure"]
+    "Context Menu": ["kebab menu", "three-dot menu", "three dot menu", "overflow menu"]
+    "Team or Enterprise Plan": ["Team and Enterprise plans", "Team or Enterprise plan"]
     "Organization Member": ["Team Member", "team member"]  # the app renamed the term
     "Guest Access": ["Client Sharing"]  # the app renamed the feature
     "People page": ["Team page"]  # the Org Settings page the app renamed
@@ -209,6 +229,7 @@ prohibited_phrases:
   - "simply"
   - "just"
   - "easy"
+  - "easily"
   - "obviously"
   - "clearly"
   - "powerful"
@@ -307,8 +328,67 @@ formatting_rules:
   ui_elements_italicized: true   # body text only; see headings_no_italics
   code_inline_backticks: true
 
+  spelling:
+    rule: "US English spelling everywhere: body text, headings, descriptions, alt text, and glossary entries. Mirrors STYLE_GUIDE.mdx §1.2.5."
+    us_not_uk:
+      behavior: "behaviour"
+      color: "colour"
+      center: "centre"
+      organization: "organisation"
+      organize: "organise"
+      customize: "customise"
+      optimize: "optimise"
+      recognize: "recognise"
+      analyze: "analyse"
+      catalog: "catalogue"
+      license: "licence"
+      defense: "defence"
+      gray: "grey"
+      "canceled, canceling": "cancelled, cancelling"
+      "labeled, labeling": "labelled, labelling"
+      "traveled, traveling": "travelled, travelling"
+      "modeled, modeling": "modelled, modelling"
+    exceptions:
+      - "Code blocks, configuration keys, inline code, file paths, and quoted external content keep their spelling"
+      - "Proper nouns and brand names keep their official spelling"
+
+  punctuation:
+    periods_in_lists: "Periods on list items that are complete sentences; none on fragments or single words"
+    hyphens: "Hyphens for compound modifiers ('CloudCannon-specific terms')"
+    em_dashes: "Sparingly, for emphasis or interruption, with no spaces around them"
+    double_hyphens: "Never use -- in prose"
+    trailing_prepositions: "Avoid ending a sentence or clause with a preposition; restructure with 'to which', 'for which', 'in which'. Correct: 'Select the domain to which you want to add a certificate.'"
+    mirrors: "STYLE_GUIDE.mdx §1.2.1"
+
+  abbreviations:
+    first_use: "Spell out an abbreviation on first use, followed by the abbreviation in parentheses ('Single Sign-On (SSO)'). Use the abbreviation alone afterwards."
+    no_spell_out: ["API", "URL", "HTML", "CSS", "JavaScript"]
+    git: "Git is not an abbreviation; never write GIT"
+    mirrors: "STYLE_GUIDE.mdx §1.2.3"
+
+  numbers:
+    numerals_for: "10 and above, measurements, percentages, version numbers"
+    words_for: "one through nine, unless starting a list or in a technical context"
+    sentence_start: "Never start a sentence with a numeral; rewrite or spell it out ('Fifteen templates are available.' or 'There are 15 templates available.')"
+    mirrors: "STYLE_GUIDE.mdx §1.2.4"
+
+  arrows:
+    rule: "Do not use arrow characters (→, ←, ↑, ↓, ⇒) in prose. Describe sequences, navigation paths, and flow in words. Mirrors STYLE_GUIDE.mdx §1.4.2b."
+    correct:
+      - "Navigate to the *Allow all branching* setting in the *Details* section under *Project Settings*."
+    incorrect:
+      - "Navigate to *Project Settings* → *Details* → *Allow all branching*."
+
+  method_references:
+    rule: "In body prose, write a method as `*.method()`; the * stands for whatever object the reader calls it on. Name the receiver in words where it matters. In annotations, mirror the annotated code's concrete receiver. In code blocks, use a concrete receiver. Mirrors STYLE_GUIDE.mdx §1.4.3."
+    correct:
+      - "Call `*.files()` for an array of every file."  # body prose
+      - "Call `*.collection()` on the *API Object*."
+    incorrect:
+      - "Call `api.files()`…"  # body prose bakes in the example variable
+
   headings_no_italics:
-    rule: "Do not italicize CloudCannon terms or UI elements in headings. Headings stay in plain text (sentence case) even where the same term is italicized in body text. Capitalize CloudCannon terms as usual; only the italics are dropped. Also never use comp.GlossaryTerm in a heading. Mirrors STYLE_GUIDE.mdx §1.2 Headings."
+    rule: "Do not italicize CloudCannon terms or UI elements in headings. Headings stay in plain text (sentence case) even where the same term is italicized in body text. Capitalize CloudCannon terms as usual; only the italics are dropped. Also never use comp.GlossaryTerm in a heading. Mirrors STYLE_GUIDE.mdx §1.2.2 (Headings)."
     correct:
       - "Branching from the Main Branch"
       - "What Subscription Plan does my Organization use?"
@@ -391,7 +471,8 @@ documentation_types:
       - "title"
       - "date (ISO 8601 in New Zealand time: +13:00 during NZ Daylight Time, late September to early April, +12:00 otherwise; publish time; drives ordering)"
     title_fallback: "general-fixes (when a release has no notable features)"
-    scope: "Document only features shipped to all users. Exclude Internal Beta, Private Beta, and otherwise unreleased features (terminology.release_stages) and their supporting plumbing; announce Public Beta features as Public Beta (error handling, migrations, API wiring), even if merged during the period covered."
+    scope: "Document only features shipped to all users. Exclude Internal Beta, Private Beta, and otherwise unreleased features (terminology.release_stages), along with their supporting plumbing (error handling, migrations, API wiring), even if merged during the period covered. Announce Public Beta features as Public Beta."
+    introduction: "One or two sentences summarizing the release: its primary features or improvements, and any important bug fixes. Mirrors STYLE_GUIDE.mdx §2.1.3."
     required_sections:
       - "Features & Improvements"
       - "Fixes"
@@ -506,6 +587,16 @@ documentation_types:
     required_files:
       - "index.mdx"
       - "_data.yml"
+    data_yml:
+      rule: "Every guide has a _data.yml at the root of its folder. Its _schema is guide_data, not default; default breaks the guide. Mirrors STYLE_GUIDE.mdx §2.4.1a."
+      fields:
+        - "_schema: guide_data"
+        - "guide_title (shown in the sidebar and guide listing; independent of the folder name, which sets the URL slug)"
+        - "guide_summary (one line, shown in guide listing cards)"
+        - "guide_icon (URL to the icon image)"
+        - "guide_icon_invert_for_dark_mode (true for icons that need inverting on dark backgrounds)"
+        - "initial_section_heading (default: In this guide)"
+      registering: "Developer guides register in developer/guides/index.mdx (_schema: guide_landing_page) by adding the guide index.mdx UUID. _data/combined_guides.yml covers user guides only."
     required_front_matter:
       - "_schema: default"
       - "_uuid: [auto-generated UUID]"
@@ -574,7 +665,13 @@ documentation_types:
       - "Add a [thing]"
       - "Configure [feature]"
       - "Create a [thing]"
+      - "Enable [feature]"
+      - "Connect [integration]"
       - "How to [action]"
+    title_mood:
+      rule: "Imperative mood (base form of the verb), matching how readers search. Never a gerund. Mirrors STYLE_GUIDE.mdx §2.3.3."
+      correct: ["Add a file", "Configure your collections", "Create a schema"]
+      incorrect: ["Adding a file", "Configuring your collections", "Creating a schema"]
     required_front_matter:
       - "_schema: default"
       - "_uuid: [auto-generated UUID]"
@@ -609,11 +706,18 @@ documentation_types:
       rule: "When a task depends on prior setup or a separate action, state it as a prerequisite BEFORE the ordered list — in the intro prose, a 'Before you...' section, or the pattern 'Before we begin, this article assumes...'. Never encode a prerequisite as a numbered step; steps are actions within THIS task. Link to the prerequisite instructions."
       example: "Before we begin, this article assumes you have already configured your Collections."
       mirrors: "STYLE_GUIDE.mdx §2.3.4 item 2 (Prerequisites)"
+    navigation_flow_pattern:
+      rule: "When a task starts by navigating from the App Sidebar, open the steps in this order: start from the App Sidebar, select an item from the browser, navigate to sub-items if applicable, then open the relevant modal or section. Mirrors STYLE_GUIDE.mdx §2.3.5 (Navigation Flow Pattern)."
+      example:
+        - "Navigate to the *Domains Browser* by clicking *Domains* in the *App Sidebar*."
+        - "Select the domain to which you want to add a certificate."
+        - "Under the *Subdomains* heading, click the card for the subdomain…"
+        - "Click the *Configure* button under the *SSL* heading."
     numbered_steps:
       content: "imperative_actions_only"
       explanations: "prose_before_list | prose_after_list | prose_between_two_complete_lists"
       assume_preceding_steps_complete: "Assume the reader has completed every earlier step. A step can rely on the state earlier steps leave behind, including the result of an earlier optional step. Do not add caveats to a step about what an earlier step makes available (e.g. 'This field is available once you select a *Site*'), and do not flag such dependencies in review. Prerequisites from outside the procedure still belong before the list (see prerequisites). Mirrors STYLE_GUIDE.mdx §2.3.5 (Numbered Lists for Steps)."
-      outcome_then_media: "The final outcome sentence ('CloudCannon will...') goes immediately after the numbered list. Any comp.DocShot or screenshot belongs AFTER the outcome sentence, not between the last step and the outcome. Order: steps -> outcome sentence -> DocShot. Mirrors STYLE_GUIDE.mdx §2.3.4 (Describe Outcomes)."
+      outcome_then_media: "The final outcome sentence ('CloudCannon will...') goes immediately after the numbered list. Any comp.DocShot or screenshot belongs AFTER the outcome sentence, not between the last step and the outcome. Order: steps -> outcome sentence -> DocShot. Mirrors STYLE_GUIDE.mdx §2.3.5 (Describe Outcomes)."
       avoid_in_step_text:
         - "Conceptual or background explanation that does not advance the task"
         - "Definitions, rationale, or API behavior unless phrased as the next action"
@@ -649,6 +753,10 @@ documentation_types:
       sentence_2: "Context and purpose - How is it used?"
       sentence_3_optional: "Additional context, cross-references, usage notes"
     
+    abbreviation_format:
+      rule: "An abbreviation's entry names the abbreviation and opens its description with 'An abbreviation of [Full Term].' Mirrors STYLE_GUIDE.mdx §2.5.7."
+      example: "glossary_term_name: SSO / term_description: An abbreviation of Single Sign-On. SSO allows users to authenticate once and gain access to multiple systems without re-entering credentials."
+
     italicization_rules:
       use_asterisks_for:
         ui_components:
@@ -671,6 +779,7 @@ documentation_types:
           - "Card"         # the repeated item block used throughout the app: browsers, lists, and inside inputs
           - "Error Card"   # the red card the Visual Editor renders in place of an Editable Region it cannot render; capitalized but NOT asterisked inside DocShot alt text, which is plain text
           - "Context Menu" # the menu a control opens in place; written as "the *Context Menu*", never prefixed with its heading
+          - "Configuration Mode"
         core_concepts:
           - "Site"
           - "Organization"
@@ -679,6 +788,12 @@ documentation_types:
           - "Dataset"
           - "Organization Member"
           - "Permission Group"
+          - "Default Permission Group"
+          - "Custom Permission Group"
+          - "Partner Organization"
+          - "Client Organization"
+          - "Editable Region"
+          - "API Key"
           - "Permission"
           - "Scope"
           - "Exception"
@@ -716,6 +831,8 @@ documentation_types:
           - "SSL Certificate"
           - "Custom SSL Certificate"
           - "DNS Provider"
+          - "Visual Data Previews"
+          - "Visual Data Bindings"
         all_input_types: true
       
       do_not_italicize:
@@ -726,7 +843,8 @@ documentation_types:
         - "building, editing, syncing (verbs)"
         - "DAM, SSG, API, CDN, DNS, HTTP, CORS, XSS, SSO, SAML"
         - "Git, GitHub, GitLab, Bitbucket"
-        - "HTML, CSS, JavaScript, YAML, JSON"
+        - "HTML, CSS, JavaScript, YAML, JSON, Markdown, MDX"
+        - "browser (web browser), domain (general concept), email, URL"
         - "AWS, Azure, Make, Zapier, Okta"
       
       possessive_forms: "Include apostrophe-s inside italics (*Site's*)"
@@ -771,6 +889,24 @@ documentation_types:
             - "at the top of your *Project page*"
             - "click the *Publishing link* in the *Site Navigation*"
         exception: "Italicise the whole literal UI element name when the descriptor is part of the label (e.g. *Project Settings* is the actual tab label)"
+
+      access_review_artifact_vs_practice:
+        rule: "Italicise *Access Review* when it names the CloudCannon artifact, the CSV an Owner exports from the Members tab on the People page. Leave 'access review' plain when it names the audit activity the file supports. The file is the term; the practice is not. Mirrors STYLE_GUIDE.mdx §1.4.1."
+        correct:
+          - "export an *Access Review*"
+          - "an *Access Review* lists every membership"
+          - "run an access review each quarter"
+        incorrect:
+          - "run an *Access Review* each quarter"  # names the practice, not the file
+
+      free_trial_vs_trial:
+        rule: "Italicise *Free Trial* when it names the feature. Leave bare 'trial' lowercase and plain when it names a period or duration rather than the feature. Same split as named_resource_vs_quantity. Mirrors STYLE_GUIDE.mdx §1.4.1."
+        correct:
+          - "an *Organization* starts on a *Free Trial*"
+          - "how long the trial lasts"
+          - "your trial period has ended"
+        incorrect:
+          - "how long the *Trial* lasts"
 
       seat_names_the_resource:
         rule: "*Seat* is the unit of paid capacity a Subscription Plan includes; an Organization Member is a person who occupies one. Seats are COUNTED, not measured, so unlike Hosting Bandwidth and Build Time there is no lowercase quantity form — always capitalised and italicised, like Custom Domain. Mirrors STYLE_GUIDE.mdx §1.4.1."
@@ -894,7 +1030,7 @@ documentation_types:
         - "SSGs (Jekyll, Hugo, Eleventy, etc.)"
         - "DAM providers"
         - "Generic technical terms (API, HTTP, DNS, MIME, CORS, XSS)"
-        - "Subscription plans"
+        - "Subscription Plans"
         - "Self-explanatory UI elements"
 
 link_formats:
@@ -940,8 +1076,8 @@ link_formats:
   ui_elements_in_links:
     rule: "Drop italics when a UI element or Core Concept term (e.g. *Organization Member*, *Site*) is used as link text"
     reason: "Link formatting (underline/color) already provides visual distinction; combining italics and links creates visual clutter"
-    correct: "[Data Editor](/documentation/articles/what-is-the-data-editor/)"
-    incorrect: "[*Data Editor*](/documentation/articles/what-is-the-data-editor/)"
+    correct: "[Data Editor](/documentation/user-articles/what-is-the-data-editor/)"
+    incorrect: "[*Data Editor*](/documentation/user-articles/what-is-the-data-editor/)"
 
   cross_link_pointer:
     rule: "When pointing readers to another article inline, use the sentence frame 'please read our documentation on [descriptive phrase]'. The link text is a lowercase descriptive rephrase of the target article's title — NEVER the verbatim title-cased article name, which duplicates the Pagefind result title."
@@ -993,7 +1129,7 @@ components:
       important: "Can be first if the information affects the entire article; otherwise inline."
       deprecated: "Must be first in article, before any other notice or content. Applies to the whole article; do not repeat per section. When an article documents a deprecated method alongside a current one, scope the notice to the method by naming it in the status sentence. Mirrors STYLE_GUIDE.mdx §1.5.1."
       permissions: "Place it where the gate applies. When the permission is required for the whole concept or process the article covers, put it at the top of the article, immediately after front matter, before any body content. When only one section's actions need it, put it at the top of that section, directly under the heading, and leave it out of the start of the article. Always start with bold 'Permissions required' heading. When a pricing notice is also present, the pricing notice comes first and the permissions notice immediately follows it (see pricing_and_permissions_order)."
-      pricing: "Can be first if the entire feature is gated; otherwise inline. A Subscription Plan gate always starts with the bold 'Subscription Plan required' heading (see pricing_notice_content.plan_gate_heading). When both a pricing and a permissions notice are present, the pricing notice comes first (see pricing_and_permissions_order)."
+      pricing: "Always at the top of the article, never in a section-level position. When only part of the feature is gated, the notice still goes at the top and names the gated part (see pricing_notice_content.multiple_gates_form and overview_article_form). Mirrors STYLE_GUIDE.mdx §1.5.1. A Subscription Plan gate always starts with the bold 'Subscription Plan required' heading (see pricing_notice_content.plan_gate_heading). When both a pricing and a permissions notice are present, the pricing notice comes first (see pricing_and_permissions_order)."
       pricing_and_permissions_order: "When an article genuinely needs both a pricing and a permissions notice (it gates on both plan and permission), place the pricing notice first, immediately followed by the permissions notice, before any other content. Pricing comes first because plan availability is the more fundamental gate — a reader on the wrong plan does not need the permission requirements. Mirrors STYLE_GUIDE.mdx §1.5.1."
       notice_order_at_top: "When more than one top-of-article notice is present, the order is deprecated, then pricing, then permissions. Deprecation is the most fundamental gate: a reader who should not adopt a feature does not need its plan availability or permission requirements. Mirrors STYLE_GUIDE.mdx §1.5.1."
       destructive_action_notice_stack: "For a destructive or irreversible action (e.g. deleting an Organization or Site), stack a permissions notice first (who can perform the action), immediately followed by an important notice stating the irreversibility and what is lost, before any other content. The irreversibility warning is a load-bearing caveat the reader must see before acting, so two notices at the top is expected here, not overuse. Mirrors STYLE_GUIDE.mdx §1.5.1."
@@ -1040,6 +1176,8 @@ components:
       - "A permissions notice for a permission only one section's actions need opens that section instead (see placement.permissions); it does not count toward the one-notice-at-the-start guideline."
       - "Prefer one notice at the start of an article (deprecated, permissions, pricing, or important — never info). Two exceptions where stacking at the top is expected: (1) an article gating on both plan and permission stacks pricing then permissions (see pricing_and_permissions_order); (2) a destructive/irreversible action stacks the permissions notice then an important irreversibility notice (see destructive_action_notice_stack). When a deprecated notice is present it precedes all others (see notice_order_at_top)."
       - "Keep notice text concise"
+      - "Place pricing notices at the top of the article, never in a section-level position. Readers expect access gates up front."
+      - "Don't restate a parent feature's gates in a sub-feature article. If Projects need the Team or Enterprise Plan, an article about a Project sub-feature (Branch Defaults, Deploy Previews) does not carry its own pricing notice for the same gate. The same applies to permissions inherited from a parent feature. Mirrors STYLE_GUIDE.mdx §1.5.1."
   
   docshot:
     usage: "UI screenshots and snippets"
@@ -1190,8 +1328,10 @@ components:
       - "type.Routing — Routing keys"
       - "type.InitialSiteSettings — Initial Site Settings keys"
     ref_key_format: "type.{full_key} — e.g. type._inputs.*.options.required; variant suffixes use parentheses: type._inputs.*.options.empty_type(text)"
+    optional_attributes:
+      - "display_label (on each ReferenceDataRow) — overrides the rendered label. Use it when the auto-generated two-segment label does not reflect the key's position in context, e.g. type.timezone used inside an object should read options.timezone, and type._inputs.*.options.pattern_flags.dot_all should read options.pattern_flags.dot_all."
     rules:
-      - "Order rows alphabetically by ref_key"
+      - "Order rows alphabetically by rendered label: display_label if set, otherwise the auto-generated label (the last two segments of ref_key, with * and type-hint segments stripped). Mirrors STYLE_GUIDE.mdx §1.5.8."
       - "Article tables are intentionally curated — it is acceptable to omit keys; the reference section is the exhaustive source"
       - "Do not include deprecated keys — they are documented in the reference section with the deprecation notice and recommended alternative"
       - "When a parent key links to a reference page that fully documents its children, prefer listing only the parent"
@@ -1242,6 +1382,7 @@ validation_rules:
     - "bare_editor_word_ambiguous_context"
     - "vague_interface_reference (the phrase 'the interface' standing in for a named CloudCannon surface)"
     - "switcher_naming_a_named_element (calling the Organization/client Context Menu a 'switcher'; 'locale switcher' is exempt)"
+    - "offers_for_configured_availability (an editor, input, or toolbar said to 'offer' something that configuration controls; write 'configured with')"
     - "guide_page_closing_cta_to_sibling_page"
     - "guide_page_related_articles_not_null"
     - "ui_elements_in_links_no_italics"
@@ -1257,7 +1398,7 @@ validation_rules:
   ignore:
     - "Passive voice in: changelog features, technical descriptions"
     - "Missing periods in: list fragments, single-word items"
-    - "code_blocks_interrupting_ordered_lists when the block follows the final step of a complete ordered list and no numbered item follows the block (after_last_step pattern; see §2.3.4)"
+    - "code_blocks_interrupting_ordered_lists when the block follows the final step of a complete ordered list and no numbered item follows the block (after_last_step pattern; see STYLE_GUIDE.mdx §2.3.5 Numbered Lists for Steps)"
 
 accessibility_requirements:
   alt_text: "required_for_all_images"
