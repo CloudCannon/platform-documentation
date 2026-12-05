@@ -255,11 +255,34 @@ if (Deno.env.get("DOCSHOTS_LOCAL")) {
 // deno-lint-ignore no-explicit-any
 (site.formats.get(".md")?.engines?.[0] as any)?.engine?.disable?.("code");
 
+// In dev mode (serve), skip the plugins that reprocess the whole site on every
+// save: Pagefind, the sitemap, the markdown copies, llms.txt and the feeds.
+// Set LOCAL_SEARCH=1 to keep them. Production builds are unaffected.
+const isDevMode = Deno.args.includes("-s") || Deno.args.includes("--serve");
+const skipWholeSitePlugins = isDevMode && !Deno.env.get("LOCAL_SEARCH");
+
+// In dev mode, ONLY builds only the Markdown pages under the paths it lists,
+// comma-separated, e.g. ONLY=developer/articles/what-is-dns.mdx or
+// ONLY=developer/articles. Links to other pages 404 locally.
+const onlyPaths = isDevMode
+  ? Deno.env.get("ONLY")?.split(",").map((path) =>
+    `/${path.trim().replace(/^\/+/, "")}`
+  )
+  : undefined;
+if (onlyPaths) {
+  site.ignore((path) =>
+    /\.mdx?$/.test(path) &&
+    !onlyPaths.some((only) => path === only || path.startsWith(`${only.replace(/\/+$/, "")}/`))
+  );
+}
+
 // Pagefind search indexing - runs automatically after each build
-site.use(pagefind({
-  outputPath: "/_pagefind", // Match templates, routing.json and postbuild
-  ui: false, // Disable old PagefindUI
-}));
+if (!skipWholeSitePlugins) {
+  site.use(pagefind({
+    outputPath: "/_pagefind", // Match templates, routing.json and postbuild
+    ui: false, // Disable old PagefindUI
+  }));
+}
 
 site.use(jsx());
 site.use(mdx());
@@ -276,48 +299,50 @@ site.add("/assets/img");
 // site.add("/uploads");
 
 site.use(date());
-site.use(sitemap({
-  query: "!url^=/404/",
-}));
+if (!skipWholeSitePlugins) {
+  site.use(sitemap({
+    query: "!url^=/404/",
+  }));
 
-site.use(markdownPages());
-site.use(llmsTxt());
+  site.use(markdownPages());
+  site.use(llmsTxt());
 
-// Changelog RSS feed - uses changelogs tag (year pages use changelog-year tag instead)
-site.use(feed({
-  output: ["/changelog/feed.xml"],
-  query: "changelogs",
-  sort: "date=desc",
-  limit: 20,
-  info: {
-    title: "CloudCannon Documentation Changelog",
-    description: "Latest updates and changes to CloudCannon",
-  },
-  items: {
-    title: "=title",
-    description: "=description",
-    published: "=date",
-    content: "=children",
-  },
-}));
+  // Changelog RSS feed - uses changelogs tag (year pages use changelog-year tag instead)
+  site.use(feed({
+    output: ["/changelog/feed.xml"],
+    query: "changelogs",
+    sort: "date=desc",
+    limit: 20,
+    info: {
+      title: "CloudCannon Documentation Changelog",
+      description: "Latest updates and changes to CloudCannon",
+    },
+    items: {
+      title: "=title",
+      description: "=description",
+      published: "=date",
+      content: "=children",
+    },
+  }));
 
-// API changelog RSS feed, kept separate from the main changelog feed
-site.use(feed({
-  output: ["/developer-reference/api/changelog/feed.xml"],
-  query: "api-changelog",
-  sort: "date=desc",
-  limit: 20,
-  info: {
-    title: "CloudCannon API Changelog",
-    description: "Changes to the CloudCannon API, its endpoints, and its fields",
-  },
-  items: {
-    title: "=title",
-    description: "=description",
-    published: "=date",
-    content: "=children",
-  },
-}));
+  // API changelog RSS feed, kept separate from the main changelog feed
+  site.use(feed({
+    output: ["/developer-reference/api/changelog/feed.xml"],
+    query: "api-changelog",
+    sort: "date=desc",
+    limit: 20,
+    info: {
+      title: "CloudCannon API Changelog",
+      description: "Changes to the CloudCannon API, its endpoints, and its fields",
+    },
+    items: {
+      title: "=title",
+      description: "=description",
+      published: "=date",
+      content: "=children",
+    },
+  }));
+}
 
 site.preprocess([".md"], (pages) => {
   for (const page of pages) {
