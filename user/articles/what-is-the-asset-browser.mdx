@@ -57,6 +57,8 @@ Depending on the file, CloudCannon will open:
 * **Text, data, and unrecognized files in a folder of *Site* files** — The file in the <comp.GlossaryTerm term="/user/glossary/s/source-editor.yml">Source Editor</comp.GlossaryTerm>, if your *Permission Group* has the `site:source-editor:read` permission.
 * **Files in a DAM folder that CloudCannon cannot preview** — A *No preview available* message. If the file has a link, the message includes an *Open in new tab* button.
 
+<comp.DocShot docshot_key="CloudCannon-Documentation-Site-Asset-Browser-No-Preview" alt="A screenshot of a file preview opened from the Asset Browser shows the No preview available message for logo-pack.zip, with an Open in new tab button." title="A file CloudCannon cannot preview" type="screenshot"/>
+
 In a folder of *Site* files, clicking any other file does nothing. This includes Word, Excel, PowerPoint, and ZIP files, and text and data files if your *Permission Group* does not have access to the *Source Editor*.
 
 If a file in a folder of *Site* files has a *Conflict* badge, clicking its *Card* will open the *Publishing* page, where you can resolve the <comp.GlossaryTerm term="/user/glossary/p/publishing-conflict.yml">Publishing Conflict</comp.GlossaryTerm>. For more information, please read our documentation on [resolving Publishing Conflicts](/documentation/user-articles/resolve-publishing-conflicts/).
@@ -89,7 +91,9 @@ If a file you upload has the same name as a file already in the folder, CloudCan
 
 ### If you can't add files
 
-If CloudCannon refuses to add a file, it may be because the *Asset Browser* only accepts some file types or limits file size. CloudCannon will show a message with the file's name and the reason, such as *[Filename]: File size too large. Please choose a smaller file. (Max: [Size] kB)*. Your developer can replace the file size message with their own.
+If CloudCannon refuses to add a file, it may be because the *Asset Browser* only accepts some file types or limits file size. CloudCannon will show a message with the file's name and the reason, such as *[Filename]: Cannot upload this file as it is larger than the [Size] kB upload limit.* Your developer can replace the file size message with their own.
+
+<comp.DocShot docshot_key="CloudCannon-Documentation-Site-Asset-Browser-Size-Limit-Toast" alt="A screenshot of the Asset Browser for the Press Releases folder shows an error toast that reads minutes.pdf: Cannot upload this file as it is larger than the 1 kB upload limit." title="A file over the upload limit" type="screenshot"/>
 
 If you do not see the *Add* button:
 
@@ -98,7 +102,7 @@ If you do not see the *Add* button:
 * A DAM connected to your *Site* may use relative paths, which locks uploads to your *Site* files.
 * The DAM may not accept uploads from CloudCannon. Tenovos DAMs do not.
 * Editing may be locked with the *Editing Locked* switch for your *Site*, which is common on a production *Site* that is edited through a staging *Site*.
-* Your *Permission Group* may not have the `site:file:write` permission.
+* Your *Permission Group* may not have the `site:file:write` permission for a folder of *Site* files, or the `site:dam:write` permission for a DAM folder.
 
 <comp.DocShot docshot_key="CloudCannon-Documentation-Assets-Config-Read-Only" alt="A screenshot of the Asset Browser for the Price lists folder shows a description, a documentation link, a 2026 subfolder, and a retail.pdf file, with no Add button." title="The Asset Browser with uploading turned off" type="screenshot"/>
 
@@ -128,7 +132,7 @@ If you need to change these files, contact the person who manages your *Site*, o
 
 Sometimes the *Asset Browser* shows an error message rather than your files. These messages appear when an *Asset Browser* is misconfigured, when *Site Settings* stop you from browsing files, or when you follow a link to an *Asset Browser* that no longer exists.
 
-<comp.DocShot docshot_key="CloudCannon-Documentation-Assets-Config-Source-Not-Connected" alt="A screenshot of the Asset Browser for the Brand library folder shows the Source not connected message in place of its files." title="An Asset Browser showing a message instead of files" type="screenshot"/>
+<comp.DocShot docshot_key="CloudCannon-Documentation-Site-Asset-Browser-Error-Source-Not-Connected-No-Permission" alt="A screenshot of the Asset Browser for the Brand Library folder shows the Source not connected message, which says no DAM with the Reference Key brand-dam is connected to this Site and asks you to contact your developer." title="An Asset Browser showing a message instead of files" type="screenshot"/>
 
 The *Asset Browser* can show these messages:
 
@@ -136,10 +140,17 @@ The *Asset Browser* can show these messages:
 * **Container required** — This *Asset Browser* uses an Azure DAM that has no container selected.
 * **CloudCannon asset browser required** — This *Asset Browser* uses a DAM that uses its own widget, which CloudCannon cannot limit to one folder.
 * **Site files are locked** — Browsing *Site* files is turned off for your *Site*, either with the *Browsing Locked* checkbox or because a DAM connected to your *Site* uses relative paths.
-* **Assets not found** — The link you followed is for an *Asset Browser* that no longer exists, or the address was mistyped.
+* **Asset Browser not found** — The link you followed is for an *Asset Browser* that no longer exists, or the address was mistyped.
 
-If you see *Assets not found*, use the links under the *Assets* heading in your *Site Navigation* instead of the link you followed.
+If you see *Asset Browser not found*, use the links under the *Assets* heading in your *Site Navigation* instead of the link you followed.
 
-The other messages can only be fixed by changing the *Asset Browser* configuration or *Site Settings*. Contact your developer. If you cannot reach your developer and you need these files, contact our <a href="https://cloudcannon.com/support/">support team</a> with your *Site* name, the name of the *Asset Browser*, and the exact message.
+<comp.DocShot docshot_key="CloudCannon-Documentation-Site-Asset-Browser-Error-Config-Not-Found-No-Permission" alt="A screenshot of the Asset Browser not found message, which says the Asset Browser does not exist and asks you to open one from the Site Navigation or ask your developer to add missing_dam to your Site configuration." title="The Asset Browser not found message" type="screenshot"/>
+
+The other messages can only be fixed by changing the *Asset Browser* configuration, *Site Settings*, or the DAM's settings. If you have permission to fix the problem, CloudCannon shows a button to open the appropriate settings page:
+
+* *Open the Assets page in Site Settings* — On *Source not connected* and *Site files are locked*, for people with the `site:settings:dam:write` permission.
+* *Open the DAM in Org Settings* — On *Container required* and *CloudCannon asset browser required*, for people with the `org:settings:dam:write` permission.
+
+Otherwise, CloudCannon asks you to contact your developer. If you cannot reach your developer and you need these files, contact our <a href="https://cloudcannon.com/support/">support team</a> with your *Site* name, the name of the *Asset Browser*, and the exact message.
 
 For more information on how to fix these messages, please read our developer documentation on [configuring an Asset Browser](/documentation/developer-articles/configure-an-asset-browser/) and [locking uploads and browsing for Site files](/documentation/developer-articles/lock-uploads-and-browsing-for-site-files/).
