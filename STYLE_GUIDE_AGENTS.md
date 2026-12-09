@@ -7,8 +7,8 @@ Machine-readable style rules for AI agents and automated linters. These rules ar
 **For agents making updates to this file:** Also update the corresponding section in `STYLE_GUIDE.mdx` with the prose explanation and examples. Update the revision history in both files: `last_updated` and `style_guide_version` in the YAML block below, and the `Last Updated` and `Version` fields and the revision history table (Section 4) in `STYLE_GUIDE.mdx`.
 
 ```yaml
-style_guide_version: "2.112"
-last_updated: "2026-12-03"
+style_guide_version: "2.117"
+last_updated: "2026-12-10"
 
 documentation_architecture:
   single_source_of_truth:
@@ -180,6 +180,7 @@ terminology:
     - "Card"
     - "Error Card"
     - "Context Menu"
+    - "Switch Editing Interface"  # written "the *Switch Editing Interface* buttons", "buttons" outside the italics
     - "Site Navigation"
     - "Section Navigation"
     - "Site Header"
@@ -211,6 +212,8 @@ terminology:
     "filename": ["file name"]
     "insecure": ["unsecure"]
     "Context Menu": ["kebab menu", "three-dot menu", "three dot menu", "overflow menu"]
+    "Context Menu icon": ["six-dot or three-dot icon", "three-dot icon", "three dots", "six dots"]  # written "the *Context Menu* icon"; describe the dots only where a page defines it
+    "Switch Editing Interface buttons": ["editing interface buttons", "interface buttons", "editor buttons"]  # written "the *Switch Editing Interface* buttons"; a step naming one button uses its tooltip, *Switch to [Editing Interface Name]*
     "Team or Enterprise Plan": ["Team and Enterprise plans", "Team or Enterprise plan"]
     "Organization Member": ["Team Member", "team member"]  # the app renamed the term
     "Guest Access": ["Client Sharing"]  # the app renamed the feature
@@ -778,8 +781,9 @@ documentation_types:
           - "Filter Bar"   # the filter element above a list; the button inside it is Add Filter
           - "Card"         # the repeated item block used throughout the app: browsers, lists, and inside inputs
           - "Error Card"   # the red card the Visual Editor renders in place of an Editable Region it cannot render; capitalized but NOT asterisked inside DocShot alt text, which is plain text
-          - "Context Menu" # the menu a control opens in place; written as "the *Context Menu*", never prefixed with its heading
+          - "Context Menu" # the menu a control opens in place; written as "the *Context Menu*", never prefixed with its heading. The icon that opens it is "the *Context Menu* icon" ("icon" outside the italics)
           - "Configuration Mode"
+          - "Switch Editing Interface"  # the Editing Interface Header buttons that open the file in another editing interface; "buttons" outside the italics; no asterisks in DocShot alt text. One button in a step is its tooltip, *Switch to [Editing Interface Name]*
         core_concepts:
           - "Site"
           - "Organization"
@@ -1088,6 +1092,7 @@ link_formats:
       explanation_how_title: "'How do/does X <verb>?' -> [how X <verbs>] — lowercase 'how', drop the auxiliary do/does, conjugate the verb to agree with the subject ('How do Partners access their Client Organizations?' -> [how Partners access their Client Organizations]; 'How does billing work in the Partner Program?' -> [how billing works in the Partner Program])"
       explanation_why_title: "'Why <verb> X?' -> [why to <verb> X]"
     action_link_exception: "When a sentence names an action the reader takes and another article gives the instructions, the action itself may be the link instead of a separate 'please read our documentation on [X]' sentence (e.g. 'After you [connect a Custom Domain to your Organization](...), you can [add a subdomain to your Custom Domain](...)'). The link text is the action as the sentence phrases it, lowercase, and must say what the reader will find; a bare verb ('[connect]') is too short. Use the frame when the sentence doesn't name the action, and for closing 'For more information' pointers. Established usage (25 links across 24 articles). Mirrors STYLE_GUIDE.mdx §1.4.4 (Linking the Action in a Sentence)."
+    developer_documentation_variant: "When a user article links to a developer article, the frame names the section: 'please read our developer documentation on [X]'. The link text follows the same rephrase rules. Established usage (30 links across 14 articles). Mirrors STYLE_GUIDE.mdx §1.4.4 (Linking from User Documentation to Developer Documentation)."
     inline_noun_reference_exception: "When the link is a courtesy hover-to-learn-more on a noun already in the sentence (not a cross-link pointer), use that noun as the link text, capitalized per the CloudCannon term (e.g. [Testing Domain]), not a rephrased title."
     position_decides_not_termhood: "Grammatical position, not whether the target is a CloudCannon term, decides bare-vs-rephrased. A term-named article is still rephrased when it sits in the cross-link frame ([what Custom Permission Groups are], [sharing a Site with Site Sharing] — NOT [Custom Permission Groups] or [Site Sharing]). Use the bare term only when it's the actual noun of the surrounding sentence (e.g. 'anyone in the [Default Permission Groups] can publish')."
     examples:
@@ -1129,8 +1134,8 @@ components:
       important: "Can be first if the information affects the entire article; otherwise inline."
       deprecated: "Must be first in article, before any other notice or content. Applies to the whole article; do not repeat per section. When an article documents a deprecated method alongside a current one, scope the notice to the method by naming it in the status sentence. Mirrors STYLE_GUIDE.mdx §1.5.1."
       permissions: "Place it where the gate applies. When the permission is required for the whole concept or process the article covers, put it at the top of the article, immediately after front matter, before any body content. When only one section's actions need it, put it at the top of that section, directly under the heading, and leave it out of the start of the article. Always start with bold 'Permissions required' heading. When a pricing notice is also present, the pricing notice comes first and the permissions notice immediately follows it (see pricing_and_permissions_order)."
-      pricing: "Always at the top of the article, never in a section-level position. When only part of the feature is gated, the notice still goes at the top and names the gated part (see pricing_notice_content.multiple_gates_form and overview_article_form). Mirrors STYLE_GUIDE.mdx §1.5.1. A Subscription Plan gate always starts with the bold 'Subscription Plan required' heading (see pricing_notice_content.plan_gate_heading). When both a pricing and a permissions notice are present, the pricing notice comes first (see pricing_and_permissions_order)."
-      pricing_and_permissions_order: "When an article genuinely needs both a pricing and a permissions notice (it gates on both plan and permission), place the pricing notice first, immediately followed by the permissions notice, before any other content. Pricing comes first because plan availability is the more fundamental gate — a reader on the wrong plan does not need the permission requirements. Mirrors STYLE_GUIDE.mdx §1.5.1."
+      pricing: "Place it where the gate applies. When the gate covers the whole concept or process the article covers, or several sections, put it at the top of the article, immediately after front matter, and name each gated part (see pricing_notice_content.multiple_gates_form and overview_article_form). When it gates only one section, such as one way of doing something that is otherwise available on every Subscription Plan, put it at the top of that section, directly under the heading, and leave it out of the start of the article. Mirrors STYLE_GUIDE.mdx §1.5.1. A Subscription Plan gate always starts with the bold 'Subscription Plan required' heading (see pricing_notice_content.plan_gate_heading). When both a pricing and a permissions notice are present, the pricing notice comes first (see pricing_and_permissions_order)."
+      pricing_and_permissions_order: "When an article or section genuinely needs both a pricing and a permissions notice with the same scope (it gates on both plan and permission), place the pricing notice first, immediately followed by the permissions notice, before any other content in that article or section. Pricing comes first because plan availability is the more fundamental gate — a reader on the wrong plan does not need the permission requirements. Mirrors STYLE_GUIDE.mdx §1.5.1."
       notice_order_at_top: "When more than one top-of-article notice is present, the order is deprecated, then pricing, then permissions. Deprecation is the most fundamental gate: a reader who should not adopt a feature does not need its plan availability or permission requirements. Mirrors STYLE_GUIDE.mdx §1.5.1."
       destructive_action_notice_stack: "For a destructive or irreversible action (e.g. deleting an Organization or Site), stack a permissions notice first (who can perform the action), immediately followed by an important notice stating the irreversibility and what is lost, before any other content. The irreversibility warning is a load-bearing caveat the reader must see before acting, so two notices at the top is expected here, not overuse. Mirrors STYLE_GUIDE.mdx §1.5.1."
     permissions_notice_length:
@@ -1173,10 +1178,10 @@ components:
           - "This feature has been deprecated. It is highly recommended you update."  # no maintenance position, no named replacement
           - "Since October 2025, this method of visual editing has been deprecated."  # date without the position or the replacement
     general_rules:
-      - "A permissions notice for a permission only one section's actions need opens that section instead (see placement.permissions); it does not count toward the one-notice-at-the-start guideline."
+      - "A permissions or pricing notice for a gate only one section needs opens that section instead (see placement.permissions and placement.pricing); it does not count toward the one-notice-at-the-start guideline."
       - "Prefer one notice at the start of an article (deprecated, permissions, pricing, or important — never info). Two exceptions where stacking at the top is expected: (1) an article gating on both plan and permission stacks pricing then permissions (see pricing_and_permissions_order); (2) a destructive/irreversible action stacks the permissions notice then an important irreversibility notice (see destructive_action_notice_stack). When a deprecated notice is present it precedes all others (see notice_order_at_top)."
       - "Keep notice text concise"
-      - "Place pricing notices at the top of the article, never in a section-level position. Readers expect access gates up front."
+      - "Place pricing notices where the gate applies: at the top of the article when the gate covers the whole article or several sections, at the top of the section when only that section is gated (see placement.pricing)."
       - "Don't restate a parent feature's gates in a sub-feature article. If Projects need the Team or Enterprise Plan, an article about a Project sub-feature (Branch Defaults, Deploy Previews) does not carry its own pricing notice for the same gate. The same applies to permissions inherited from a parent feature. Mirrors STYLE_GUIDE.mdx §1.5.1."
   
   docshot:
