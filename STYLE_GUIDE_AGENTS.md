@@ -7,8 +7,8 @@ Machine-readable style rules for AI agents and automated linters. These rules ar
 **For agents making updates to this file:** Also update the corresponding section in `STYLE_GUIDE.mdx` with the prose explanation and examples. Update the revision history in both files: `last_updated` and `style_guide_version` in the YAML block below, and the `Last Updated` and `Version` fields and the revision history table (Section 4) in `STYLE_GUIDE.mdx`.
 
 ```yaml
-style_guide_version: "2.116"
-last_updated: "2026-12-09"
+style_guide_version: "2.117"
+last_updated: "2026-12-10"
 
 documentation_architecture:
   single_source_of_truth:
@@ -180,6 +180,7 @@ terminology:
     - "Card"
     - "Error Card"
     - "Context Menu"
+    - "Switch Editing Interface"  # written "the *Switch Editing Interface* buttons", "buttons" outside the italics
     - "Site Navigation"
     - "Section Navigation"
     - "Site Header"
@@ -212,6 +213,7 @@ terminology:
     "insecure": ["unsecure"]
     "Context Menu": ["kebab menu", "three-dot menu", "three dot menu", "overflow menu"]
     "Context Menu icon": ["six-dot or three-dot icon", "three-dot icon", "three dots", "six dots"]  # written "the *Context Menu* icon"; describe the dots only where a page defines it
+    "Switch Editing Interface buttons": ["editing interface buttons", "interface buttons", "editor buttons"]  # written "the *Switch Editing Interface* buttons"; a step naming one button uses its tooltip, *Switch to [Editing Interface Name]*
     "Team or Enterprise Plan": ["Team and Enterprise plans", "Team or Enterprise plan"]
     "Organization Member": ["Team Member", "team member"]  # the app renamed the term
     "Guest Access": ["Client Sharing"]  # the app renamed the feature
@@ -781,6 +783,7 @@ documentation_types:
           - "Error Card"   # the red card the Visual Editor renders in place of an Editable Region it cannot render; capitalized but NOT asterisked inside DocShot alt text, which is plain text
           - "Context Menu" # the menu a control opens in place; written as "the *Context Menu*", never prefixed with its heading. The icon that opens it is "the *Context Menu* icon" ("icon" outside the italics)
           - "Configuration Mode"
+          - "Switch Editing Interface"  # the Editing Interface Header buttons that open the file in another editing interface; "buttons" outside the italics; no asterisks in DocShot alt text. One button in a step is its tooltip, *Switch to [Editing Interface Name]*
         core_concepts:
           - "Site"
           - "Organization"
