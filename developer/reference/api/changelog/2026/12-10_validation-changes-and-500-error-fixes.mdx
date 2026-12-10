@@ -1,0 +1,22 @@
+---
+_schema: default
+title: Validation changes and 500 error fixes
+date: 2026-12-10T14:38:10+13:00
+---
+This update tightened validation for editing session paths, Google DAM credentials, *Inbox* email targets, and *Testing Domains*, and changed `session_uuid` in editing session contributions. It also fixed several endpoints that returned a `500` error.
+
+## Changed
+
+* Changed `POST /api/v0/editing_sessions/{editing_session_uuid}/upload_file`, `POST …/move_path`, `POST …/clone_path`, `POST …/delete_path`, `POST …/restore_path`, and `POST …/files` to return a `422` error when a path is empty or ends with a slash.
+* Changed `session_uuid` in the contributions from `GET /api/v0/editing_session_files/{editing_session_file_uuid}/contributions` to a random identifier for contributions from a browser. Existing contributions from a browser have a new random `session_uuid`.
+* Changed `POST /api/v0/orgs/{org_uuid}/dams` and `PUT /api/v0/dams/{dam_uuid}` to accept only a service account key in the `credentials` of a Google DAM. Any other credential type returns a `422` error.
+* Changed `POST /api/v0/inboxes/{inbox_uuid}/targets`, `PUT /api/v0/inbox-targets/{inbox_target_uuid}`, and `POST /api/v0/inbox-targets/{inbox_target_uuid}/revalidate` to return a `422` error for an email target address that email cannot be delivered to, such as one with a comma, quotes, or non-ASCII letters, so that the validation email arrives. An address saved before this update stays valid until you change it or resend the validation email.
+* Changed `POST /api/v0/orgs/{org_uuid}/sites`, `POST /api/v0/orgs/{org_uuid}/sites/connect`, and `POST /api/v0/sites/{site_uuid}/copy` to return a `422` error when the part of `stable_domain` before `.cloudvent.net` contains anything other than lowercase letters, numbers, and dashes, or starts or ends with a dash, so that every *Testing Domain* is a valid hostname.
+* Changed `PUT /api/v0/orgs/{org_uuid}` to return a `422` error when `mfa_required_after` or `sso_required_after` is not a timestamp.
+
+## Fixes
+
+* Fixed an issue where the `created_at_gt`, `created_at_gte`, `created_at_lt`, `created_at_lte`, `updated_at_gt`, `updated_at_gte`, `updated_at_lt`, and `updated_at_lte` filters returned a `500` error on `GET /api/v0/orgs`, or on any endpoint when the value was not a timestamp. A value that is not a timestamp now matches nothing.
+* Fixed an issue where `GET /api/v0/orgs` returned a `500` error when `search` ended in a backslash, or was an array or object. It now matches a backslash literally, and ignores an array or object.
+* Fixed an issue where `POST /api/v0/sites/{site_uuid}/copy` returned a `500` error when you authenticated with an API key, even though it created the copy. It now returns the new *Site*.
+* Fixed an issue where `POST /api/v0/orgs/{org_uuid}/dams` and `PUT /api/v0/dams/{dam_uuid}` returned a `500` error when `config` was not a JSON object sent as a string. They now return a `422` error.
