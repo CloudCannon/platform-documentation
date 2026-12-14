@@ -35,7 +35,8 @@ Deno doesn't have a separate dependency-install step; the first run will downloa
 |------|---------|-------------|
 | `serve:fast` | `deno task serve:fast` | **Start here.** Build without the generated reference pages + start dev server |
 | `serve:fast:local-docshots` | `deno task serve:fast:local-docshots` | Same as `serve:fast`, plus local docshots * |
-| `serve` | `deno task serve` | Full build with Pagefind + start dev server. Slow, and can run out of memory |
+| `serve:only` | `ONLY=developer/articles/what-is-dns.mdx deno task serve:only` | Same as `serve:fast`, but builds only the pages you list |
+| `serve` | `deno task serve` | Build including the reference pages + start dev server. Slow, and can run out of memory |
 | `serve:local-docshots` | `deno task serve:local-docshots` | Same as `serve`, plus local docshots * |
 | `build` | `deno task build` | Build the static site with Pagefind. Used by CI |
 | `check-links` | `deno task check-links` | Check for broken internal links |
@@ -59,12 +60,26 @@ CHANGELOG_MONTHS=24 deno task serve:fast
 
 Production builds are unaffected — `deno task build` renders every changelog back to 2015.
 
+Any serve task also skips the plugins that reprocess the whole site on every save: Pagefind, the sitemap, the markdown copies, `llms.txt` and the feeds. That keeps rebuilds after an edit quick. Prefix with `LOCAL_SEARCH=1` to keep them, for example when you're working on search.
+
+### Build only some pages
+
+`serve:only` builds only the Markdown pages you set with `ONLY`. Give it a file, a folder, or several of either separated by commas. A single file builds in a couple of minutes, and edits to it show up within seconds:
+
+```sh
+ONLY=developer/articles/what-is-dns.mdx deno task serve:only
+ONLY=developer/articles/what-is-dns.mdx,developer/articles/configure-external-dns.mdx deno task serve:only
+ONLY=developer/articles deno task serve:only
+```
+
+Links to pages you didn't list will 404 locally. `ONLY` also works with the other serve tasks, such as `ONLY=developer/articles/what-is-dns.mdx deno task serve:fast:local-docshots`.
+
 ## 🔍 Development with Search
 
 The site uses [Pagefind](https://pagefind.app/) for search functionality. Pagefind
 is integrated into Lume via `_config.ts` and runs automatically after each build.
 
-Just run `deno task serve:fast` and search will work automatically. Note that a fast build won't index the generated reference pages, so they won't appear in local search results.
+Serve tasks skip Pagefind by default. Run `LOCAL_SEARCH=1 deno task serve:fast` and search will work. Note that a fast build won't index the generated reference pages, so they won't appear in local search results.
 
 ## 📁 Directory layout
 
