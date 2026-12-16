@@ -135,16 +135,17 @@ Alpine.data("visibleNavHighlighter", () => ({
       const containerRect = tocContainer.getBoundingClientRect();
       const itemRelativeTop = itemRect.top - containerRect.top;
 
-      // If item is outside visible area, scroll to center it
+      // If item is outside visible area, scroll to center it.
+      // Set scrollTop directly rather than scrollIntoView: scrollIntoView
+      // smooth-scrolls the entire ancestor chain in Firefox, which fights the
+      // user's own fling and makes the main page "catch" mid-scroll.
       if (
         itemRelativeTop < 0 ||
         itemRelativeTop > containerRect.height - itemRect.height
       ) {
-        listItem.scrollIntoView({
-          block: "center",
-          behavior: "smooth",
-          container: "nearest",
-        });
+        const target = tocContainer.scrollTop + itemRelativeTop -
+          (containerRect.height / 2) + (itemRect.height / 2);
+        tocContainer.scrollTop = Math.max(0, target);
       }
     }
   },

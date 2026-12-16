@@ -1,0 +1,87 @@
+---
+_schema: default
+_uuid: fc1f5d13-79b8-4a89-a975-ec0eed54832f
+_created_at: 2026-12-02T00:00:00Z
+details:
+  title: How do Asset Browsers show DAM files?
+  description: >-
+    Learn how an Asset Browser shows files from a DAM connected to your Site,
+    which DAMs need extra settings, and how it differs from one that shows Site files.
+  image: >-
+    https://cc-dam.imgix.net/documentation/images/default-thumbnail/2023-Q4/CloudCannon-Documentation-Thumbnail.png
+  category:
+    - Explanation
+  related_articles:
+    - _type: developer_articles
+      item: 3aa6ba4e-8514-42a3-a8fd-86d3689108ca
+    - _type: developer_articles
+      item: 854167d6-19c7-4a7e-8fd0-23496020eef7
+    - _type: user_articles
+      item: 0dcaff2e-6c61-4e66-887f-9c3b17dd9bfd
+author_notes:
+  docshots: Added!
+---
+<comp.Notice info_type="permissions">
+  <p><strong>Permissions required</strong></p><p>Members of the <em>Owners</em>, <em>Developers</em>, <em>Technical Editors</em>, and <em>Partner</em> <a href="/documentation/user-articles/what-are-default-permission-groups/">Default Permission Groups</a>, or <a href="/documentation/developer-articles/what-are-custom-permission-groups/">Custom Permission Groups</a> with the <code>site:source-editor:write</code> and <code>site:file:write</code> permissions, can edit your <em>CloudCannon Configuration File</em>.</p>
+</comp.Notice>
+
+The <comp.GlossaryTerm term="/user/glossary/a/asset-browser.yml">Asset Browser</comp.GlossaryTerm> is CloudCannon's interface for browsing one folder of images, documents, or other files from your <comp.GlossaryTerm term="/user/glossary/s/site.yml">Site's</comp.GlossaryTerm> source folder, or from a <comp.GlossaryTerm term="/user/glossary/d/dam.yml">DAM</comp.GlossaryTerm> connected to your *Site*.
+
+When the `source` key under an `assets_config` entry is the *Reference Key* of a DAM connected to your *Site*, its *Asset Browser* shows files from that DAM instead of your *Site* files. For the steps to add an *Asset Browser*, please read our documentation on [configuring an Asset Browser](/documentation/developer-articles/configure-an-asset-browser/). For what <comp.GlossaryTerm term="/user/glossary/o/organization-member.yml">Organization Members</comp.GlossaryTerm> see and do, please read our documentation on [what the Asset Browser is](/documentation/user-articles/what-is-the-asset-browser/).
+
+To show files from a DAM in an *Asset Browser*, the DAM must be connected to your *Site* with a *Reference Key*. For more information, please read our documentation on [managing your connected DAMs](/documentation/developer-articles/managing-your-connected-dams/).
+
+## How source and path choose a DAM folder
+
+The `source` key chooses the DAM, and the `path` key chooses the folder in that DAM. The path is relative to the root of the DAM, not to your *Site's* source folder.
+
+<comp.MultiCodeBlock language="YAML" translate_into={["json"]} source="cloudcannon.config.yml">
+```
+assets_config:
+  press_kit:
+    name: Press kit
+    source___1___: brand-dam
+    path___2___: press
+```
+<comp.Annotation number="1">
+
+The *Press kit* *Asset Browser* will show files from the DAM with the *Reference Key* `brand-dam`. The value `site-files` is reserved for your *Site* files, so an entry with `source: site-files` behaves the same as an entry with no `source`.
+
+</comp.Annotation>
+<comp.Annotation number="2">
+
+The *Press kit* *Asset Browser* will show the `press` folder at the root of the DAM, or after its *Extra prefix* if it has one.
+
+</comp.Annotation>
+</comp.MultiCodeBlock>
+
+When you connect a DAM to your *Site*, or later in the DAM's settings on the *Assets* page under *Site Settings*, you can set an *Extra prefix* to limit your *Site* to one folder of the DAM. CloudCannon adds the prefix to the start of every path when your *Site* browses or uploads files in that DAM. The *Extra prefix* field is available for Amazon S3, Google Cloud Storage, Cloudflare R2, and DigitalOcean Spaces DAMs. For more information, please read our documentation on connecting an [Amazon S3](/documentation/developer-articles/creating-an-s3-dam/#extra-options), [Google Cloud Storage](/documentation/developer-articles/creating-a-google-cloud-storage-dam/#extra-options), [Cloudflare R2](/documentation/developer-articles/creating-a-cloudflare-r2-dam/#extra-options), or [DigitalOcean Spaces](/documentation/developer-articles/creating-a-digitalocean-spaces-dam/#extra-options) DAM.
+
+In an *Asset Browser*, CloudCannon adds the entry's `path` after the *Extra prefix*. For example, if the *Extra prefix* is `brand` and the entry's `path` is `press`, the *Asset Browser* will show the `brand/press` folder of the DAM. If the *Extra prefix* already points to the folder you want, leave out `path`.
+
+## Cloudinary and Azure DAM requirements
+
+For most DAM providers, CloudCannon displays files using a similar interface to the <comp.GlossaryTerm term="/user/glossary/f/file-browser.yml">File Browser</comp.GlossaryTerm>. A Cloudinary DAM can use its own widget instead, which CloudCannon cannot limit to a folder. To show a Cloudinary DAM in an *Asset Browser*, select the *Use CloudCannon asset browser* radio button on the *Configuration* tab for the DAM on the *Assets* page under *Org Settings*. To show an Azure DAM, enter a container in the *Container name* field on the *Configuration* tab for the DAM on the *Assets* page under *Org Settings*.
+
+<comp.DocShot docshot_key="CloudCannon-Documentation-Org-Settings-Assets-Dam-Configuration-Tab" alt="A screenshot of the Configuration tab for an Azure DAM in Org Settings shows the Name, Base URL, Container name, and Storage account fields, with Container name empty." title="The Configuration tab for an Azure DAM" type="screenshot"/>
+
+## How DAM Asset Browsers work differently
+
+An *Asset Browser* that shows DAM files works differently from one that shows *Site* files:
+
+* Files uploaded in the *Asset Browser* go straight to the DAM. They are not unsaved changes to your *Site*.
+* *Organization Members* cannot rename, move, or delete files, regardless of the value of `disable_file_actions`.
+* Uploading is unavailable when the *Uploads Locked* checkbox is checked in the DAM's settings on the *Assets* page under *Site Settings*.
+* Uploading is always unavailable for [Tenovos DAMs](/documentation/developer-articles/creating-a-tenovos-dam/).
+
+## Troubleshoot DAM Asset Browsers
+
+If CloudCannon cannot browse the DAM, the *Asset Browser* will show one of these messages instead of any files:
+
+* **Source not connected** — No DAM connected to your *Site* has the *Reference Key* in `source`. Check the *Reference Key* in the DAM's settings on the *Assets* page under *Site Settings*.
+* **Container required** — The source is an Azure DAM with no container selected. Enter a container in the *Container name* field on the *Configuration* tab for the DAM on the *Assets* page under *Org Settings*.
+* **CloudCannon asset browser required** — The source is a DAM that uses its provider's widget, which CloudCannon cannot limit to a folder. Select the *Use CloudCannon asset browser* radio button on the *Configuration* tab for the DAM on the *Assets* page under *Org Settings*.
+
+<comp.DocShot docshot_key="CloudCannon-Documentation-Assets-Config-Source-Not-Connected" alt="A screenshot of the Brand Library Asset Browser shows the Source not connected message, saying no DAM with the reference key brand-dam is connected to this site." title="An Asset Browser whose DAM is not connected" type="screenshot"/>
+
+If you list an entry with a missing DAM in an input's `allowed_sources`, the *Upload files* modal will list the entry by its key, marked *Unlinked source*, and *Organization Members* will not be able to choose it.
