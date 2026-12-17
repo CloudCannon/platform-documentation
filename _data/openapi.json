@@ -9736,6 +9736,780 @@
         }
       }
     },
+    "/api/v0/orgs/{org_uuid}/github/installations": {
+      "get": {
+        "operationId": "OrgsGithubInstallationsIndex",
+        "tags": [
+          "Organizations"
+        ],
+        "description": "List the GitHub installations attached to an Organization",
+        "parameters": [
+          {
+            "name": "org_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UUID"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OrganisationGitInstallationBlueprintAttached"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResp"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenResp"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResp"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayResp"
+          }
+        }
+      },
+      "post": {
+        "operationId": "OrgsGithubInstallationsCreate",
+        "tags": [
+          "Organizations"
+        ],
+        "description": "Attach a GitHub installation to an Organization",
+        "parameters": [
+          {
+            "name": "org_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UUID"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "installation_id": {
+                    "type": "integer",
+                    "description": "The installation's ID on GitHub"
+                  },
+                  "repository_selection": {
+                    "type": "string",
+                    "enum": [
+                      "all",
+                      "selected"
+                    ]
+                  },
+                  "repository_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "The GitHub IDs of the repositories to allow, when repository_selection is selected"
+                  }
+                },
+                "required": [
+                  "installation_id",
+                  "repository_selection"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganisationGitInstallationBlueprintAttached"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResp"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenResp"
+          },
+          "422": {
+            "$ref": "#/components/responses/GitHubInstallationErrorResp"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayResp"
+          }
+        }
+      }
+    },
+    "/api/v0/orgs/{org_uuid}/github/installations/{id}": {
+      "put": {
+        "operationId": "OrgsGithubInstallationsUpdate",
+        "tags": [
+          "Organizations"
+        ],
+        "description": "Change which repositories an attached GitHub installation allows",
+        "parameters": [
+          {
+            "name": "org_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UUID"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "description": "The attached installation's ID"
+            },
+            "description": "The attached installation's ID"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "repository_selection": {
+                    "type": "string",
+                    "enum": [
+                      "all",
+                      "selected"
+                    ]
+                  },
+                  "repository_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    },
+                    "description": "The GitHub IDs of the repositories to allow, when repository_selection is selected"
+                  }
+                },
+                "required": [
+                  "repository_selection"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganisationGitInstallationBlueprintAttached"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResp"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenResp"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundResp"
+          },
+          "422": {
+            "$ref": "#/components/responses/GitHubInstallationErrorResp"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayResp"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "OrgsGithubInstallationsDestroy",
+        "tags": [
+          "Organizations"
+        ],
+        "description": "Detach a GitHub installation from an Organization",
+        "parameters": [
+          {
+            "name": "org_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UUID"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "description": "The attached installation's ID"
+            },
+            "description": "The attached installation's ID"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted"
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResp"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenResp"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundResp"
+          }
+        }
+      }
+    },
+    "/api/v0/orgs/{org_uuid}/github/installations/{installation_id}/access": {
+      "get": {
+        "operationId": "OrgsGithubInstallationsInstallationAccess",
+        "tags": [
+          "Organizations"
+        ],
+        "description": "Explain, check by check, whether I can attach a GitHub installation or add its repositories",
+        "parameters": [
+          {
+            "name": "org_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UUID"
+            }
+          },
+          {
+            "name": "installation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "description": "The installation's ID on GitHub"
+            },
+            "description": "The installation's ID on GitHub"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "connection": {
+                      "type": "string",
+                      "enum": [
+                        "missing",
+                        "outdated",
+                        "refused",
+                        "current"
+                      ],
+                      "description": "The state of my GitHub connection; the other checks run only when it is current"
+                    },
+                    "login": {
+                      "type": "string",
+                      "description": "The GitHub login my connection signs in as"
+                    },
+                    "reachable": {
+                      "type": "boolean",
+                      "description": "Whether my GitHub account can see the installation"
+                    },
+                    "can_manage": {
+                      "type": "boolean",
+                      "description": "Whether I can attach the installation and add its repositories"
+                    },
+                    "can_allow_all": {
+                      "type": "boolean",
+                      "description": "Whether my GitHub account reaches every repository the installation covers, so I can allow all of them"
+                    }
+                  },
+                  "required": [
+                    "connection",
+                    "can_manage",
+                    "can_allow_all"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResp"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenResp"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResp"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayResp"
+          }
+        }
+      }
+    },
+    "/api/v0/orgs/{org_uuid}/github/installations/{installation_id}/repositories": {
+      "get": {
+        "operationId": "OrgsGithubInstallationsRepositories",
+        "tags": [
+          "Organizations"
+        ],
+        "description": "List the repositories of a GitHub installation my GitHub account can reach, or one the Organization's GitHub connection reaches while it can upgrade",
+        "parameters": [
+          {
+            "name": "org_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UUID"
+            }
+          },
+          {
+            "name": "installation_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "description": "The installation's ID on GitHub"
+            },
+            "description": "The installation's ID on GitHub"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GitInstallationRepositorySchema"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResp"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenResp"
+          },
+          "422": {
+            "$ref": "#/components/responses/GitHubInstallationErrorResp"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayResp"
+          }
+        }
+      }
+    },
+    "/api/v0/orgs/{org_uuid}/github/rollback": {
+      "post": {
+        "operationId": "OrgsGithubInstallationsRollback",
+        "tags": [
+          "Organizations"
+        ],
+        "description": "Switch an upgraded Organization back to its previous GitHub integration",
+        "parameters": [
+          {
+            "name": "org_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UUID"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgBlueprintFull"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResp"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenResp"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResp"
+          }
+        }
+      }
+    },
+    "/api/v0/orgs/{org_uuid}/github/sites-needing-access": {
+      "get": {
+        "operationId": "OrgsGithubInstallationsSitesNeedingAccess",
+        "tags": [
+          "Organizations"
+        ],
+        "description": "List the Organization's Sites that cannot reach a GitHub repository they sync from or deploy to, and why",
+        "parameters": [
+          {
+            "name": "org_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UUID"
+            }
+          },
+          {
+            "name": "site_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "description": "Only list this Site, for anyone who can read it"
+            },
+            "description": "Only list this Site, for anyone who can read it"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "site_id": {
+                        "type": "integer"
+                      },
+                      "site_name": {
+                        "type": "string"
+                      },
+                      "full_name": {
+                        "type": "string",
+                        "description": "The repository on GitHub the Site syncs from or deploys to"
+                      },
+                      "account_login": {
+                        "type": "string",
+                        "description": "The GitHub organization or personal account the repository is on"
+                      },
+                      "avatar_url": {
+                        "type": "string",
+                        "description": "The GitHub account's avatar image"
+                      },
+                      "attached_installation_id": {
+                        "type": "integer",
+                        "description": "The ID in CloudCannon of the attached installation the Site matched, when there is one"
+                      },
+                      "settings_url": {
+                        "type": "string",
+                        "description": "The installation's settings on GitHub, when the app is suspended there or cannot reach the repository"
+                      },
+                      "app_installed": {
+                        "type": "boolean",
+                        "description": "When no attached installation covers the account, whether the CloudCannon GitHub App is installed on it. Left out when GitHub could not say"
+                      },
+                      "account_type": {
+                        "type": "string",
+                        "enum": [
+                          "Organization",
+                          "User"
+                        ],
+                        "description": "When no attached installation covers the account, whether it is a GitHub organization or a personal account. Left out when GitHub could not say"
+                      },
+                      "reason": {
+                        "type": "string",
+                        "enum": [
+                          "broken",
+                          "suspended",
+                          "not_attached",
+                          "not_allowed",
+                          "unreachable"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "site_id",
+                      "site_name",
+                      "full_name",
+                      "account_login",
+                      "avatar_url",
+                      "reason"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResp"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenResp"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFoundResp"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResp"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayResp"
+          }
+        }
+      }
+    },
+    "/api/v0/orgs/{org_uuid}/github/upgrade": {
+      "post": {
+        "operationId": "OrgsGithubInstallationsUpgrade",
+        "tags": [
+          "Organizations"
+        ],
+        "description": "Upgrade an Organization to GitHub installations",
+        "parameters": [
+          {
+            "name": "org_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UUID"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "description": "",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "installations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "installation_id": {
+                          "type": "integer",
+                          "description": "The installation's ID on GitHub"
+                        },
+                        "repository_selection": {
+                          "type": "string",
+                          "enum": [
+                            "all",
+                            "selected"
+                          ]
+                        },
+                        "repository_ids": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer"
+                          },
+                          "description": "The GitHub IDs of the repositories to allow, when repository_selection is selected"
+                        }
+                      },
+                      "required": [
+                        "installation_id",
+                        "repository_selection"
+                      ]
+                    },
+                    "description": "The installations to attach. Without it, every installation a Site uses is attached with all its repositories."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgBlueprintFull"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResp"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenResp"
+          },
+          "422": {
+            "$ref": "#/components/responses/GitHubInstallationErrorResp"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayResp"
+          }
+        }
+      }
+    },
+    "/api/v0/orgs/{org_uuid}/github/upgrade-preview": {
+      "get": {
+        "operationId": "OrgsGithubInstallationsUpgradePreview",
+        "tags": [
+          "Organizations"
+        ],
+        "description": "Preview what upgrading an Organization to GitHub installations attaches",
+        "parameters": [
+          {
+            "name": "org_uuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/UUID"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "connected_as": {
+                      "type": "string",
+                      "description": "The GitHub login of the Organization's current GitHub connection"
+                    },
+                    "accounts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "account_login": {
+                            "type": "string"
+                          },
+                          "account_type": {
+                            "type": "string",
+                            "enum": [
+                              "Organization",
+                              "User"
+                            ]
+                          },
+                          "avatar_url": {
+                            "type": "string",
+                            "description": "The GitHub account's avatar image"
+                          },
+                          "installation_id": {
+                            "type": "integer",
+                            "description": "The installation's ID on GitHub, when the Organization's connection reaches one"
+                          },
+                          "settings_url": {
+                            "type": "string",
+                            "description": "The installation's settings on GitHub, when the Organization's connection reaches one"
+                          },
+                          "total_repositories": {
+                            "type": "integer",
+                            "description": "How many repositories the installation can reach on GitHub, when GitHub lists them"
+                          },
+                          "previous_access": {
+                            "type": "object",
+                            "properties": {
+                              "repository_selection": {
+                                "type": "string",
+                                "enum": [
+                                  "all",
+                                  "selected"
+                                ]
+                              },
+                              "repository_ids": {
+                                "type": "array",
+                                "items": {
+                                  "type": "integer"
+                                }
+                              }
+                            },
+                            "required": [
+                              "repository_selection",
+                              "repository_ids"
+                            ],
+                            "description": "What the Organization allowed from the installation before it switched back, when it kept one"
+                          },
+                          "sites": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "site_id": {
+                                  "type": "integer"
+                                },
+                                "site_name": {
+                                  "type": "string"
+                                },
+                                "full_name": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "site_id",
+                                "site_name",
+                                "full_name"
+                              ]
+                            },
+                            "description": "Sites in this Organization and the repositories they use on the account"
+                          }
+                        },
+                        "required": [
+                          "account_login",
+                          "account_type",
+                          "avatar_url",
+                          "sites"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "connected_as",
+                    "accounts"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/UnauthorizedResp"
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenResp"
+          },
+          "422": {
+            "$ref": "#/components/responses/ErrorResp"
+          },
+          "502": {
+            "$ref": "#/components/responses/BadGatewayResp"
+          }
+        }
+      }
+    },
     "/api/v0/orgs/{org_uuid}/groups": {
       "get": {
         "operationId": "OrgsGroupsIndex",
@@ -11185,6 +11959,12 @@
                       },
                       "html_url": {
                         "type": "string"
+                      },
+                      "suspended_at": {
+                        "type": "string",
+                        "format": "date-time",
+                        "nullable": true,
+                        "description": "When the installation was suspended on GitHub"
                       },
                       "provider": {
                         "type": "string"
@@ -24152,6 +24932,33 @@
         }
       }
     },
+    "/api/v0/users/github-installations": {
+      "get": {
+        "operationId": "UsersGithubInstallationsIndex",
+        "tags": [
+          "Users"
+        ],
+        "description": "List the GitHub installations I attached to Organizations, or added repositories to",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OrganisationGitInstallationBlueprintUser"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "$ref": "#/components/responses/ForbiddenResp"
+          }
+        }
+      }
+    },
     "/api/v0/users/invites": {
       "get": {
         "operationId": "UsersUserInvites",
@@ -24616,9 +25423,205 @@
           }
         }
       },
+      "GitInstallationRepositorySchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The repository's ID on GitHub"
+          },
+          "full_name": {
+            "type": "string"
+          },
+          "site_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Sites in this Organization that sync from the repository"
+          },
+          "allowed": {
+            "type": "boolean",
+            "description": "Whether the repository is on the Organization's allowed list"
+          },
+          "reachable": {
+            "type": "boolean",
+            "description": "Whether the installation reaches the repository on GitHub. False only when GitHub lists the installation's repositories and this one is not among them"
+          }
+        },
+        "required": [
+          "id",
+          "full_name",
+          "site_names",
+          "reachable"
+        ]
+      },
+      "OrganisationGitInstallationBlueprintAttached": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The attached installation's ID in CloudCannon"
+          },
+          "account_login": {
+            "type": "string",
+            "description": "The GitHub organization or personal account the installation belongs to"
+          },
+          "account_type": {
+            "type": "string",
+            "enum": [
+              "Organization",
+              "User"
+            ]
+          },
+          "avatar_url": {
+            "type": "string",
+            "description": "The GitHub account's avatar image"
+          },
+          "repository_selection": {
+            "type": "string",
+            "enum": [
+              "all",
+              "selected"
+            ]
+          },
+          "attached_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "installation_id": {
+            "type": "integer",
+            "description": "The installation's ID on GitHub"
+          },
+          "repositories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GitInstallationRepositorySchema"
+            },
+            "description": "The allowed repositories"
+          },
+          "site_names": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Sites in this Organization that sync through the installation"
+          },
+          "total_repositories": {
+            "type": "integer",
+            "nullable": true,
+            "description": "How many repositories the installation can reach on GitHub, or null while GitHub cannot say"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "active",
+              "suspended",
+              "deleted"
+            ]
+          },
+          "attached_by": {
+            "type": "string"
+          },
+          "attached_by_uuid": {
+            "type": "string",
+            "nullable": true,
+            "description": "The UUID of the person who attached it, or null when CloudCannon has no record of them"
+          },
+          "settings_url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "account_login",
+          "account_type",
+          "avatar_url",
+          "repository_selection",
+          "attached_at",
+          "installation_id",
+          "repositories",
+          "site_names",
+          "total_repositories",
+          "status",
+          "attached_by",
+          "attached_by_uuid",
+          "settings_url"
+        ]
+      },
+      "OrganisationGitInstallationBlueprintUser": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "The attached installation's ID in CloudCannon"
+          },
+          "account_login": {
+            "type": "string",
+            "description": "The GitHub organization or personal account the installation belongs to"
+          },
+          "account_type": {
+            "type": "string",
+            "enum": [
+              "Organization",
+              "User"
+            ]
+          },
+          "avatar_url": {
+            "type": "string",
+            "description": "The GitHub account's avatar image"
+          },
+          "repository_selection": {
+            "type": "string",
+            "enum": [
+              "all",
+              "selected"
+            ]
+          },
+          "attached_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "organisation_uuid": {
+            "$ref": "#/components/schemas/UUID"
+          },
+          "organisation_name": {
+            "type": "string"
+          },
+          "is_attacher": {
+            "type": "boolean",
+            "description": "Whether I attached the installation, rather than adding repositories to it"
+          },
+          "repositories": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The full names of the allowed repositories: every one when I attached it, otherwise the ones I added"
+          }
+        },
+        "required": [
+          "id",
+          "account_login",
+          "account_type",
+          "avatar_url",
+          "repository_selection",
+          "attached_at",
+          "organisation_uuid",
+          "organisation_name",
+          "is_attacher",
+          "repositories"
+        ]
+      },
       "UUID": {
         "type": "string",
         "format": "uuid",
+        "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+      },
+      "NullableUUID": {
+        "type": "string",
+        "format": "uuid",
+        "nullable": true,
         "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
       },
       "ErrorSchema": {
@@ -25332,11 +26335,13 @@
               },
               "created_at": {
                 "type": "string",
-                "format": "date-time"
+                "format": "date-time",
+                "nullable": true
               },
               "updated_at": {
                 "type": "string",
-                "format": "date-time"
+                "format": "date-time",
+                "nullable": true
               },
               "ruby_version": {
                 "type": "string",
@@ -25369,11 +26374,7 @@
               "site_uuid": {
                 "$ref": "#/components/schemas/UUID"
               }
-            },
-            "required": [
-              "created_at",
-              "updated_at"
-            ]
+            }
           }
         ]
       },
@@ -25421,6 +26422,53 @@
               "remote_site_id",
               "remote_path",
               "remote_artifact"
+            ]
+          }
+        ]
+      },
+      "SiteInboxBlueprint": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BaseBlueprint"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "default_inbox": {
+                "type": "boolean"
+              },
+              "site_id": {
+                "type": "integer"
+              },
+              "inbox_uuid": {
+                "type": "string"
+              },
+              "visible": {
+                "type": "boolean"
+              },
+              "require_captcha": {
+                "type": "boolean"
+              },
+              "created_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "updated_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "site_uuid": {
+                "$ref": "#/components/schemas/UUID"
+              },
+              "inbox": {
+                "$ref": "#/components/schemas/InboxBlueprint"
+              }
+            },
+            "required": [
+              "site_id",
+              "inbox_uuid",
+              "created_at",
+              "updated_at"
             ]
           }
         ]
@@ -25507,6 +26555,60 @@
           }
         ]
       },
+      "SiteDamBlueprint": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/BaseBlueprint"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "site_id": {
+                "type": "integer"
+              },
+              "uuid": {
+                "type": "string"
+              },
+              "dam_uuid": {
+                "type": "string"
+              },
+              "config": {
+                "type": "object",
+                "nullable": true,
+                "additionalProperties": true
+              },
+              "created_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "updated_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "uploads_locked": {
+                "type": "boolean"
+              },
+              "reference_key": {
+                "type": "string",
+                "nullable": true
+              },
+              "site_uuid": {
+                "$ref": "#/components/schemas/UUID"
+              },
+              "dam": {
+                "$ref": "#/components/schemas/DamBlueprint"
+              }
+            },
+            "required": [
+              "site_id",
+              "uuid",
+              "dam_uuid",
+              "created_at",
+              "updated_at"
+            ]
+          }
+        ]
+      },
       "SslCertificateBlueprint": {
         "allOf": [
           {
@@ -25580,107 +26682,6 @@
           }
         ]
       },
-      "SiteDamBlueprint": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/BaseBlueprint"
-          },
-          {
-            "type": "object",
-            "properties": {
-              "site_id": {
-                "type": "integer"
-              },
-              "uuid": {
-                "type": "string"
-              },
-              "dam_uuid": {
-                "type": "string"
-              },
-              "config": {
-                "type": "object",
-                "nullable": true,
-                "additionalProperties": true
-              },
-              "created_at": {
-                "type": "string",
-                "format": "date-time"
-              },
-              "updated_at": {
-                "type": "string",
-                "format": "date-time"
-              },
-              "uploads_locked": {
-                "type": "boolean"
-              },
-              "reference_key": {
-                "type": "string",
-                "nullable": true
-              },
-              "site_uuid": {
-                "$ref": "#/components/schemas/UUID"
-              },
-              "dam": {
-                "$ref": "#/components/schemas/DamBlueprint"
-              }
-            },
-            "required": [
-              "site_id",
-              "uuid",
-              "dam_uuid",
-              "created_at",
-              "updated_at"
-            ]
-          }
-        ]
-      },
-      "SiteInboxBlueprint": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/BaseBlueprint"
-          },
-          {
-            "type": "object",
-            "properties": {
-              "default_inbox": {
-                "type": "boolean"
-              },
-              "site_id": {
-                "type": "integer"
-              },
-              "inbox_uuid": {
-                "type": "string"
-              },
-              "visible": {
-                "type": "boolean"
-              },
-              "require_captcha": {
-                "type": "boolean"
-              },
-              "created_at": {
-                "type": "string",
-                "format": "date-time"
-              },
-              "updated_at": {
-                "type": "string",
-                "format": "date-time"
-              },
-              "site_uuid": {
-                "$ref": "#/components/schemas/UUID"
-              },
-              "inbox": {
-                "$ref": "#/components/schemas/InboxBlueprint"
-              }
-            },
-            "required": [
-              "site_id",
-              "inbox_uuid",
-              "created_at",
-              "updated_at"
-            ]
-          }
-        ]
-      },
       "SiteBlueprint": {
         "allOf": [
           {
@@ -25743,10 +26744,6 @@
               "last_cleaned": {
                 "type": "string",
                 "format": "date-time",
-                "nullable": true
-              },
-              "storage_provider": {
-                "type": "string",
                 "nullable": true
               },
               "client_author_name": {
@@ -25871,12 +26868,17 @@
                 "nullable": true,
                 "description": "Whether syncing is paused for this Site, or null when not computed. CloudCannon pauses syncing when files with unsaved changes also changed on the storage provider, and resumes once those changes are saved or discarded. A Site halted by sync_error reports false here."
               },
+              "storage_provider": {
+                "type": "string",
+                "nullable": true
+              },
               "storage_provider_details": {
                 "type": "object",
                 "nullable": true
               },
               "output_storage_provider_data": {
-                "type": "object"
+                "type": "object",
+                "nullable": true
               },
               "has_site_password": {
                 "type": "boolean"
@@ -25902,12 +26904,45 @@
               },
               "build_configuration": {
                 "type": "object"
+              },
+              "github_access": {
+                "type": "object",
+                "nullable": true,
+                "properties": {
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "broken",
+                      "suspended",
+                      "not_attached",
+                      "not_allowed"
+                    ]
+                  },
+                  "full_name": {
+                    "type": "string",
+                    "description": "The repository on GitHub"
+                  },
+                  "account_login": {
+                    "type": "string",
+                    "description": "The GitHub organization or personal account the repository is on"
+                  }
+                },
+                "required": [
+                  "reason",
+                  "full_name",
+                  "account_login"
+                ],
+                "description": "Why this Site cannot sync with a GitHub repository it syncs from or deploys to, read from the GitHub installations its Organization attaches: the installation is not attached, does not allow the repository, is suspended, or was removed on GitHub. Null when they serve every repository the Site uses, when the Organization does not use GitHub installations, and where another record nests this Site. It does not ask GitHub which repositories the app can reach, which GET /orgs/{org_uuid}/github/sites-needing-access also checks."
+              },
+              "build_source": {
+                "type": "string",
+                "nullable": true
+              },
+              "legacy_config_path": {
+                "type": "string",
+                "nullable": true
               }
-            },
-            "required": [
-              "site_name",
-              "stable_domain"
-            ]
+            }
           }
         ]
       },
@@ -25973,10 +27008,6 @@
               "last_cleaned": {
                 "type": "string",
                 "format": "date-time",
-                "nullable": true
-              },
-              "storage_provider": {
-                "type": "string",
                 "nullable": true
               },
               "client_author_name": {
@@ -26071,33 +27102,13 @@
                 "type": "string",
                 "nullable": true
               },
-              "base_domain": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/BaseDomainBlueprint"
-                  },
-                  {
-                    "type": "string",
-                    "nullable": true
-                  }
-                ]
-              },
               "subdomain_uuid": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/UUID"
-                  },
-                  {
-                    "type": "string",
-                    "nullable": true
-                  }
-                ]
+                "$ref": "#/components/schemas/NullableUUID"
+              },
+              "base_domain_uuid": {
+                "$ref": "#/components/schemas/NullableUUID"
               }
-            },
-            "required": [
-              "site_name",
-              "stable_domain"
-            ]
+            }
           }
         ]
       },
@@ -26153,13 +27164,6 @@
                 "type": "string",
                 "nullable": true
               },
-              "publish_mode": {
-                "type": "string",
-                "nullable": true
-              },
-              "destroy_on_publish": {
-                "type": "boolean"
-              },
               "priority_domain_at": {
                 "type": "string",
                 "format": "date-time",
@@ -26177,12 +27181,6 @@
               "saml_data": {
                 "type": "string"
               },
-              "compiler_order": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
               "latest_hosted_build_id": {
                 "type": "integer",
                 "nullable": true
@@ -26195,121 +27193,57 @@
                 "type": "string",
                 "nullable": true
               },
+              "publish_mode": {
+                "type": "string",
+                "nullable": true
+              },
+              "destroy_on_publish": {
+                "type": "boolean",
+                "nullable": true
+              },
+              "compiler_order": {
+                "type": "array",
+                "nullable": true,
+                "items": {
+                  "type": "string"
+                }
+              },
               "editor_group_uuid": {
-                "$ref": "#/components/schemas/UUID"
+                "$ref": "#/components/schemas/NullableUUID"
               },
               "technical_editor_group_uuid": {
-                "$ref": "#/components/schemas/UUID"
+                "$ref": "#/components/schemas/NullableUUID"
               },
               "client_share_group_uuid": {
-                "$ref": "#/components/schemas/UUID"
+                "$ref": "#/components/schemas/NullableUUID"
               },
               "guest_group_uuid": {
-                "$ref": "#/components/schemas/UUID"
+                "$ref": "#/components/schemas/NullableUUID"
               },
               "prevent_guest_password_save": {
                 "type": "boolean"
               },
               "organisation_uuid": {
-                "$ref": "#/components/schemas/UUID"
+                "$ref": "#/components/schemas/NullableUUID"
               },
               "base_domain_id": {
                 "type": "integer",
                 "nullable": true
               },
               "base_domain_uuid": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/UUID"
-                  },
-                  {
-                    "type": "string",
-                    "nullable": true
-                  }
-                ]
+                "$ref": "#/components/schemas/NullableUUID"
               },
               "subdomain_uuid": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/UUID"
-                  },
-                  {
-                    "type": "string",
-                    "nullable": true
-                  }
-                ]
+                "$ref": "#/components/schemas/NullableUUID"
               },
               "cloudflare_hostname_uuid": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/UUID"
-                  },
-                  {
-                    "type": "string",
-                    "nullable": true
-                  }
-                ]
+                "$ref": "#/components/schemas/NullableUUID"
               },
               "latest_hosted_build_uuid": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/UUID"
-                  },
-                  {
-                    "type": "string",
-                    "nullable": true
-                  }
-                ]
+                "$ref": "#/components/schemas/NullableUUID"
               },
               "pending_transfer_request_uuid": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/UUID"
-                  },
-                  {
-                    "type": "string",
-                    "nullable": true
-                  }
-                ]
-              },
-              "site_inboxes": {
-                "type": "array",
-                "items": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/SiteInboxBlueprint"
-                    },
-                    {
-                      "type": "string",
-                      "nullable": true
-                    }
-                  ]
-                }
-              },
-              "base_domain": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/BaseDomainBlueprint"
-                  },
-                  {
-                    "type": "string",
-                    "nullable": true
-                  }
-                ]
-              },
-              "site_dams": {
-                "type": "array",
-                "items": {
-                  "anyOf": [
-                    {
-                      "$ref": "#/components/schemas/SiteDamBlueprint"
-                    },
-                    {
-                      "type": "string",
-                      "nullable": true
-                    }
-                  ]
-                }
+                "$ref": "#/components/schemas/NullableUUID"
               }
             }
           }
@@ -26461,11 +27395,13 @@
               },
               "created_at": {
                 "type": "string",
-                "format": "date-time"
+                "format": "date-time",
+                "nullable": true
               },
               "updated_at": {
                 "type": "string",
-                "format": "date-time"
+                "format": "date-time",
+                "nullable": true
               },
               "site_uuid": {
                 "$ref": "#/components/schemas/UUID"
@@ -26473,9 +27409,7 @@
             },
             "required": [
               "path",
-              "size",
-              "created_at",
-              "updated_at"
+              "size"
             ]
           }
         ]
@@ -26639,7 +27573,7 @@
                 "type": "boolean"
               },
               "organisation_uuid": {
-                "$ref": "#/components/schemas/UUID"
+                "$ref": "#/components/schemas/NullableUUID"
               },
               "main_site": {
                 "anyOf": [
@@ -26652,14 +27586,7 @@
                   }
                 ]
               }
-            },
-            "required": [
-              "name",
-              "git_repository",
-              "provider",
-              "created_at",
-              "updated_at"
-            ]
+            }
           }
         ]
       },
@@ -26742,13 +27669,6 @@
           {
             "type": "object",
             "properties": {
-              "name": {
-                "type": "string"
-              },
-              "stable_domain_suffix": {
-                "type": "string",
-                "nullable": true
-              },
               "country": {
                 "type": "string"
               },
@@ -26792,18 +27712,55 @@
                 "type": "string",
                 "nullable": true
               },
-              "brand_color": {
+              "custom_billing_active": {
+                "type": "boolean"
+              },
+              "custom_billing_period": {
                 "type": "string",
                 "nullable": true
               },
-              "plan": {
-                "type": "string"
+              "custom_contract_value": {
+                "type": "integer"
               },
-              "brand_logo": {
-                "type": "string",
+              "allow_overage_charges": {
+                "type": "boolean",
                 "nullable": true
               },
-              "white_label_logo": {
+              "trial_offer_enabled": {
+                "type": "boolean",
+                "nullable": true
+              },
+              "subscription_current_period_start": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true
+              },
+              "subscription_current_period_end": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true
+              },
+              "additional_build_time": {
+                "type": "integer",
+                "nullable": true
+              },
+              "additional_bandwidth": {
+                "type": "integer",
+                "nullable": true
+              },
+              "additional_domains": {
+                "type": "integer",
+                "nullable": true
+              },
+              "additional_shares": {
+                "type": "integer",
+                "nullable": true
+              },
+              "additional_custom_groups": {
+                "type": "integer",
+                "nullable": true
+              },
+              "stable_domain_suffix": {
                 "type": "string",
                 "nullable": true
               },
@@ -26851,67 +27808,6 @@
                 "type": "integer",
                 "nullable": true
               },
-              "allow_overage_charges": {
-                "type": "boolean",
-                "nullable": true
-              },
-              "trial_offer_enabled": {
-                "type": "boolean",
-                "nullable": true
-              },
-              "initial_saml_user_group_id": {
-                "type": "integer",
-                "nullable": true
-              },
-              "subscription_current_period_start": {
-                "type": "string",
-                "format": "date-time",
-                "nullable": true
-              },
-              "subscription_current_period_end": {
-                "type": "string",
-                "format": "date-time",
-                "nullable": true
-              },
-              "current_overage_period": {
-                "type": "object",
-                "nullable": true
-              },
-              "additional_features": {
-                "oneOf": [
-                  {
-                    "type": "array",
-                    "nullable": true,
-                    "items": {
-                      "type": "string"
-                    }
-                  },
-                  {
-                    "type": "boolean",
-                    "nullable": true
-                  }
-                ]
-              },
-              "additional_build_time": {
-                "type": "integer",
-                "nullable": true
-              },
-              "additional_bandwidth": {
-                "type": "integer",
-                "nullable": true
-              },
-              "additional_domains": {
-                "type": "integer",
-                "nullable": true
-              },
-              "additional_shares": {
-                "type": "integer",
-                "nullable": true
-              },
-              "additional_custom_groups": {
-                "type": "integer",
-                "nullable": true
-              },
               "active_quest": {
                 "type": "string",
                 "nullable": true
@@ -26939,18 +27835,45 @@
                 "format": "date-time",
                 "nullable": true
               },
-              "custom_billing_active": {
-                "type": "boolean"
+              "name": {
+                "type": "string"
               },
-              "custom_billing_period": {
+              "brand_color": {
                 "type": "string",
                 "nullable": true
               },
-              "custom_contract_value": {
-                "type": "integer"
+              "brand_logo": {
+                "type": "string",
+                "nullable": true
+              },
+              "white_label_logo": {
+                "type": "string",
+                "nullable": true
+              },
+              "plan": {
+                "type": "string"
+              },
+              "additional_features": {
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "nullable": true,
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "boolean",
+                    "nullable": true
+                  }
+                ]
               },
               "is_owner": {
                 "type": "boolean"
+              },
+              "current_overage_period": {
+                "type": "object",
+                "nullable": true
               },
               "partner_points": {
                 "type": "integer",
@@ -26975,12 +27898,7 @@
                 "format": "date-time",
                 "nullable": true
               }
-            },
-            "required": [
-              "name",
-              "created_at",
-              "updated_at"
-            ]
+            }
           }
         ]
       },
@@ -26992,13 +27910,6 @@
           {
             "type": "object",
             "properties": {
-              "name": {
-                "type": "string"
-              },
-              "stable_domain_suffix": {
-                "type": "string",
-                "nullable": true
-              },
               "country": {
                 "type": "string"
               },
@@ -27042,18 +27953,55 @@
                 "type": "string",
                 "nullable": true
               },
-              "brand_color": {
+              "custom_billing_active": {
+                "type": "boolean"
+              },
+              "custom_billing_period": {
                 "type": "string",
                 "nullable": true
               },
-              "plan": {
-                "type": "string"
+              "custom_contract_value": {
+                "type": "integer"
               },
-              "brand_logo": {
-                "type": "string",
+              "allow_overage_charges": {
+                "type": "boolean",
                 "nullable": true
               },
-              "white_label_logo": {
+              "trial_offer_enabled": {
+                "type": "boolean",
+                "nullable": true
+              },
+              "subscription_current_period_start": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true
+              },
+              "subscription_current_period_end": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true
+              },
+              "additional_build_time": {
+                "type": "integer",
+                "nullable": true
+              },
+              "additional_bandwidth": {
+                "type": "integer",
+                "nullable": true
+              },
+              "additional_domains": {
+                "type": "integer",
+                "nullable": true
+              },
+              "additional_shares": {
+                "type": "integer",
+                "nullable": true
+              },
+              "additional_custom_groups": {
+                "type": "integer",
+                "nullable": true
+              },
+              "stable_domain_suffix": {
                 "type": "string",
                 "nullable": true
               },
@@ -27101,67 +28049,6 @@
                 "type": "integer",
                 "nullable": true
               },
-              "allow_overage_charges": {
-                "type": "boolean",
-                "nullable": true
-              },
-              "trial_offer_enabled": {
-                "type": "boolean",
-                "nullable": true
-              },
-              "initial_saml_user_group_id": {
-                "type": "integer",
-                "nullable": true
-              },
-              "subscription_current_period_start": {
-                "type": "string",
-                "format": "date-time",
-                "nullable": true
-              },
-              "subscription_current_period_end": {
-                "type": "string",
-                "format": "date-time",
-                "nullable": true
-              },
-              "current_overage_period": {
-                "type": "object",
-                "nullable": true
-              },
-              "additional_features": {
-                "oneOf": [
-                  {
-                    "type": "array",
-                    "nullable": true,
-                    "items": {
-                      "type": "string"
-                    }
-                  },
-                  {
-                    "type": "boolean",
-                    "nullable": true
-                  }
-                ]
-              },
-              "additional_build_time": {
-                "type": "integer",
-                "nullable": true
-              },
-              "additional_bandwidth": {
-                "type": "integer",
-                "nullable": true
-              },
-              "additional_domains": {
-                "type": "integer",
-                "nullable": true
-              },
-              "additional_shares": {
-                "type": "integer",
-                "nullable": true
-              },
-              "additional_custom_groups": {
-                "type": "integer",
-                "nullable": true
-              },
               "active_quest": {
                 "type": "string",
                 "nullable": true
@@ -27189,55 +28076,84 @@
                 "format": "date-time",
                 "nullable": true
               },
-              "custom_billing_active": {
-                "type": "boolean"
+              "name": {
+                "type": "string"
               },
-              "custom_billing_period": {
+              "brand_color": {
                 "type": "string",
                 "nullable": true
               },
-              "custom_contract_value": {
+              "brand_logo": {
+                "type": "string",
+                "nullable": true
+              },
+              "white_label_logo": {
+                "type": "string",
+                "nullable": true
+              },
+              "plan": {
+                "type": "string"
+              },
+              "additional_features": {
+                "oneOf": [
+                  {
+                    "type": "array",
+                    "nullable": true,
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  {
+                    "type": "boolean",
+                    "nullable": true
+                  }
+                ]
+              },
+              "initial_saml_user_group_id": {
                 "type": "integer"
               },
               "initial_saml_user_group_uuid": {
-                "anyOf": [
-                  {
-                    "type": "string",
-                    "nullable": true
-                  },
-                  {
-                    "$ref": "#/components/schemas/UUID"
-                  }
-                ]
+                "$ref": "#/components/schemas/NullableUUID"
               },
               "is_github_app": {
                 "type": "boolean"
               },
-              "github_account_linked": {
+              "is_github_v3": {
                 "type": "boolean"
               },
-              "github_account_is_latest": {
+              "github_v3_available": {
+                "type": "boolean"
+              },
+              "github_v3_rollback_until": {
+                "type": "string",
+                "format": "date-time",
+                "nullable": true
+              },
+              "github_account_linked": {
                 "type": "boolean"
               },
               "github_enterprise_server_account_linked": {
                 "type": "boolean"
               },
-              "github_enterprise_server_account_is_latest": {
-                "type": "boolean"
-              },
               "gitlab_account_linked": {
-                "type": "boolean"
-              },
-              "gitlab_account_is_latest": {
                 "type": "boolean"
               },
               "self_hosted_gitlab_account_linked": {
                 "type": "boolean"
               },
-              "self_hosted_gitlab_account_is_latest": {
+              "bitbucket_account_linked": {
                 "type": "boolean"
               },
-              "bitbucket_account_linked": {
+              "github_account_is_latest": {
+                "type": "boolean"
+              },
+              "github_enterprise_server_account_is_latest": {
+                "type": "boolean"
+              },
+              "gitlab_account_is_latest": {
+                "type": "boolean"
+              },
+              "self_hosted_gitlab_account_is_latest": {
                 "type": "boolean"
               },
               "bitbucket_account_is_latest": {
@@ -27255,12 +28171,7 @@
                 "type": "object",
                 "nullable": true
               }
-            },
-            "required": [
-              "name",
-              "created_at",
-              "updated_at"
-            ]
+            }
           }
         ]
       },
@@ -27620,15 +28531,7 @@
                 "format": "date-time"
               },
               "inbox_uuid": {
-                "anyOf": [
-                  {
-                    "type": "string",
-                    "nullable": true
-                  },
-                  {
-                    "$ref": "#/components/schemas/UUID"
-                  }
-                ]
+                "$ref": "#/components/schemas/NullableUUID"
               },
               "site_uuid": {
                 "$ref": "#/components/schemas/UUID"
@@ -27993,9 +28896,6 @@
           {
             "type": "object",
             "properties": {
-              "base_domain": {
-                "type": "string"
-              },
               "uses_dns": {
                 "type": "boolean"
               },
@@ -28032,8 +28932,13 @@
               "fallback_redirect_status": {
                 "type": "integer"
               },
+              "base_domain": {
+                "type": "string",
+                "nullable": true
+              },
               "cloudflare_name_servers": {
                 "type": "array",
+                "nullable": true,
                 "items": {
                   "type": "string"
                 }
@@ -28054,26 +28959,26 @@
               },
               "a_record": {
                 "type": "array",
+                "nullable": true,
                 "items": {
                   "$ref": "#/components/schemas/DNSRecord"
                 }
               },
               "cname_record": {
                 "type": "array",
+                "nullable": true,
                 "items": {
                   "$ref": "#/components/schemas/DNSRecord"
                 }
               },
               "txt_record": {
                 "type": "array",
+                "nullable": true,
                 "items": {
                   "$ref": "#/components/schemas/DNSRecord"
                 }
               }
-            },
-            "required": [
-              "base_domain"
-            ]
+            }
           }
         ]
       },
@@ -28085,9 +28990,6 @@
           {
             "type": "object",
             "properties": {
-              "base_domain": {
-                "type": "string"
-              },
               "uses_dns": {
                 "type": "boolean"
               },
@@ -28169,7 +29071,7 @@
                 "nullable": true
               },
               "organisation_uuid": {
-                "$ref": "#/components/schemas/UUID"
+                "$ref": "#/components/schemas/NullableUUID"
               },
               "dns_setup_stage": {
                 "type": "string",
@@ -28235,10 +29137,7 @@
                   ]
                 }
               }
-            },
-            "required": [
-              "base_domain"
-            ]
+            }
           }
         ]
       },
@@ -28444,19 +29343,17 @@
           {
             "type": "object",
             "properties": {
+              "name": {
+                "type": "string"
+              },
               "creation_type": {
-                "type": "string",
-                "nullable": true
+                "type": "string"
               },
               "organisation_id": {
                 "type": "integer"
               },
-              "name": {
-                "type": "string"
-              },
               "organisation_uuid": {
-                "type": "string",
-                "nullable": true
+                "$ref": "#/components/schemas/NullableUUID"
               }
             }
           }
@@ -28545,6 +29442,37 @@
       }
     },
     "responses": {
+      "GitHubInstallationErrorResp": {
+        "description": "Unprocessable",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "errors": {
+                  "type": "object",
+                  "properties": {
+                    "github_oauth": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Present when my GitHub account needs connecting or reconnecting"
+                    },
+                    "github": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Present when this Organization's GitHub connection needs reconnecting"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
       "ErrorResp": {
         "description": "Unprocessable",
         "content": {
@@ -28561,6 +29489,16 @@
           "application/json": {
             "schema": {
               "$ref": "#/components/schemas/ErrorSchema"
+            }
+          }
+        }
+      },
+      "BadGatewayResp": {
+        "description": "Bad Gateway",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorsSchema"
             }
           }
         }
