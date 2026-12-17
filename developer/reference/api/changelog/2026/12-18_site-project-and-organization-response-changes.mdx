@@ -1,0 +1,26 @@
+---
+_schema: default
+title: Site, Project, and Organization response changes
+date: 2026-12-18T13:46:52+13:00
+---
+This update changed the fields in several responses, and removed nested records from *Site* and *Project* responses. These changes can affect existing code, so check the fields your integration uses.
+
+## Added
+
+* Added `build_source` and `legacy_config_path` to *Site* responses, allowing you to read the *Source* build option and the `CLOUDCANNON_CONFIG_PATH` environment variable from a *Site's* *Build Configuration* directly.
+* Added `base_domain_uuid` to `main_site` in *Project* responses, allowing you to look up the *Base Domain* of a *Project's* main *Site*.
+
+## Changed
+
+* Changed the fields in *Organization*, *Project*, *Site*, *Base Domain*, and *Permission Group* responses to follow the permissions of your API key. If a response leaves out a field your integration uses, add the permission for that field to your API key's *Permission Group*.
+* Changed `cloudflare_name_servers` in *Base Domain* responses to `null`, rather than an empty array, when the *Base Domain* has no CloudCannon DNS nameservers.
+
+## Removed
+
+* Removed `base_domain`, `site_dams`, and `site_inboxes` from *Site* responses, such as `GET /api/v0/sites/{site_uuid}`. Use `base_domain_uuid` with `GET /api/v0/base-domains/{base_domain_uuid}`, `GET /api/v0/sites/{site_uuid}/dams`, and `GET /api/v0/sites/{site_uuid}/inboxes` instead.
+* Removed `base_domain` from `main_site` in *Project* responses. Use `base_domain_uuid` instead.
+* Removed `initial_saml_user_group_id` from the responses of `GET /api/v0/orgs`, `PUT /api/v0/orgs/{org_uuid}`, and `PUT /api/v0/orgs/{org_uuid}/billing`. It is still available from `GET /api/v0/orgs/{org_uuid}`.
+
+## Fixes
+
+* Fixed an issue where `POST /api/v0/sites/{site_uuid}/members/{email}` returned a `500` error when `group_uuid` was missing or did not match a *Permission Group*. It now returns a `403` error.
