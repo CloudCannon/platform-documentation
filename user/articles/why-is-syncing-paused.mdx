@@ -4,7 +4,7 @@ _uuid: af5073ad-1111-41be-a319-057efe280da7
 _created_at: 2025-03-28T00:11:52.000Z
 details:
   title: Why is Syncing paused?
-  description: Learn about Publishing Conflicts in CloudCannon and how they occur.
+  description: Learn why CloudCannon pauses Syncing when a file with unsaved changes also changes in your Git Repository.
   image: >-
     https://cc-dam.imgix.net/documentation/images/default-thumbnail/2023-Q4/CloudCannon-Documentation-Thumbnail.png
   category:
@@ -13,44 +13,46 @@ details:
     - _type: user_articles
       item: cb6c5e62-9546-4f66-839a-6a170297fe8d
     - _type: user_articles
-      item: c0536066-95b8-4298-bc99-ebcecf9b3260
+      item: b2093366-475d-45b9-a79b-e8e6e598736c
     - _type: user_articles
-      item: 931db2af-5db3-472b-881e-3d62fe7cc119
+      item: c0536066-95b8-4298-bc99-ebcecf9b3260
 author_notes:
-  docshots: true
+  docshots: Added!
 ---
-CloudCannon is constantly monitoring your branch in your Git repository. When someone saves a change to your branch, CloudCannon will sync that change to all CloudCannon Sites connected to that branch by overwriting the version of your file on your Site with the version from your Git repository. This behavior keeps your CloudCannon Site up to date with your Git repository.
+CloudCannon pauses <comp.GlossaryTerm term="/user/glossary/s/syncing.yml">Syncing</comp.GlossaryTerm> when a file with unsaved changes on your <comp.GlossaryTerm term="/user/glossary/s/site.yml">Site</comp.GlossaryTerm> also changes in your <comp.GlossaryTerm term="/user/glossary/g/git-repository.yml">Git Repository</comp.GlossaryTerm>. Saving either version would overwrite the other, so CloudCannon waits for you to save or discard your unsaved changes first.
 
-To prevent incoming changes from overwriting your unsaved changes, CloudCannon will pause Syncing if an incoming change from your Git repository affects a file with unsaved changes.
+When someone saves a change to your branch, your Git provider notifies CloudCannon. CloudCannon then syncs that change to every *Site* connected to the branch, replacing the version of the file on your *Site* with the version from your *Git Repository*. This keeps your *Site* up to date with your *Git Repository*.
 
-* **Incoming changes** — These are changes to your Site files originating from outside the branch you are working on, such as from a different CloudCannon Site or your git repository. All incoming changes are made by a member of your team.
+* **Incoming changes** — Changes to your *Site* files from outside your *Site*, such as from another *Site* connected to the same branch, or from a commit to your *Git Repository*.
 
-CloudCannon will notify you about a Syncing Conflict using the *Syncing paused* warning notification above the *Save* button in your *Site Navigation*.
+## Where you see paused Syncing
 
-<comp.DocShot docshot_key="CloudCannon-Documentation-Save-Button-Syncing-Paused-Notification" alt="A screenshot of the Save Button in the Site Navigation shows a Sync Paused warning notification in the top right." title="The Save button with a Sync Paused warning" type="ui-snippet"/>
+When Syncing is paused, the *Save* button in your <comp.GlossaryTerm term="/user/glossary/s/site-navigation.yml">Site Navigation</comp.GlossaryTerm> shows an amber pause icon, and hovering over the *Save* button shows *Syncing is paused*.
 
-<comp.Notice info_type="info">
-  Incoming changes from your Git repository can affect multiple files. CloudCannon will pause Syncing for all files if one or more files have unsaved changes.
-</comp.Notice>
+<comp.DocShot docshot_key="CloudCannon-Documentation-Save-Button-Syncing-Paused-Notification" alt="A screenshot of the Save button in the Site Navigation shows the Syncing is paused warning in the top right." title="The Save button with a Syncing is paused warning" type="ui-snippet"/>
 
-Before you can save any changes to unaffected files, you must allow CloudCannon to resume Syncing by saving the files with incoming changes. For more information, please read our documentation on [resume Syncing](/documentation/user-articles/resume-syncing/).
-
-### Example
-
-Let's go through an example.
-
-We want to update the copy on our About webpage, so we open the `about.md` file in CloudCannon and start making changes. Coincidentally, another Organization Member is also updating the `about.md` file at the same time. Our Organization Member is a developer who is fixing some broken [inputs](/documentation/user-articles/what-are-inputs/) on several webpages, including the About page, using their local development environment.
+Your *Site's* <comp.GlossaryTerm term="/user/glossary/c/card.yml">Card</comp.GlossaryTerm> in the <comp.GlossaryTerm term="/user/glossary/s/sites-browser.yml">Sites Browser</comp.GlossaryTerm> shows *Sync paused*. If your <comp.GlossaryTerm term="/user/glossary/p/permission-group.yml">Permission Group</comp.GlossaryTerm> has the `site:sync:log:read` <comp.GlossaryTerm term="/user/glossary/p/permissions.yml">Permission</comp.GlossaryTerm>, the *Syncs* tab on your <comp.GlossaryTerm term="/user/glossary/s/site-dashboard.yml">Site Dashboard</comp.GlossaryTerm> also shows a *Syncing is paused* message, with a *Review unsaved changes* button that opens the *Save changes* modal.
 
 <comp.Notice info_type="info">
-  There are two ways to edit the same branch without being on the same CloudCannon Site.
-
-  One, you could connect the same branch to more than one CloudCannon Site. Normally, each branch in your Git repository is connected to one Site in CloudCannon. However, you can connect multiple CloudCannon Sites to a single branch if that suits your workflow (e.g., you have multiple websites in a single Git repository, or "monorepo").
-
-  Two, you could edit the same branch using a CloudCannon Site, your local development environment, or directly through your Git provider simultaneously. It's common for content creators to use CloudCannon to update their website, while developers use their local development environment or Git provider.
+  Incoming changes from your *Git Repository* can affect multiple files. CloudCannon pauses Syncing for all files if one or more of those files have unsaved changes.
 </comp.Notice>
 
-Before we can finish making our changes, our Organization Member saves their changes to our website's Git repository. Our Git provider alerts CloudCannon that someone has updated several files and that CloudCannon should sync the new version of those files available on our Git repository to all connected CloudCannon Sites.
+Before you can save changes to other files, you must save or discard the unsaved changes to the files with incoming changes. For more information, please read our documentation on [resuming Syncing](/documentation/user-articles/resume-syncing/).
 
-Because we have the About page open with unsaved changes, CloudCannon will pause Syncing notify us about the Syncing Conflict on the *Save* button and in the *Review changes* modal.
+## Example
 
-Before we can save any changes to other files or complete the sync to update all our files with incoming changes, we need to save or discard our changes to `about.md`. In this example, we want to save our unsaved changes and let CloudCannon complete the sync.
+You want to update the copy on your About page, so you open the `about.md` file in CloudCannon and start making changes. At the same time, another <comp.GlossaryTerm term="/user/glossary/o/organization-member.yml">Organization Member</comp.GlossaryTerm>, a developer, is fixing some broken [inputs](/documentation/user-articles/what-are-inputs/) on several pages, including the About page, in their local development environment.
+
+<comp.Notice info_type="info">
+  There are two ways to edit the same branch without being on the same CloudCannon *Site*.
+
+  One, you could connect the same branch to more than one CloudCannon *Site*. Normally, each branch in your *Git Repository* is connected to one *Site* in CloudCannon. However, you can connect multiple CloudCannon *Sites* to a single branch if that suits your workflow (e.g., you have multiple websites in a single *Git Repository*, or "monorepo").
+
+  Two, you could edit the same branch using a CloudCannon *Site*, your local development environment, or directly through your Git provider simultaneously. It's common for content creators to use CloudCannon to update their website, while developers use their local development environment or Git provider.
+</comp.Notice>
+
+Before you finish your changes, the developer saves their changes to your website's *Git Repository*. Your Git provider notifies CloudCannon that several files have changed, and CloudCannon starts syncing the new versions of those files to all connected *Sites*.
+
+Because you have `about.md` open with unsaved changes, CloudCannon pauses Syncing and shows the *Syncing is paused* warning on the *Save* button and in the *Save changes* modal.
+
+Before you can save changes to other files, or let CloudCannon finish updating your files with the incoming changes, you need to save or discard your changes to `about.md`. In this example, you save your changes and CloudCannon completes the sync.
