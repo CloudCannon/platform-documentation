@@ -7,7 +7,7 @@ Machine-readable style rules for AI agents and automated linters. These rules ar
 **For agents making updates to this file:** Also update the corresponding section in `STYLE_GUIDE.mdx` with the prose explanation and examples. Update the revision history in both files: `last_updated` and `style_guide_version` in the YAML block below, and the `Last Updated` and `Version` fields and the revision history table (Section 4) in `STYLE_GUIDE.mdx`.
 
 ```yaml
-style_guide_version: "2.114"
+style_guide_version: "2.115"
 last_updated: "2026-12-22"
 
 documentation_architecture:
@@ -275,6 +275,19 @@ voice_and_tense:
       - "If you only need images, documents, or other assets, your developer may have added folders of them under an *Assets* heading in your *Site Navigation*."  # on the File Browser page, where the assumption arises
     incorrect:
       - "You don't need access to the *Developer* section of the *Site Navigation* to use the *Asset Browser*."  # nothing on the Asset Browser page raises the Developer section
+  reader_as_subject:
+    rule: "When a sentence says what the reader needs, can do, or must do, make 'you' the subject, never a gerund naming the action ('Removing a *Git Repository* needs…', 'Adding repositories requires…'). A gerund subject leaves the reader out, so they have to work out who the requirement applies to. A sentence that describes what an action does can keep the action as subject ('Detaching an installation stops its *Sites* from syncing.'). Mirrors STYLE_GUIDE.mdx §1.1.2 (Make the reader the subject)."
+    correct:
+      - "To add a *Git Repository*, you will need a GitHub connection on your account that can reach it."
+      - "Detaching an installation stops its *Sites* from syncing."  # describes what the action does
+    incorrect:
+      - "Adding a *Git Repository* needs a GitHub connection on your account that can reach it."
+  negate_the_verb:
+    rule: "When a sentence needs a negative, put 'not' on the verb ('does not need', 'does not have', 'does not require'), never 'no' on the noun ('needs no', 'has no', 'requires no'). The 'no' form reads clipped and formal, and a scanning reader can miss the negative. Make the reader the subject rather than an action ('Removing X needs no…'); see voice_and_tense.reader_as_subject. UI labels keep their exact wording, such as the *No access* option. Mirrors STYLE_GUIDE.mdx §1.1.5 (Negate the verb, not the noun)."
+    correct:
+      - "You do not need a GitHub connection to remove a *Git Repository* from an installation."
+    incorrect:
+      - "Removing a *Git Repository* from an installation needs no GitHub connection."
   user_focused_language:
     rule: "Frame actions and solutions from the user's perspective, not the system's"
     correct:
@@ -1355,6 +1368,8 @@ validation_rules:
   check_for:
     - "markdown_tables_used_instead_of_optionstable"
     - "passive_voice"
+    - "gerund_subject (an action as the subject of a sentence about what the reader needs, can do, or must do; see voice_and_tense.reader_as_subject)"
+    - "noun_negation ('needs no', 'has no', 'requires no' in prose; see voice_and_tense.negate_the_verb)"
     - "missing_alt_text"
     - "broken_internal_links"
     - "markdown_syntax_used_for_external_links"
