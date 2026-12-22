@@ -7,8 +7,8 @@ Machine-readable style rules for AI agents and automated linters. These rules ar
 **For agents making updates to this file:** Also update the corresponding section in `STYLE_GUIDE.mdx` with the prose explanation and examples. Update the revision history in both files: `last_updated` and `style_guide_version` in the YAML block below, and the `Last Updated` and `Version` fields and the revision history table (Section 4) in `STYLE_GUIDE.mdx`.
 
 ```yaml
-style_guide_version: "2.115"
-last_updated: "2026-12-22"
+style_guide_version: "2.116"
+last_updated: "2026-12-23"
 
 documentation_architecture:
   single_source_of_truth:
@@ -282,6 +282,14 @@ voice_and_tense:
       - "Detaching an installation stops its *Sites* from syncing."  # describes what the action does
     incorrect:
       - "Adding a *Git Repository* needs a GitHub connection on your account that can reach it."
+  paragraph_order:
+    rule: "One job per paragraph, in the order the reader needs it. Lead with the condition the reader is in ('If someone has suspended…'), not with a permission or reassurance that buries it ('You can detach … even if…'). Then say what is true and what the reader can do in that condition, including any limit ('as long as you are still a member'). Put a different action in its own paragraph rather than as a closing sentence. State exceptions positively ('Only X have Y'), not as a negative with a qualifier ('X where you only… do not have Y'). Mirrors STYLE_GUIDE.mdx §1.1.2 (One job per paragraph)."
+    correct:
+      - "If someone has suspended, removed, or reinstalled the CloudCannon GitHub App on GitHub, the installation's *Sites* already cannot sync. You can still detach the installation…"
+      - "Only *Cards* for installations you attached have a *Detach* button."
+    incorrect:
+      - "You can detach an installation even if someone suspended, removed, or reinstalled its CloudCannon GitHub App on GitHub. Its *Sites* already cannot sync… To fix the installation without detaching it, please read…"  # condition buried, alternative action tacked on
+      - "*Cards* for installations where you only selected *Git Repositories* do not have a *Detach* button."
   negate_the_verb:
     rule: "When a sentence needs a negative, put 'not' on the verb ('does not need', 'does not have', 'does not require'), never 'no' on the noun ('needs no', 'has no', 'requires no'). The 'no' form reads clipped and formal, and a scanning reader can miss the negative. Make the reader the subject rather than an action ('Removing X needs no…'); see voice_and_tense.reader_as_subject. UI labels keep their exact wording, such as the *No access* option. Mirrors STYLE_GUIDE.mdx §1.1.5 (Negate the verb, not the noun)."
     correct:
@@ -1369,6 +1377,7 @@ validation_rules:
     - "markdown_tables_used_instead_of_optionstable"
     - "passive_voice"
     - "gerund_subject (an action as the subject of a sentence about what the reader needs, can do, or must do; see voice_and_tense.reader_as_subject)"
+    - "mixed_paragraph (a paragraph that buries the reader's condition, or ends with a different action; see voice_and_tense.paragraph_order)"
     - "noun_negation ('needs no', 'has no', 'requires no' in prose; see voice_and_tense.negate_the_verb)"
     - "missing_alt_text"
     - "broken_internal_links"
