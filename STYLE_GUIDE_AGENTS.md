@@ -7,7 +7,7 @@ Machine-readable style rules for AI agents and automated linters. These rules ar
 **For agents making updates to this file:** Also update the corresponding section in `STYLE_GUIDE.mdx` with the prose explanation and examples. Update the revision history in both files: `last_updated` and `style_guide_version` in the YAML block below, and the `Last Updated` and `Version` fields and the revision history table (Section 4) in `STYLE_GUIDE.mdx`.
 
 ```yaml
-style_guide_version: "2.116"
+style_guide_version: "2.118"
 last_updated: "2026-12-23"
 
 documentation_architecture:
@@ -290,6 +290,14 @@ voice_and_tense:
     incorrect:
       - "You can detach an installation even if someone suspended, removed, or reinstalled its CloudCannon GitHub App on GitHub. Its *Sites* already cannot sync… To fix the installation without detaching it, please read…"  # condition buried, alternative action tacked on
       - "*Cards* for installations where you only selected *Git Repositories* do not have a *Detach* button."
+  state_once:
+    rule: "State each fact once. Clarity is measured by repetition and purpose, not word count. Each cause, fix, outcome, and route to another section appears in one place on the page. Don't re-explain text the app already shows beside the control. Merge paragraphs that route the reader to the same place. Give every action an outcome. Exempt: a procedure that has to stand alone, a fact a section needs to be read on its own (retrieval often returns one section without the rest of the page), and exact UI strings quoted for matching. Never cut a passage only because it is long, or keep one only because it is short. Mirrors STYLE_GUIDE.mdx §1.1.2 (State each fact once)."
+    correct:
+      - "…shows a notice that reads *This Site's next sync will fail*, says why, and, if you have the `org:settings:git:provider:write` *Permission*, shows a button to fix it."
+      - "One paragraph that routes the reader to another section for every case that section covers."
+    incorrect:
+      - "The same lead-in followed by a list explaining each button's cause, when the notice already states it and the page explains each button elsewhere."  # on-screen echo and repeated fact
+      - "Two paragraphs, a few lines apart, that each send the reader to the same section."  # duplicate route
   negate_the_verb:
     rule: "When a sentence needs a negative, put 'not' on the verb ('does not need', 'does not have', 'does not require'), never 'no' on the noun ('needs no', 'has no', 'requires no'). The 'no' form reads clipped and formal, and a scanning reader can miss the negative. Make the reader the subject rather than an action ('Removing X needs no…'); see voice_and_tense.reader_as_subject. UI labels keep their exact wording, such as the *No access* option. Mirrors STYLE_GUIDE.mdx §1.1.5 (Negate the verb, not the noun)."
     correct:
@@ -418,13 +426,14 @@ formatting_rules:
       - "What *Subscription Plan* does my *Organization* use?"
 
   bold_usage:
-    rule: "Use bold only for headings/labels inside Notice components and for term names in bulleted definition lists (**Term** — definition). Never use bold for emphasis, UI elements, button or menu names, or inline term definitions. Use italics for UI elements and terms, and Notice components for emphasis. Mirrors STYLE_GUIDE.mdx §1.4.2."
+    rule: "Use bold only for headings/labels inside Notice components, for term names in bulleted definition lists (**Term** — definition), and for UI labels in bulleted label lists (***Label* control type** — explanation). Never use bold for emphasis, for UI elements, button or menu names in steps and running prose, or for inline term definitions. Use italics for UI elements and terms, and Notice components for emphasis. Mirrors STYLE_GUIDE.mdx §1.4.2."
     use_for:
       - "Headings, labels, or callouts inside Notice components"
       - "Term names in bulleted definition lists, followed by an em dash and the definition (e.g. * **User** — The Organization Member who wants to access CloudCannon.)"
+      - "UI labels in bulleted lists that explain a set of buttons, messages, or other labels the reader may see: bold the label and its control type, keep the label in italics, then an em dash and the explanation (e.g. * ***Unsuspend on GitHub* button** — Someone suspended the CloudCannon GitHub App on the account.)"
     do_not_use_for:
       - "Emphasis (use a Notice component instead)"
-      - "UI elements, button names, or menu options (use *italics*)"
+      - "UI elements, button names, or menu options in steps and running prose (use *italics*)"
       - "Inline term definitions within sentences or paragraphs"
 
   emoji_policy:
@@ -1378,6 +1387,7 @@ validation_rules:
     - "passive_voice"
     - "gerund_subject (an action as the subject of a sentence about what the reader needs, can do, or must do; see voice_and_tense.reader_as_subject)"
     - "mixed_paragraph (a paragraph that buries the reader's condition, or ends with a different action; see voice_and_tense.paragraph_order)"
+    - "repeated_fact (a cause, fix, outcome, or route stated in more than one place outside a standalone procedure or a fact a section needs to stand alone, prose that re-explains on-screen text, or an action with no outcome; see voice_and_tense.state_once)"
     - "noun_negation ('needs no', 'has no', 'requires no' in prose; see voice_and_tense.negate_the_verb)"
     - "missing_alt_text"
     - "broken_internal_links"
@@ -1388,7 +1398,7 @@ validation_rules:
     - "non_italicized_ui_elements"
     - "interaction_missing_control_type (a bare 'Click *X*' with no control-type descriptor like button/link/icon/tab/field)"
     - "partial_ui_label_quote (an italicised label quoting only the fixed part of an interpolated control label, e.g. *Select* for a button that reads 'Select Standard'; use the bracketed placeholder form *Select [Plan Name]*)"
-    - "bold_used_for_emphasis (bold outside Notice headings and **Term** — definition lists; use *italics* for UI/terms, Notice components for emphasis)"
+    - "bold_used_for_emphasis (bold outside Notice headings, **Term** — definition lists, and ***Label* control type** — explanation lists; use *italics* for UI/terms, Notice components for emphasis)"
     - "glossary_links_wrong_format"
     - "changelog_fixes_present_tense"
     - "instructions_without_numbered_steps"
