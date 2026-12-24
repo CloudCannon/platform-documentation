@@ -7,8 +7,8 @@ Machine-readable style rules for AI agents and automated linters. These rules ar
 **For agents making updates to this file:** Also update the corresponding section in `STYLE_GUIDE.mdx` with the prose explanation and examples. Update the revision history in both files: `last_updated` and `style_guide_version` in the YAML block below, and the `Last Updated` and `Version` fields and the revision history table (Section 4) in `STYLE_GUIDE.mdx`.
 
 ```yaml
-style_guide_version: "2.112"
-last_updated: "2026-12-03"
+style_guide_version: "2.118"
+last_updated: "2026-12-23"
 
 documentation_architecture:
   single_source_of_truth:
@@ -275,6 +275,35 @@ voice_and_tense:
       - "If you only need images, documents, or other assets, your developer may have added folders of them under an *Assets* heading in your *Site Navigation*."  # on the File Browser page, where the assumption arises
     incorrect:
       - "You don't need access to the *Developer* section of the *Site Navigation* to use the *Asset Browser*."  # nothing on the Asset Browser page raises the Developer section
+  reader_as_subject:
+    rule: "When a sentence says what the reader needs, can do, or must do, make 'you' the subject, never a gerund naming the action ('Removing a *Git Repository* needs…', 'Adding repositories requires…'). A gerund subject leaves the reader out, so they have to work out who the requirement applies to. A sentence that describes what an action does can keep the action as subject ('Detaching an installation stops its *Sites* from syncing.'). Mirrors STYLE_GUIDE.mdx §1.1.2 (Make the reader the subject)."
+    correct:
+      - "To add a *Git Repository*, you will need a GitHub connection on your account that can reach it."
+      - "Detaching an installation stops its *Sites* from syncing."  # describes what the action does
+    incorrect:
+      - "Adding a *Git Repository* needs a GitHub connection on your account that can reach it."
+  paragraph_order:
+    rule: "One job per paragraph, in the order the reader needs it. Lead with the condition the reader is in ('If someone has suspended…'), not with a permission or reassurance that buries it ('You can detach … even if…'). Then say what is true and what the reader can do in that condition, including any limit ('as long as you are still a member'). Put a different action in its own paragraph rather than as a closing sentence. State exceptions positively ('Only X have Y'), not as a negative with a qualifier ('X where you only… do not have Y'). Mirrors STYLE_GUIDE.mdx §1.1.2 (One job per paragraph)."
+    correct:
+      - "If someone has suspended, removed, or reinstalled the CloudCannon GitHub App on GitHub, the installation's *Sites* already cannot sync. You can still detach the installation…"
+      - "Only *Cards* for installations you attached have a *Detach* button."
+    incorrect:
+      - "You can detach an installation even if someone suspended, removed, or reinstalled its CloudCannon GitHub App on GitHub. Its *Sites* already cannot sync… To fix the installation without detaching it, please read…"  # condition buried, alternative action tacked on
+      - "*Cards* for installations where you only selected *Git Repositories* do not have a *Detach* button."
+  state_once:
+    rule: "State each fact once. Clarity is measured by repetition and purpose, not word count. Each cause, fix, outcome, and route to another section appears in one place on the page. Don't re-explain text the app already shows beside the control. Merge paragraphs that route the reader to the same place. Give every action an outcome. Exempt: a procedure that has to stand alone, a fact a section needs to be read on its own (retrieval often returns one section without the rest of the page), and exact UI strings quoted for matching. Never cut a passage only because it is long, or keep one only because it is short. Mirrors STYLE_GUIDE.mdx §1.1.2 (State each fact once)."
+    correct:
+      - "…shows a notice that reads *This Site's next sync will fail*, says why, and, if you have the `org:settings:git:provider:write` *Permission*, shows a button to fix it."
+      - "One paragraph that routes the reader to another section for every case that section covers."
+    incorrect:
+      - "The same lead-in followed by a list explaining each button's cause, when the notice already states it and the page explains each button elsewhere."  # on-screen echo and repeated fact
+      - "Two paragraphs, a few lines apart, that each send the reader to the same section."  # duplicate route
+  negate_the_verb:
+    rule: "When a sentence needs a negative, put 'not' on the verb ('does not need', 'does not have', 'does not require'), never 'no' on the noun ('needs no', 'has no', 'requires no'). The 'no' form reads clipped and formal, and a scanning reader can miss the negative. Make the reader the subject rather than an action ('Removing X needs no…'); see voice_and_tense.reader_as_subject. UI labels keep their exact wording, such as the *No access* option. Mirrors STYLE_GUIDE.mdx §1.1.5 (Negate the verb, not the noun)."
+    correct:
+      - "You do not need a GitHub connection to remove a *Git Repository* from an installation."
+    incorrect:
+      - "Removing a *Git Repository* from an installation needs no GitHub connection."
   user_focused_language:
     rule: "Frame actions and solutions from the user's perspective, not the system's"
     correct:
@@ -397,13 +426,14 @@ formatting_rules:
       - "What *Subscription Plan* does my *Organization* use?"
 
   bold_usage:
-    rule: "Use bold only for headings/labels inside Notice components and for term names in bulleted definition lists (**Term** — definition). Never use bold for emphasis, UI elements, button or menu names, or inline term definitions. Use italics for UI elements and terms, and Notice components for emphasis. Mirrors STYLE_GUIDE.mdx §1.4.2."
+    rule: "Use bold only for headings/labels inside Notice components, for term names in bulleted definition lists (**Term** — definition), and for UI labels in bulleted label lists (***Label* control type** — explanation). Never use bold for emphasis, for UI elements, button or menu names in steps and running prose, or for inline term definitions. Use italics for UI elements and terms, and Notice components for emphasis. Mirrors STYLE_GUIDE.mdx §1.4.2."
     use_for:
       - "Headings, labels, or callouts inside Notice components"
       - "Term names in bulleted definition lists, followed by an em dash and the definition (e.g. * **User** — The Organization Member who wants to access CloudCannon.)"
+      - "UI labels in bulleted lists that explain a set of buttons, messages, or other labels the reader may see: bold the label and its control type, keep the label in italics, then an em dash and the explanation (e.g. * ***Unsuspend on GitHub* button** — Someone suspended the CloudCannon GitHub App on the account.)"
     do_not_use_for:
       - "Emphasis (use a Notice component instead)"
-      - "UI elements, button names, or menu options (use *italics*)"
+      - "UI elements, button names, or menu options in steps and running prose (use *italics*)"
       - "Inline term definitions within sentences or paragraphs"
 
   emoji_policy:
@@ -1087,7 +1117,7 @@ link_formats:
       explanation_what_title: "'What is/are X?' -> [what X is] / [what X are] — lowercase 'what', verb moved to the end"
       explanation_how_title: "'How do/does X <verb>?' -> [how X <verbs>] — lowercase 'how', drop the auxiliary do/does, conjugate the verb to agree with the subject ('How do Partners access their Client Organizations?' -> [how Partners access their Client Organizations]; 'How does billing work in the Partner Program?' -> [how billing works in the Partner Program])"
       explanation_why_title: "'Why <verb> X?' -> [why to <verb> X]"
-    action_link_exception: "When a sentence names an action the reader takes and another article gives the instructions, the action itself may be the link instead of a separate 'please read our documentation on [X]' sentence (e.g. 'After you [connect a Custom Domain to your Organization](...), you can [add a subdomain to your Custom Domain](...)'). The link text is the action as the sentence phrases it, lowercase, and must say what the reader will find; a bare verb ('[connect]') is too short. Use the frame when the sentence doesn't name the action, and for closing 'For more information' pointers. Established usage (25 links across 24 articles). Mirrors STYLE_GUIDE.mdx §1.4.4 (Linking the Action in a Sentence)."
+    action_link_exception: "When a sentence names an action the reader takes and another article, or another section of the same article, gives the instructions, the action itself may be the link instead of a separate 'please read our documentation on [X]' sentence (e.g. 'After you [connect a Custom Domain to your Organization](...), you can [add a subdomain to your Custom Domain](...)'). The link text is the action as the sentence phrases it, lowercase, and must say what the reader will find; a bare verb ('[connect]') is too short. For a section of the same article, link the action in the outcome sentence ('open the *Attach an installation* modal, where you can [attach an installation](#attach-an-installation)'), never a separate 'Continue with the section on [X]' sentence. Use the frame when the sentence doesn't name the action, and for closing 'For more information' pointers. Established usage (25 links across 24 articles). Mirrors STYLE_GUIDE.mdx §1.4.4 (Linking the Action in a Sentence)."
     inline_noun_reference_exception: "When the link is a courtesy hover-to-learn-more on a noun already in the sentence (not a cross-link pointer), use that noun as the link text, capitalized per the CloudCannon term (e.g. [Testing Domain]), not a rephrased title."
     position_decides_not_termhood: "Grammatical position, not whether the target is a CloudCannon term, decides bare-vs-rephrased. A term-named article is still rephrased when it sits in the cross-link frame ([what Custom Permission Groups are], [sharing a Site with Site Sharing] — NOT [Custom Permission Groups] or [Site Sharing]). Use the bare term only when it's the actual noun of the surrounding sentence (e.g. 'anyone in the [Default Permission Groups] can publish')."
     examples:
@@ -1131,8 +1161,9 @@ components:
       permissions: "Place it where the gate applies. When the permission is required for the whole concept or process the article covers, put it at the top of the article, immediately after front matter, before any body content. When only one section's actions need it, put it at the top of that section, directly under the heading, and leave it out of the start of the article. Always start with bold 'Permissions required' heading. When a pricing notice is also present, the pricing notice comes first and the permissions notice immediately follows it (see pricing_and_permissions_order)."
       pricing: "Always at the top of the article, never in a section-level position. When only part of the feature is gated, the notice still goes at the top and names the gated part (see pricing_notice_content.multiple_gates_form and overview_article_form). Mirrors STYLE_GUIDE.mdx §1.5.1. A Subscription Plan gate always starts with the bold 'Subscription Plan required' heading (see pricing_notice_content.plan_gate_heading). When both a pricing and a permissions notice are present, the pricing notice comes first (see pricing_and_permissions_order)."
       pricing_and_permissions_order: "When an article genuinely needs both a pricing and a permissions notice (it gates on both plan and permission), place the pricing notice first, immediately followed by the permissions notice, before any other content. Pricing comes first because plan availability is the more fundamental gate — a reader on the wrong plan does not need the permission requirements. Mirrors STYLE_GUIDE.mdx §1.5.1."
-      notice_order_at_top: "When more than one top-of-article notice is present, the order is deprecated, then pricing, then permissions. Deprecation is the most fundamental gate: a reader who should not adopt a feature does not need its plan availability or permission requirements. Mirrors STYLE_GUIDE.mdx §1.5.1."
+      notice_order_at_top: "When more than one top-of-article notice is present, the order is deprecated, then the important scope notice (see version_scope_notice), then pricing, then permissions. A destructive-action important notice follows permissions (see destructive_action_notice_stack). Deprecation is the most fundamental gate: a reader who should not adopt a feature does not need its plan availability or permission requirements. Mirrors STYLE_GUIDE.mdx §1.5.1."
       destructive_action_notice_stack: "For a destructive or irreversible action (e.g. deleting an Organization or Site), stack a permissions notice first (who can perform the action), immediately followed by an important notice stating the irreversibility and what is lost, before any other content. The irreversibility warning is a load-bearing caveat the reader must see before acting, so two notices at the top is expected here, not overuse. Mirrors STYLE_GUIDE.mdx §1.5.1."
+      version_scope_notice: "When an article applies only to one version, integration or configuration mode (e.g. Unified Configuration, GitHub installations), open with an important notice that names what the article applies to and links to the alternative or the upgrade path. It goes before pricing and permissions notices, because a reader on the other version does not need this article's gates. Mirrors STYLE_GUIDE.mdx §1.5.1."
     permissions_notice_length:
       rule: "Keep a permissions notice to one or two sentences. When the page's actions need several permissions, name them in one clause ('with the `X` and `Y` permissions'). A second sentence may add one short condition the reader needs before starting; never add a run of follow-on sentences saying which action needs which permission or where the rule applies. Put per-action detail at the top of the section for that action, as a section-level permissions notice or a sentence. If a permission applies only to some of the page's actions, leave it out of the top notice and state it in those sections, so the top notice doesn't overstate the gate. The Partner form keeps its Custom Permission Groups sentence (see partner_group_in_permissions_notices). Mirrors STYLE_GUIDE.mdx §1.5.1 (permissions, Length)."
       correct:
@@ -1174,7 +1205,7 @@ components:
           - "Since October 2025, this method of visual editing has been deprecated."  # date without the position or the replacement
     general_rules:
       - "A permissions notice for a permission only one section's actions need opens that section instead (see placement.permissions); it does not count toward the one-notice-at-the-start guideline."
-      - "Prefer one notice at the start of an article (deprecated, permissions, pricing, or important — never info). Two exceptions where stacking at the top is expected: (1) an article gating on both plan and permission stacks pricing then permissions (see pricing_and_permissions_order); (2) a destructive/irreversible action stacks the permissions notice then an important irreversibility notice (see destructive_action_notice_stack). When a deprecated notice is present it precedes all others (see notice_order_at_top)."
+      - "Prefer one notice at the start of an article (deprecated, permissions, pricing, or important — never info). Add a second only when the reader needs it before starting. Three cases are expected: (1) pricing then permissions (see pricing_and_permissions_order); (2) permissions then an important irreversibility notice (see destructive_action_notice_stack); (3) an important scope notice before any gate notice (see version_scope_notice). When a deprecated notice is present it precedes all others (see notice_order_at_top)."
       - "Keep notice text concise"
       - "Place pricing notices at the top of the article, never in a section-level position. Readers expect access gates up front."
       - "Don't restate a parent feature's gates in a sub-feature article. If Projects need the Team or Enterprise Plan, an article about a Project sub-feature (Branch Defaults, Deploy Previews) does not carry its own pricing notice for the same gate. The same applies to permissions inherited from a parent feature. Mirrors STYLE_GUIDE.mdx §1.5.1."
@@ -1354,6 +1385,10 @@ validation_rules:
   check_for:
     - "markdown_tables_used_instead_of_optionstable"
     - "passive_voice"
+    - "gerund_subject (an action as the subject of a sentence about what the reader needs, can do, or must do; see voice_and_tense.reader_as_subject)"
+    - "mixed_paragraph (a paragraph that buries the reader's condition, or ends with a different action; see voice_and_tense.paragraph_order)"
+    - "repeated_fact (a cause, fix, outcome, or route stated in more than one place outside a standalone procedure or a fact a section needs to stand alone, prose that re-explains on-screen text, or an action with no outcome; see voice_and_tense.state_once)"
+    - "noun_negation ('needs no', 'has no', 'requires no' in prose; see voice_and_tense.negate_the_verb)"
     - "missing_alt_text"
     - "broken_internal_links"
     - "markdown_syntax_used_for_external_links"
@@ -1363,7 +1398,7 @@ validation_rules:
     - "non_italicized_ui_elements"
     - "interaction_missing_control_type (a bare 'Click *X*' with no control-type descriptor like button/link/icon/tab/field)"
     - "partial_ui_label_quote (an italicised label quoting only the fixed part of an interpolated control label, e.g. *Select* for a button that reads 'Select Standard'; use the bracketed placeholder form *Select [Plan Name]*)"
-    - "bold_used_for_emphasis (bold outside Notice headings and **Term** — definition lists; use *italics* for UI/terms, Notice components for emphasis)"
+    - "bold_used_for_emphasis (bold outside Notice headings, **Term** — definition lists, and ***Label* control type** — explanation lists; use *italics* for UI/terms, Notice components for emphasis)"
     - "glossary_links_wrong_format"
     - "changelog_fixes_present_tense"
     - "instructions_without_numbered_steps"
